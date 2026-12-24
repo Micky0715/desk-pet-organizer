@@ -1,0 +1,26 @@
+# Generated dependencies, builds and test output
+node_modules/
+/dist/
+/native/bin/
+/coverage/
+*.obj
+*.pdb
+*.log
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Editor and operating system files
+.vscode/
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+desktop.ini

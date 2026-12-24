@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- 内置角色：团子猫。原创形象，MIT 许可。 -->
+  <g stroke="#3b2f2a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail -->
+    <path d="M178 176 C 214 172, 222 138, 204 118 C 196 110, 186 116, 192 126 C 202 142, 194 160, 172 160" fill="#f4b860"/>
+    <!-- ears -->
+    <path d="M62 86 L 58 34 L 102 64 Z" fill="#f4b860"/>
+    <path d="M178 86 L 182 34 L 138 64 Z" fill="#f4b860"/>
+    <path d="M68 74 L 66 50 L 88 64 Z" fill="#f7a6a0" stroke-width="0"/>
+    <path d="M172 74 L 174 50 L 152 64 Z" fill="#f7a6a0" stroke-width="0"/>
+    <!-- body -->
+    <path d="M120 56 C 176 56, 200 96, 200 142 C 200 188, 168 206, 120 206 C 72 206, 40 188, 40 142 C 40 96, 64 56, 120 56 Z" fill="#f4b860"/>
+  </g>
+  <!-- belly -->
+  <ellipse cx="120" cy="164" rx="46" ry="34" fill="#fff4e0"/>
+  <!-- stripes -->
+  <g stroke="#d98f3a" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M108 66 L 110 82"/><path d="M120 62 L 120 80"/><path d="M132 66 L 130 82"/>
+    <path d="M46 132 L 62 136"/><path d="M194 132 L 178 136"/>
+  </g>
+  <!-- face -->
+  <g fill="#3b2f2a">
+    <ellipse cx="92" cy="118" rx="8" ry="10"/>
+    <ellipse cx="148" cy="118" rx="8" ry="10"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="95" cy="114" r="3"/>
+    <circle cx="151" cy="114" r="3"/>
+  </g>
+  <ellipse cx="78" cy="138" rx="10" ry="6" fill="#f7a6a0" opacity="0.8"/>
+  <ellipse cx="162" cy="138" rx="10" ry="6" fill="#f7a6a0" opacity="0.8"/>
+  <path d="M114 132 L 126 132 L 120 139 Z" fill="#e0706a" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M108 144 C 112 150, 118 150, 120 142 C 122 150, 128 150, 132 144" fill="none" stroke="#3b2f2a" stroke-width="4" stroke-linecap="round"/>
+  <!-- paws holding a folder -->
+  <g stroke="#3b2f2a" stroke-width="5" stroke-linejoin="round">
+    <path d="M86 172 L 86 160 L 106 160 L 112 166 L 154 166 L 154 198 L 86 198 Z" fill="#6aa6d8"/>
+    <path d="M86 176 L 154 176" stroke-width="4"/>
+    <ellipse cx="86" cy="186" rx="13" ry="11" fill="#fff4e0"/>
+    <ellipse cx="154" cy="186" rx="13" ry="11" fill="#fff4e0"/>
+  </g>
+</svg>

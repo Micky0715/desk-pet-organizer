@@ -1,0 +1,102 @@
+'use strict';
+const path = require('path');
+const fs = require('fs').promises;
+
+function samePath(a, b) {
+  return !!a && !!b && path.relative(path.resolve(a), path.resolve(b)) === '';
+}
+
+function contains(root, child) {
+  if (!root || !child) return false;
+  const rel = path.relative(root, child);
+  return rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel);
+}
+
+// Resolve existing parent junctions too, including when the last few directories
+// have not been created yet. Never create anything while checking a preview.
+async function physicalDirectory(dir) {
+  if (!dir || !path.isAbsolute(dir)) throw new Error('请选择完整的文件夹路径');
+  let cursor = path.resolve(dir);
+  const tail = [];
+  while (true) {
+    try {
+      const st = await fs.lstat(cursor);
+      if (!st.isDirectory() && !st.isSymbolicLink()) throw new Error('路径中已有同名文件：' + cursor);
+    } catch (e) {
+      if (e.code !== 'ENOENT' || cursor === path.dirname(cursor)) throw e;
+      tail.unshift(path.basename(cursor));
+      cursor = path.dirname(cursor);
+      continue;
+    }
+    const resolved = await fs.realpath(cursor);
+    if (!(await fs.stat(resolved)).isDirectory()) throw new Error('请选择文件夹');
+    return path.join(resolved, ...tail);
+  }
+}
+
+async function sourceDirectory(dir, protectedRoots = []) {
+  if (!dir || !path.isAbsolute(dir)) throw new Error('请选择要整理的文件夹');
+  const real = await fs.realpath(dir);
+  if (!(await fs.stat(real)).isDirectory()) throw new Error('请选择要整理的文件夹');
+  if (samePath(real, path.parse(real).root)) throw new Error('请在磁盘中选择具体文件夹');
+  if (protectedRoots.some(root => contains(root, real))) throw new Error('不能整理应用数据或系统目录，请另选文件夹');
+  return real;
+}
+
+// targetRoot can be the source itself, but a file must move into a different
+// directory. A nested junction may not redirect a relative rule outside its root.
+async function destination(workspace, target) {
+  const { scanDir, targetRoot, sample, protectedRoots = [] } = workspace;
+  await verifyDirectory(scanDir, workspace.sourceIdentity);
+  await verifyDirectory(targetRoot, workspace.outputIdentity);
+  const actual = await physicalDirectory(target);
+  const root = await physicalDirectory(targetRoot);
+  const source = await fs.realpath(scanDir);
+  if (samePath(source, actual)) throw new Error('归档位置与原位置相同，请选择子文件夹或其他位置');
+  if (workspace.sourcePath && !samePath(workspace.sourcePath, source)) throw new Error('整理位置已变化，请重新预览');
+  if (workspace.outputPath && !samePath(workspace.outputPath, root)) throw new Error('归档位置已变化，请重新预览');
+  const inside = contains(targetRoot, target);
+  if ((sample && !inside) || (inside && !contains(root, actual))) throw new Error('归档路径超出了指定目录');
+  if (protectedRoots.some(p => contains(p, actual))) throw new Error('不能归档到应用数据或系统目录');
+  return actual;
+}
+
+// Directory mtime changes during a move. Use only stable identity fields so
+// replacing a directory with another one at the same path invalidates the plan.
+async function directoryIdentity(dir) {
+  try {
+    const st = await fs.stat(dir, {bigint:true});
+    if (!st.isDirectory()) throw new Error('请选择文件夹：' + dir);
+    return [st.dev, st.ino, st.birthtimeNs].join(':');
+  } catch (err) {
+    if (err.code === 'ENOENT') return null;
+    throw err;
+  }
+}
+
+async function verifyDirectory(dir, identity) {
+  if (identity && identity !== await directoryIdentity(dir)) {
+    throw new Error('文件夹被替换或移走，请重新预览：' + dir);
+  }
+}
+
+function fileIdentity(st) {
+  return { size: st.size, mtimeMs: st.mtimeMs, ctimeMs: st.ctimeMs, dev: st.dev, ino: st.ino };
+}
+
+async function verifyFile(file, scanDir) {
+  if (!samePath(path.dirname(file.path), scanDir) || path.basename(file.path) !== file.name) {
+    throw new Error('该文件不在当前整理范围内，请重新预览');
+  }
+  const st = await fs.lstat(file.path);
+  const excluded = await require('./windows').attributeExclusion(file.path);
+  if (excluded) throw new Error(excluded + '，保留在原处');
+  if (!st.isFile() || Object.keys(fileIdentity(st)).some(k => file[k] != null && file[k] !== st[k])) {
+    throw new Error('文件已改变，请重新预览后再确认');
+  }
+}
+
+module.exports = {
+  samePath, contains, physicalDirectory, sourceDirectory, directoryIdentity, verifyDirectory,
+  destination, fileIdentity, verifyFile,
+};

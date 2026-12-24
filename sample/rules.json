@@ -1,0 +1,47 @@
+[
+  {
+    "id": "s_a102",
+    "name": "项目 A102",
+    "enabled": true,
+    "keywords": ["A102", "华星科技"],
+    "fields": ["name", "content"],
+    "exts": [],
+    "target": "项目/A102"
+  },
+  {
+    "id": "s_b205",
+    "name": "项目 B205",
+    "enabled": true,
+    "keywords": ["B205", "华星科技"],
+    "fields": ["name", "content"],
+    "exts": [],
+    "target": "项目/B205"
+  },
+  {
+    "id": "s_shot",
+    "name": "截图",
+    "enabled": true,
+    "keywords": ["截图", "screenshot"],
+    "fields": ["name"],
+    "exts": [".png", ".jpg", ".jpeg"],
+    "target": "图片/截图"
+  },
+  {
+    "id": "s_zip",
+    "name": "压缩包",
+    "enabled": true,
+    "keywords": [],
+    "fields": ["name"],
+    "exts": [".zip", ".rar", ".7z"],
+    "target": "压缩包"
+  },
+  {
+    "id": "s_invoice",
+    "name": "发票（未启用的示例）",
+    "enabled": false,
+    "keywords": ["发票"],
+    "fields": ["name", "content"],
+    "exts": [],
+    "target": "票据/发票"
+  }
+]

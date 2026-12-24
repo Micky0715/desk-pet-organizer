@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; img-src 'self' data: blob:">
+<title>pdf render</title>
+<script src="../../../node_modules/pdfjs-dist/build/pdf.js"></script>
+</head>
+<body>
+<script>
+  // Hidden helper: renders scanned PDF pages to PNG so the main process can OCR them.
+  pdfjsLib.GlobalWorkerOptions.workerSrc = '../../../node_modules/pdfjs-dist/build/pdf.worker.js';
+  window.renderPdf = async function (b64, pages) {
+    const bin = atob(b64);
+    const data = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) data[i] = bin.charCodeAt(i);
+    const doc = await pdfjsLib.getDocument({
+      data,
+      cMapUrl: '../../../node_modules/pdfjs-dist/cmaps/',
+      cMapPacked: true,
+      standardFontDataUrl: '../../../node_modules/pdfjs-dist/standard_fonts/',
+      isEvalSupported: false,
+    }).promise;
+    const out = [];
+    try {
+      for (const n of pages) {
+        if (n > doc.numPages) break;
+        const page = await doc.getPage(n);
+        const base = page.getViewport({ scale: 1 });
+        const scale = Math.min(2.5, 2000 / Math.max(base.width, base.height));
+        const vp = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.ceil(vp.width);
+        canvas.height = Math.ceil(vp.height);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        out.push(canvas.toDataURL('image/png'));
+      }
+    } finally {
+      await doc.destroy();
+    }
+    return out;
+  };
+</script>
+</body>
+</html>

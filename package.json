@@ -1,0 +1,75 @@
+{
+  "name": "desk-pet-organizer",
+  "productName": "TidyPet 桌宠整理助手",
+  "version": "0.5.0",
+  "description": "A hand-drawn desktop pet that tidies your Windows desktop: clear files are filed automatically, unclear ones are asked about, and every batch can be undone.",
+  "main": "src/main/main.js",
+  "license": "MIT",
+  "author": "TidyPet contributors",
+  "scripts": {
+    "build:layout": "node scripts/build-layout.js",
+    "prestart": "npm run build:layout",
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "test:sample": "electron scripts/sample-e2e.js",
+    "test:scope": "electron scripts/scope-e2e.js",
+    "test:pet": "electron scripts/pet-e2e.js",
+    "test:appearance": "electron scripts/appearance-e2e.js",
+    "test:topics": "electron scripts/topics-e2e.js",
+    "test:layout": "node scripts/layout-e2e.js",
+    "predist": "npm run build:layout",
+    "make-assets": "electron scripts/make-assets.js",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "io.github.tidypet",
+    "productName": "TidyPet",
+    "directories": {
+      "output": "dist"
+    },
+    "extraResources": [
+      { "from": "native/bin/desktop-icons.exe", "to": "desktop-icons.exe" }
+    ],
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "sample/**/*",
+      "package.json",
+      "!node_modules/canvas/**"
+    ],
+    "asarUnpack": [
+      "node_modules/koffi/**",
+      "node_modules/@koromix/**",
+      "node_modules/regenerator-runtime/**",
+      "node_modules/wasm-feature-detect/**",
+      "node_modules/bmp-js/**",
+      "node_modules/is-url/**",
+      "node_modules/tesseract.js/**",
+      "node_modules/tesseract.js-core/**",
+      "node_modules/@tesseract.js-data/**",
+      "sample/**"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        "portable"
+      ]
+    },
+    "portable": {
+      "artifactName": "TidyPet-${version}-portable-x64.exe"
+    },
+    "npmRebuild": false
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "jszip": "^3.10.2",
+    "koffi": "3.5.1",
+    "pdfjs-dist": "^3.11.174",
+    "tesseract.js": "^7.0.0"
+  }
+}

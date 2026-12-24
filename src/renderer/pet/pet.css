@@ -1,0 +1,193 @@
+:root {
+  --ink: #2f2622;
+  --paper: #fffdf8;
+  --accent: #e8794a;
+  --confirm: #d9534f;
+  --ok: #3d9a6b;
+}
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+}
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- speech bubble ---------- */
+#bubble {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 168px;
+  padding: 7px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  box-shadow: 0 3px 0 rgba(47, 38, 34, .18);
+  word-break: break-all;
+  max-height: 68px;
+  overflow: hidden;
+  animation: pop .18s ease-out;
+}
+#bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 12px;
+  height: 12px;
+  background: var(--paper);
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: translateX(-50%) rotate(45deg);
+}
+#stage[data-state="confirm"] #bubble { cursor: pointer; border-color: var(--confirm); }
+#stage[data-state="confirm"] #bubble::after { border-color: var(--confirm); }
+#progress {
+  margin-top: 5px;
+  height: 4px;
+  border-radius: 2px;
+  background: #eadfd3;
+  overflow: hidden;
+}
+#progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width .25s;
+}
+@keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ---------- pet ---------- */
+#petWrap {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 150px;
+  height: 150px;
+  transform: translateX(-50%);
+  cursor: grab;
+  touch-action: none;
+}
+#petWrap:active { cursor: grabbing; }
+/* Windows sends a click on a fully transparent pixel to the window below.
+   Keep a nearly transparent grip inside line drawings. The space around the
+   pet and the empty speech bubble area still belong to the desktop. */
+#petWrap::before {
+  content: "";
+  position: absolute;
+  inset: 8px 12px;
+  border-radius: 50%;
+  background: rgba(128, 128, 128, .012);
+}
+#pet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .12));
+}
+#shadow {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -4px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .16);
+  z-index: -1;
+  transform-origin: center;
+}
+#badge {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 11px;
+  background: var(--confirm);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  border: 2px solid #fff;
+  animation: pop .2s ease-out;
+}
+
+/* idle: breathing */
+#stage[data-state="idle"] #pet { animation: breathe 3.2s ease-in-out infinite; }
+#stage[data-state="idle"] #shadow { animation: shadowBreathe 3.2s ease-in-out infinite; }
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.035, .965); }
+}
+@keyframes shadowBreathe { 50% { transform: scaleX(1.06); } }
+
+/* working: hopping */
+#stage[data-state="working"] #pet { animation: hop .55s cubic-bezier(.3, .7, .4, 1) infinite; }
+#stage[data-state="working"] #shadow { animation: shadowHop .55s cubic-bezier(.3, .7, .4, 1) infinite; }
+@keyframes hop {
+  0%, 100% { transform: translateY(0) scale(1.06, .94); }
+  15% { transform: translateY(0) scale(.96, 1.04); }
+  50% { transform: translateY(-16px) scale(1, 1); }
+  85% { transform: translateY(0) scale(1.04, .96); }
+}
+@keyframes shadowHop { 50% { transform: scaleX(.75); opacity: .6; } }
+
+/* confirm: head tilt, waiting for the user */
+#stage[data-state="confirm"] #pet { animation: tilt 1.6s ease-in-out infinite; }
+@keyframes tilt {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-6deg); }
+  40% { transform: rotate(5deg); }
+  60% { transform: rotate(0); }
+}
+
+/* done: happy jump + sparkles */
+#stage[data-state="done"] #pet { animation: joy 1s ease-out 2, breathe 3.2s ease-in-out 2s infinite; }
+@keyframes joy {
+  0% { transform: translateY(0) scale(1.08, .92); }
+  30% { transform: translateY(-26px) scale(.95, 1.06) rotate(-4deg); }
+  55% { transform: translateY(0) scale(1.08, .92); }
+  70% { transform: translateY(-10px) rotate(3deg); }
+  100% { transform: translateY(0) scale(1); }
+}
+#sparkles i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ffd25a;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+}
+#stage[data-state="done"] #sparkles i { animation: spark 1.1s ease-out 2; }
+#sparkles i:nth-child(1) { left: 8%; top: 30%; animation-delay: 0s; }
+#sparkles i:nth-child(2) { left: 82%; top: 22%; animation-delay: .15s; background: #7cc6ff; }
+#sparkles i:nth-child(3) { left: 50%; top: 0; animation-delay: .3s; }
+#sparkles i:nth-child(4) { left: 20%; top: 6%; animation-delay: .45s; background: #ff9db0; }
+#sparkles i:nth-child(5) { left: 74%; top: 52%; animation-delay: .2s; background: #9be08c; }
+@keyframes spark {
+  0% { opacity: 0; transform: scale(.2) translateY(6px); }
+  30% { opacity: 1; transform: scale(1.3) translateY(-4px); }
+  100% { opacity: 0; transform: scale(.6) translateY(-18px) rotate(90deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pet, #shadow, #sparkles i { animation: none !important; }
+}

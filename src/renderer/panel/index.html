@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data: blob:; style-src 'self' 'unsafe-inline'">
+<title>TidyPet 桌宠整理助手</title>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="topics.css">
+<link rel="stylesheet" href="../creator/creator.css">
+</head>
+<body>
+  <aside id="side">
+    <button id="changePet" class="brand" aria-haspopup="dialog" aria-controls="appearanceDialog" aria-label="更换形象" title="更换形象">
+      <img id="petThumb" alt="">
+      <span><b>TidyPet</b><span class="edit-pet">更换形象<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6ZM14 5l5 5"/></svg></span></span>
+    </button>
+    <div class="ws-switch" aria-label="整理位置">
+      <div class="side-caption">整理位置</div>
+      <button data-ws="real"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>我的桌面</button>
+      <button data-ws="pick"><svg viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 011-1h6l2 3h8a1 1 0 011 1v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7Z"/><path d="M9 13h6m-3-3v6"/></svg>选择文件夹…</button>
+      <div id="recent" hidden>
+        <select id="recentList" aria-label="最近使用的文件夹"></select>
+      </div>
+    </div>
+    <nav id="nav">
+      <button data-tab="home"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>整理预览</button>
+      <button data-tab="confirm"><svg viewBox="0 0 24 24"><path d="M3 15 6 5h12l3 10v4H3Z"/><path d="M3 13h5l2 3h4l2-3h5"/></svg>待确认 <span class="count" id="navCount" hidden></span></button>
+      <button data-tab="history"><svg viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg>整理记录</button>
+      <button data-tab="rules"><svg viewBox="0 0 24 24"><path d="M5 7h6m4 0h4M5 17h2m4 0h8"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>分类规则</button>
+      <button data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg>设置</button>
+    </nav>
+    <div class="side-foot">
+      <button id="petHome" title="将桌宠移回主屏幕右下方"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8m-16-1v10h14V10M9 20v-6h6v6"/></svg>找回桌宠</button>
+      <button data-ws="sample"><svg viewBox="0 0 24 24"><path d="M9 4h6M10 4v6L4 19q-.5 1 1 1h14q1.5 0 1-1l-6-9V4M8 14h8"/></svg>样例体验</button>
+      <span class="faint" id="version"></span>
+    </div>
+  </aside>
+  <main>
+    <header id="top">
+      <div>
+        <h1 id="title"></h1>
+        <div id="subtitle" class="faint"></div>
+      </div>
+      <div class="spacer"></div>
+      <span id="runState" class="muted"></span>
+      <button id="runBtn" class="primary">整理桌面</button>
+    </header>
+    <div id="sandboxNote" hidden><span>正在体验样例，不会改动你的桌面。</span><button class="small" data-ws="real">预览我的桌面 →</button></div>
+    <dialog id="topicPicker" aria-labelledby="pickerTitle">
+      <h2 id="pickerTitle">自定义主题</h2>
+      <input id="pickerName" type="text" maxlength="100" placeholder="输入主题文件夹名" aria-label="主题文件夹名">
+      <input id="pickerQuery" type="search" placeholder="搜索文件名" aria-label="搜索可添加的文件">
+      <p class="muted">已分组的文件会改到这个主题。这里只调整预览，确认整理后才移动。</p>
+      <div id="pickerFiles"></div>
+      <div class="row"><div class="spacer"></div><button id="pickerCancel">取消</button><button class="primary" id="pickerYes">加入主题</button></div>
+    </dialog>
+    <dialog id="moveDialog" aria-labelledby="moveTitle">
+      <h2 id="moveTitle">确认整理</h2>
+      <div class="move-body">
+        <div id="moveSummary"></div>
+        <div id="moveLayout"></div>
+      </div>
+      <div class="row"><div class="spacer"></div><button id="moveCancel" autofocus>返回预览</button><button class="primary" id="moveYes">确认移动</button></div>
+    </dialog>
+    <div id="restoreBar" hidden>
+      <span id="restoreInfo"></span><div class="spacer"></div><button id="openOutput" class="small">打开归档目录</button><button id="restoreBtn">↶ 恢复原样</button>
+    </div>
+    <dialog id="restoreDialog" aria-labelledby="restoreTitle">
+      <h2 id="restoreTitle">恢复到整理前？</h2>
+      <p id="restoreSummary"></p>
+      <p id="restoreFiles" class="muted">恢复本批文件的原路径和原文件名。已改动、被占用或原处有同名文件的会跳过。待确认项留在原处，已保存的规则保留。</p>
+      <p id="restoreLayout" class="muted" hidden></p>
+      <div class="row"><div class="spacer"></div><button id="restoreCancel" autofocus>取消</button><button class="primary" id="restoreYes">确认恢复</button></div>
+    </dialog>
+    <section id="view" aria-live="off"></section>
+  </main>
+  <dialog id="appearanceDialog" aria-labelledby="editorTitle"></dialog>
+  <script src="../shared/ui.js"></script>
+  <script src="../creator/cutout.js"></script>
+  <script src="../creator/creator.js"></script>
+  <script src="layout.js"></script>
+  <script src="topics.js"></script>
+  <script src="preview.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

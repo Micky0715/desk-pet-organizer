@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'">
+<title>TidyPet</title>
+<link rel="stylesheet" href="pet.css">
+</head>
+<body>
+  <div id="stage" data-state="idle">
+    <div id="bubble" hidden>
+      <span id="bubbleText"></span>
+      <div id="progress" hidden><i></i></div>
+    </div>
+    <div id="petWrap">
+      <div id="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <img id="pet" alt="桌宠" draggable="false">
+      <span id="badge" hidden>0</span>
+      <div id="shadow"></div>
+    </div>
+  </div>
+  <script src="pet.js"></script>
+</body>
+</html>

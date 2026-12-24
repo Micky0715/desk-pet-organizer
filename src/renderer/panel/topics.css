@@ -1,0 +1,46 @@
+/* Archive mode applies to file destinations, independently of icon placement. */
+.archive-modes { display: inline-flex; gap: 3px; padding: 3px; background: var(--bg); border-radius: 10px; }
+.archive-modes button { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; border-radius: 7px; padding: 6px 13px; color: var(--ink-2); font-size: 13.5px; white-space: nowrap; }
+.archive-modes button:hover { color: var(--action); }
+.archive-modes button[aria-pressed=true] { color: var(--action); background: var(--card); font-weight: 600; box-shadow: 0 1px 3px #271b1219; }
+#themeOcr, #allowExisting, #pickerFiles input { width:16px; height:16px; margin:0; flex:none; }
+.topic-head { display:flex; gap:10px; align-items:center; margin:16px 0 12px; }
+.topic-head .muted, #topicPicker .muted, .topic-result p { font-size:12.5px; }
+.topic-head button { flex:none; }
+#topicError:not(:empty) { margin:8px 0; color:var(--bad); }
+.topic-card, .topic-other { margin-bottom:10px; overflow:hidden; box-shadow:none; }
+.topic-line { display:flex; align-items:center; gap:10px; padding:11px 14px 5px; }
+.topic-card.picked { border-color:#e2976b; }
+.topic-card.picked .topic-line, .topic-card.picked summary { background:#fff5eb; }
+.topic-line input[type=text] { flex:1 1 auto; min-width:60px; font-weight:600; padding:4px 8px; background:#fffefa; }
+.topic-tally { font-size:12.5px; color:#71604c; font-variant-numeric:tabular-nums; }
+.topic-line .ghost { color:#98401f; }
+.topic-card summary,.topic-other summary,.topic-review summary { cursor:pointer; color:#695b50; font-size:13px; padding:10px 14px; }
+.topic-card summary { padding:3px 12px 10px 40px; display:flex; align-items:center; gap:7px; font-size:12.5px; }
+.topic-card summary::before { content:"›"; font-weight:bold; font-size:17px; line-height:1; }
+.topic-card details[open] summary::before { transform:rotate(90deg); }
+.topic-card summary span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.topic-file { padding:8px 15px; cursor:pointer; font-size:13px; }
+.topic-file:hover { background:#fff5eb; }
+.topic-file .file-reason { font-size:12.5px; }
+.topic-review { margin:5px 0; border-radius:8px; background:#f4f1eb; overflow-wrap:anywhere; }
+.topic-review > div { font-size:12.5px; padding:0 15px 7px 29px; }
+.topic-review strong { color:#964323; }
+.topic-merge { display:flex; align-items:center; gap:9px; cursor:pointer; font-size:13px; margin-top:10px; }
+#topicPicker[open] { display:flex; flex-direction:column; gap:10px; width:min(580px,90vw); max-height:86vh; overflow:hidden; }
+#topicPicker h2, #topicPicker p { margin:0; overflow-wrap:anywhere; }
+#pickerQuery { border:1px solid var(--line); padding:6px 10px; border-radius:8px; outline-color:var(--accent); }
+#pickerFiles { min-height:0; overflow:auto; border-bottom:1px solid var(--line); }
+#pickerFiles .file-reason { flex:.55; }
+.topic-result { padding:16px 18px; margin-bottom:14px; overflow-wrap:anywhere; }
+.topic-result .row { flex-wrap:wrap; }
+.topic-result p { margin:6px 0 10px; }
+.topic-result button { max-width:100%; overflow-wrap:anywhere; }
+.topic-result .bad { color:var(--bad); }
+@media(max-width:900px) {
+  .archive-modes button { padding:6px 9px; gap:5px; }
+  .archive-modes svg { width:15px; height:15px; }
+  .topic-line { gap:7px; padding:10px 10px 5px; }
+  .topic-line .ghost { padding:4px 3px; }
+  .topic-head .muted { font-size:12px; }
+}

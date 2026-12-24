@@ -1,0 +1,61 @@
+/* Desktop-only setting, shared by preview and confirmation. */
+.layout-card { padding: 8px 6px 0; }
+.layout-line .layout-current.ghost { display: inline-flex; gap: 9px; align-items: center; font-size: 12.5px; color: var(--ink-2); padding-inline: 6px; }
+.layout-current span { color: var(--ink); font-weight: 500; }
+.layout-current svg { width: 14px; height: 14px; }
+.layout-card .layout-line .ghost { color: var(--ink-2); }
+.layout-card .layout-line .ghost:hover { color: var(--action); }
+#layoutOptions:not(:empty) > .layout-warning { margin: 9px 0; }
+#archiveOptions:not([hidden]) + #layoutOptions .layout-card { padding: 3px 10px 10px; border-bottom: 1px solid var(--line); }
+.layout-line { display:flex; align-items:center; flex-wrap:wrap; gap:7px 12px; }
+.layout-line + .layout-line { margin-top:6px; }
+.layout-line > b { font-size:14px; }
+.layout-modes { display:flex; gap:4px; padding:3px; flex-wrap:wrap; background:var(--bg); border-radius:11px; }
+.layout-modes button { padding:4px 11px; border:1px solid transparent; background:transparent; font-size:13px; line-height:1.6; color:#67594e; white-space:nowrap; }
+.layout-modes button:hover { background:#fffaf4; }
+.layout-modes button[aria-pressed=true] { color:var(--action); background:#fff; border-color:#e8e3de; font-weight:600; box-shadow:0 1px 3px #7738210c; }
+.layout-detail,.layout-caption { font-size:12.5px; color:#706051; }
+.layout-line .ghost { color:#98401f; }
+.layout-line .ghost[aria-expanded=true] { background:var(--accent-soft); }
+.layout-result,.layout-warning { font-size:13px; color:#246047; margin:0 0 14px; padding:11px 14px; background:#e5f2e9; border-radius:10px; overflow-wrap:anywhere; }
+.layout-result { display:flex; align-items:baseline; gap:9px; }
+.layout-dot { flex:none; width:8px; height:8px; background:currentColor; border-radius:50%; }
+.layout-result.warn,.layout-warning { background:#fff0cf; color:#884616; }
+.stack-note { font-size:12.5px; margin:7px 0 2px; padding:6px 9px; border-radius:7px; background:#fff0cf; color:#854417; }
+.batch .layout-result { margin:0 16px 10px; }
+.batch .layout-result:last-child { margin-bottom:14px; }
+#restoreBar.warn { background:#ffefcf; color:#77401c; }
+#restoreInfo { flex:1 1 210px; }
+#restoreLayout { font-size:13px; color:#5c4b3b; background:#f3eee6; border-radius:10px; padding:10px 12px; }
+#moveDialog[open] { display:flex; flex-direction:column; max-height:92vh; overflow:hidden; padding:20px 12px 16px 22px; }
+#moveDialog .move-body { flex:1 1 auto; min-height:0; overflow:auto; padding-right:10px; }
+#moveDialog .move-body ~ .row { flex:none; padding:10px 10px 0 0; border-top:1px solid var(--line); }
+#moveDialog:has(.confirm-layout) { width:620px; }
+#moveDialog:has(.confirm-layout) #moveTitle { margin-bottom:10px; }
+#moveDialog:has(.confirm-layout) .loc-path { margin-bottom:6px; }
+#moveDialog:has(.confirm-layout) #moveSummary p { margin:8px 0; font-size:13px; }
+#moveLayout:not(:empty) { margin:10px 0; }
+.confirm-layout { border-top:1px solid var(--line); padding-top:12px; }
+.confirm-layout .layout-detail { margin-top:6px; }
+.layout-caption { margin-top:9px; }
+.plot-pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px; }
+.layout-plot { min-width:0; }
+.plot-title { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#655442; margin:2px 0 5px; }
+.plot-title > span { color:#7a6d60; font-variant-numeric:tabular-nums; }
+.plot-screen { position:relative; overflow:hidden; border-radius:8px; width:100%; background:#efebe3; }
+.plot-screen i { position:absolute; width:min(calc(60% / var(--cols)),calc(70% / var(--rows)),17px); aspect-ratio:1; transform:translate(-50%,-50%); }
+.plot-fixed { position:absolute; left:0; top:0; height:100%; background:#62452e12; }
+.plot-key { margin-top:9px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; font-size:12px; color:#6a5848; }
+.plot-key > span { display:inline-flex; gap:5px; align-items:center; }
+.plot-key i { display:inline-block; width:10px; height:10px; }
+.plot-key .plot-count { color:#523a26; margin-left:auto; font-variant-numeric:tabular-nums; }
+.dot-app { background:#4c81b0; border-radius:50%; }
+.dot-folder { background:#cf712e; clip-path:polygon(0 11%,40% 11%,58% 26%,100% 26%,100% 93%,0 93%); border-radius:15%; }
+.dot-file { background:#448567; clip-path:polygon(12% 0,62% 0,88% 27%,88% 100%,12% 100%); }
+@media (max-width:940px) {
+  .layout-card { padding:5px 2px 0; }
+  .layout-modes { gap:2px; }
+  .layout-modes button { padding:4px 7px; font-size:12.5px; }
+  .layout-line { gap:5px; }
+  .layout-line .small { padding-inline:7px; }
+}
