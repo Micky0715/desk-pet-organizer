@@ -2,13 +2,15 @@
 
 Windows 10 / 11 x64 · v0.5.0 · 中文 / [English](#english) · [MIT](LICENSE)
 
+**[下载 Windows 便携版](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe)** · [SHA-256 校验文件](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe.sha256) · [版本说明](https://github.com/Micky0715/desk-pet-organizer/releases/tag/v0.5.0)
+
 画一只桌宠，或用自己的照片创建角色。选择桌面或任意文件夹，按类型或主题预览文件去向，确认后再移动。不满意时可整批撤回，桌面图标也会尝试回到原来的位置。文档读取和中英文 OCR 都在本机完成，无需账号或 API Key。
 
 **想先试试？** 点面板左下角的「样例体验」，用内置文件走一遍归档、人工确认和「恢复原样」。样例不会移动你的文件或调整真实桌面图标。
 
 ## 第一次试用
 
-1. 按[开发和验证](#开发和验证)运行源码或构建便携版。首次使用选好角色后点「让它上桌」，原窗口会直接进入整理面板。升级前右键旧桌宠或托盘图标选择「退出」。开发版和便携版共用本机配置。
+1. 直接运行下载的 `TidyPet-0.5.0-portable-x64.exe`。此版本未签名，可用上方校验文件核对下载内容。首次使用选好角色后点「让它上桌」，原窗口会直接进入整理面板。升级前右键旧桌宠或托盘图标选择「退出」。开发版和便携版共用本机配置。
 2. 面板关闭后，点任务栏托盘图标或桌宠都能重新打开。点「我的桌面」使用 Windows 返回的桌面路径，或点「选择文件夹…」指定来源。左下角「样例体验」只处理独立的演示文件。
 3. 在「整理预览」上方选择归档方式。默认「集中归档」会把已选文件按类型和规则放进「桌宠整理」或你之前选好的归档目录。选择「按主题归档」可在桌面或所选文件夹下直接创建主题目录。预览不会移动文件或创建目录。
 4. 在「可归档」中核对文件名、目标目录和分类依据。悬停可看完整路径。想先试一个文件，可以取消全选再勾选它。输入筛选词后，点「仅选筛选结果」才能排除筛选外已勾选的文件。
@@ -94,6 +96,10 @@ npm.cmd run dist
 交互参考 [DeskBox](https://github.com/Tianyu199509/DeskBox) 的整理预览与历史，以及 [organize](https://github.com/tfeldmann/organize) 对作用目录与模拟执行的区分。
 
 ## English
+
+**[Download for Windows x64](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe)** · [SHA-256 checksum](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe.sha256) · [Release notes](https://github.com/Micky0715/desk-pet-organizer/releases/tag/v0.5.0)
+
+The portable build runs on Windows 10 and 11 without installation. It is unsigned. Use the checksum above to verify the download.
 
 TidyPet is a Windows x64 companion that sorts loose files in your Desktop or a folder you choose. Select a source, check the destination and preview individual moves. Only checked files move after confirmation. Uncertain items stay in place for review. Sample mode uses its own directories.
 
