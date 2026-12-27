@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; img-src 'self' data: blob:">
 <title>pdf render</title>
-<script src="../../../node_modules/pdfjs-dist/build/pdf.js"></script>
 </head>
 <body>
-<script>
+<script type="module">
+  import * as pdfjsLib from '../../../node_modules/pdfjs-dist/build/pdf.mjs';
   // Hidden helper: renders scanned PDF pages to PNG so the main process can OCR them.
-  pdfjsLib.GlobalWorkerOptions.workerSrc = '../../../node_modules/pdfjs-dist/build/pdf.worker.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = '../../../node_modules/pdfjs-dist/build/pdf.worker.mjs';
   window.renderPdf = async function (b64, pages) {
     const bin = atob(b64);
     const data = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) data[i] = bin.charCodeAt(i);
-    const doc = await pdfjsLib.getDocument({
+    const task = pdfjsLib.getDocument({
       data,
       cMapUrl: '../../../node_modules/pdfjs-dist/cmaps/',
       cMapPacked: true,
       standardFontDataUrl: '../../../node_modules/pdfjs-dist/standard_fonts/',
+      wasmUrl: '../../../node_modules/pdfjs-dist/wasm/',
       isEvalSupported: false,
-    }).promise;
+    });
     const out = [];
     try {
+      const doc=await task.promise;
       for (const n of pages) {
         if (n > doc.numPages) break;
         const page = await doc.getPage(n);
@@ -39,7 +41,7 @@
         out.push(canvas.toDataURL('image/png'));
       }
     } finally {
-      await doc.destroy();
+      await task.destroy();
     }
     return out;
   };

@@ -1,0 +1,331 @@
+{
+  "version": "0.6.0",
+  "platform": "win32 10.0.26200 x64",
+  "node": "v24.16.0",
+  "electron": "45.4.1",
+  "source": {
+    "unitFromSource": {
+      "tests": 121,
+      "pass": 121,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "appModules": "source",
+    "seconds": {
+      "unit": 14.066,
+      "sample": 9.521,
+      "scan": 6.334,
+      "scope": 5.907,
+      "pet": 20.54,
+      "appearance": 21.486,
+      "topics": 9.344,
+      "layout": 17.141,
+      "story": 13.829,
+      "recovery": 8.322,
+      "viewport": 150.66
+    },
+    "views": [
+      "PASS 1366x768 at 100% (1064x680 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 1920x1080 at 100% (1064x740 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 2560x1440 at 100% (1064x740 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 1366x768 at 125% (1064x528 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 1920x1080 at 125% (1064x740 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 2560x1440 at 125% (1064x740 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 1366x768 at 150% (894x424 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 1920x1080 at 150% (1064x632 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 2560x1440 at 150% (1064x740 DIP), home, confirm, topics, picker, draw, words"
+    ]
+  },
+  "packed": {
+    "unitFromSource": {
+      "tests": 121,
+      "pass": 121,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "appModules": "ASAR",
+    "seconds": {
+      "unit": 15.284,
+      "sample": 9.712,
+      "scan": 6.234,
+      "scope": 5.542,
+      "pet": 17.705,
+      "appearance": 19.239,
+      "topics": 7.254,
+      "layout": 9.476,
+      "story": 24.021,
+      "recovery": 14.647,
+      "viewport": 146.465
+    },
+    "views": [
+      "PASS 1366x768 at 100% (1064x680 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 1920x1080 at 100% (1064x740 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 2560x1440 at 100% (1064x740 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 1366x768 at 125% (1064x528 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 1920x1080 at 125% (1064x740 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 2560x1440 at 125% (1064x740 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 1366x768 at 150% (894x424 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 1920x1080 at 150% (1064x632 DIP), home, confirm, topics, picker, draw, words",
+      "PASS 2560x1440 at 150% (1064x740 DIP), home, confirm, topics, picker, draw, words"
+    ]
+  },
+  "targeted": {
+    "behavior": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "prefs": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "recovery": {
+      "tests": 37,
+      "pass": 37,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "concurrency": {
+    "test": "second instance during copy",
+    "source": true,
+    "asar": true
+  },
+  "executable": {
+    "name": "TidyPet-0.6.0-portable-x64.exe",
+    "pe": {
+      "launcher": "x86",
+      "application": "x64",
+      "nativeHelper": "x64"
+    },
+    "bytes": 129653342,
+    "sha256": "1e01eaa5746a1a6569d646ec115124b177845719a31f78b89a0341297fce48f3",
+    "smokeMs": {
+      "portable": 59690,
+      "unpacked": 8098
+    },
+    "msIncludes": "Launcher, OCR, sample filing, restoration and synthetic desktop check",
+    "appFilesChecked": 67,
+    "entries": 793,
+    "helperSha256": "87e5f307ede670e66bd8c391d29456ef24d0d5650c9d7f709052963aeb7e1328",
+    "archiveSha256": "1803da375f2d16b9a7573ec45503e2a6aa6f3867f5525c20330dedd01e2a393b"
+  },
+  "rendering": {
+    "cmark": [
+      {
+        "name": "README-1012-light",
+        "cached": 4,
+        "shades": 133,
+        "width": 1012,
+        "column": 933,
+        "links": 31,
+        "images": 6,
+        "overflow": [],
+        "logo": 512,
+        "previewWidth": 933,
+        "previewTop": 351,
+        "previewLeft": 32,
+        "previewBottom": 874,
+        "font": "16px"
+      },
+      {
+        "name": "README-375-light",
+        "cached": 4,
+        "shades": 66,
+        "width": 375,
+        "column": 328,
+        "links": 31,
+        "images": 6,
+        "overflow": [],
+        "logo": 512,
+        "previewWidth": 328,
+        "previewTop": 385,
+        "previewLeft": 16,
+        "previewBottom": 568,
+        "font": "16px"
+      },
+      {
+        "name": "README-1012-dark",
+        "cached": 4,
+        "shades": 133,
+        "width": 1012,
+        "column": 933,
+        "links": 31,
+        "images": 6,
+        "overflow": [],
+        "logo": 512,
+        "previewWidth": 933,
+        "previewTop": 351,
+        "previewLeft": 32,
+        "previewBottom": 874,
+        "font": "16px"
+      },
+      {
+        "name": "README.zh-CN-1012-light",
+        "cached": 4,
+        "shades": 133,
+        "width": 1012,
+        "column": 933,
+        "links": 31,
+        "images": 6,
+        "overflow": [],
+        "logo": 512,
+        "previewWidth": 933,
+        "previewTop": 351,
+        "previewLeft": 32,
+        "previewBottom": 874,
+        "font": "16px"
+      },
+      {
+        "name": "README.zh-CN-375-light",
+        "cached": 4,
+        "shades": 66,
+        "width": 375,
+        "column": 328,
+        "links": 31,
+        "images": 6,
+        "overflow": [],
+        "logo": 512,
+        "previewWidth": 328,
+        "previewTop": 361,
+        "previewLeft": 16,
+        "previewBottom": 544,
+        "font": "16px"
+      },
+      {
+        "name": "README.zh-CN-1012-dark",
+        "cached": 4,
+        "shades": 133,
+        "width": 1012,
+        "column": 933,
+        "links": 31,
+        "images": 6,
+        "overflow": [],
+        "logo": 512,
+        "previewWidth": 933,
+        "previewTop": 351,
+        "previewLeft": 32,
+        "previewBottom": 874,
+        "font": "16px"
+      }
+    ],
+    "marked": [
+      {
+        "name": "README-1012-light",
+        "cached": 4,
+        "shades": 133,
+        "width": 1012,
+        "column": 933,
+        "links": 31,
+        "images": 6,
+        "overflow": [],
+        "logo": 512,
+        "previewWidth": 933,
+        "previewTop": 351,
+        "previewLeft": 32,
+        "previewBottom": 874,
+        "font": "16px"
+      },
+      {
+        "name": "README-375-light",
+        "cached": 4,
+        "shades": 66,
+        "width": 375,
+        "column": 328,
+        "links": 31,
+        "images": 6,
+        "overflow": [],
+        "logo": 512,
+        "previewWidth": 328,
+        "previewTop": 385,
+        "previewLeft": 16,
+        "previewBottom": 568,
+        "font": "16px"
+      },
+      {
+        "name": "README-1012-dark",
+        "cached": 4,
+        "shades": 133,
+        "width": 1012,
+        "column": 933,
+        "links": 31,
+        "images": 6,
+        "overflow": [],
+        "logo": 512,
+        "previewWidth": 933,
+        "previewTop": 351,
+        "previewLeft": 32,
+        "previewBottom": 874,
+        "font": "16px"
+      },
+      {
+        "name": "README.zh-CN-1012-light",
+        "cached": 4,
+        "shades": 133,
+        "width": 1012,
+        "column": 933,
+        "links": 31,
+        "images": 6,
+        "overflow": [],
+        "logo": 512,
+        "previewWidth": 933,
+        "previewTop": 351,
+        "previewLeft": 32,
+        "previewBottom": 874,
+        "font": "16px"
+      },
+      {
+        "name": "README.zh-CN-375-light",
+        "cached": 4,
+        "shades": 66,
+        "width": 375,
+        "column": 328,
+        "links": 31,
+        "images": 6,
+        "overflow": [],
+        "logo": 512,
+        "previewWidth": 328,
+        "previewTop": 361,
+        "previewLeft": 16,
+        "previewBottom": 544,
+        "font": "16px"
+      },
+      {
+        "name": "README.zh-CN-1012-dark",
+        "cached": 4,
+        "shades": 133,
+        "width": 1012,
+        "column": 933,
+        "links": 31,
+        "images": 6,
+        "overflow": [],
+        "logo": 512,
+        "previewWidth": 933,
+        "previewTop": 351,
+        "previewLeft": 32,
+        "previewBottom": 874,
+        "font": "16px"
+      }
+    ]
+  },
+  "limits": [
+    "Synthetic files only",
+    "Injected Shell positions",
+    "Simulated cursor and viewport bounds",
+    "Unpublished, unsigned local build",
+    "Actual devices and Explorer layout not verified"
+  ]
+}

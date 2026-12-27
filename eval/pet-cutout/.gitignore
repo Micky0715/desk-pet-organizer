@@ -1,0 +1,8 @@
+cache/
+images/
+masks/
+cases/
+comparisons/
+predictions/
+reports/
+__pycache__/

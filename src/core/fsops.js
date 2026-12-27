@@ -6,14 +6,19 @@
 const fs = require('fs');
 const fsp = fs.promises;
 const path = require('path');
+const {proof,verify} = require('./file-proof');
 
 const realFs = {
-  rename: process.platform === 'win32' ? require('./windows').renameExclusive : (a, b) => fsp.rename(a, b),
+  rename: process.platform === 'win32' ? require('./windows').renameExclusive : async (a,b) => {
+    // POSIX rename can replace b. A hard link reserves b exclusively.
+    await fsp.link(a,b);
+    try { await fsp.unlink(a); } catch (error) { error.uncertain = true; throw error; }
+  },
   copyFile: (a, b, mode) => fsp.copyFile(a, b, mode),
   unlink: (a) => fsp.unlink(a),
   stat: (a) => fsp.stat(a),
   utimes: (a, at, mt) => fsp.utimes(a, at, mt),
-  mkdir: (a) => fsp.mkdir(a, { recursive: true }),
+  mkdir: (a) => fsp.mkdir(a),
   rmdir: (a) => fsp.rmdir(a),
 };
 
@@ -21,7 +26,8 @@ async function exists(p) {
   try {
     await fsp.lstat(p);
     return true;
-  } catch {
+  } catch (e) {
+    if (e.code !== 'ENOENT' && e.code !== 'ENOTDIR') throw e;
     return false;
   }
 }
@@ -79,32 +85,47 @@ function explainError(err) {
  * Moves src to an exact destination path. Falls back to copy + delete across volumes.
  * Never overwrites: throws EEXIST if dest is taken.
  */
-async function moveExact(src, dest, impl = realFs) {
-  if (await exists(dest)) {
-    const e = new Error('dest exists');
-    e.code = 'EEXIST';
-    throw e;
-  }
+async function moveExact(src, dest, impl = realFs, options = {}) {
+  const start = options.from || await proof(src);
+  if (await exists(dest)) throw Object.assign(new Error('目标已存在'),{code:'EEXIST'});
+  await verify(src, start, true);
+  // Hashing can outlive a directory replacement. Recheck the selected
+  // locations after all slow preparation and before writing any file.
+  await options.validate?.(false);
   try {
     await impl.rename(src, dest);
+    return start;
   } catch (err) {
     if (err.code !== 'EXDEV') throw err;
-    const st = await impl.stat(src);
+  }
+
+  // Keep both copies if any step is uncertain, including a crash after copy.
+  // A size comparison alone cannot establish the content of the second file.
+  const from = start.sha256 ? start : await proof(src,true);
+  await verify(src,start,true);
+  await options.checkpoint?.('copying',from);
+  await options.validate?.(false);
+  try {
     await impl.copyFile(src, dest, fs.constants.COPYFILE_EXCL);
-    const st2 = await impl.stat(dest);
-    if (st2.size !== st.size) {
-      await impl.unlink(dest).catch(() => {});
-      throw new Error('copy verification failed');
-    }
-    await impl.utimes(dest, st.atime, st.mtime).catch(() => {});
-    try {
+    const copied = await proof(dest,true);
+    if (copied.size !== from.size || copied.sha256 !== from.sha256) throw new Error('跨盘复制校验失败');
+    await options.checkpoint?.('verified',from,copied);
+    const check = async () => {
+      await options.validate?.(true);
+      await verify(dest,copied,true);
+      await verify(src,from,true);
+      await options.validate?.(true);
+    };
+    if (process.platform === 'win32' && impl.unlink === realFs.unlink) {
+      await require('./windows').commitCopy(src,dest,check);
+    } else {
+      await check();
       await impl.unlink(src);
-    } catch (unlinkErr) {
-      // Could not remove the original (e.g. it is open). Roll back the copy so
-      // the file is never duplicated or half-moved.
-      await impl.unlink(dest).catch(() => {});
-      throw unlinkErr;
     }
+    return copied;
+  } catch (err) {
+    err.uncertain = err.code !== 'EEXIST';
+    throw err;
   }
 }
 

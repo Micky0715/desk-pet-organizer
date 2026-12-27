@@ -142,13 +142,7 @@ async function main() {
   // A stand-in shortcut; the scanner skips .lnk by type.
   fs.writeFileSync(path.join(SAMPLE, 'shortcut.lnk'), Buffer.from([0x4c, 0, 0, 0]));
 
-  // App icon from the built-in pet.
-  const svg = fs.readFileSync(path.join(ROOT, 'assets', 'pets', 'default-cat.svg'), 'utf8');
-  const iconHtml = `<html><body style="margin:0;background:transparent;"><img style="width:256px;height:256px;display:block" src="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}"></body></html>`;
-  const iconWin = new BrowserWindow({ show: false, transparent: true, frame: false, width: 256, height: 256, webPreferences: { offscreen: true } });
-  await load(iconWin, iconHtml, 256, 256);
-  const icon = await iconWin.webContents.capturePage({ x: 0, y: 0, width: 256, height: 256 });
-  fs.writeFileSync(path.join(ROOT, 'assets', 'icon.png'), icon.resize({ width: 256, height: 256 }).toPNG());
+  await require('./brand').makeLogo();
 
   for (const f of fs.readdirSync(DESK)) console.log('sample:', f, fs.statSync(path.join(DESK, f)).size);
   console.log('icon:', fs.statSync(path.join(ROOT, 'assets', 'icon.png')).size);

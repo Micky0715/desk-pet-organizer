@@ -2,11 +2,14 @@
 
 const path = require('path');
 const { samePath, contains, sourceDirectory, physicalDirectory } = require('../core/locations');
-const { preparePlan, describePlan, applyPlan, organize, confirmPending } = require('../core/organizer');
+const { preparePlan, describePlan, retargetPlan, applyPlan, organize, confirmPending } = require('../core/organizer');
 const { normalizeRule, validateRule } = require('../core/rules');
 const { defaultRoot } = require('./store');
+const {PreferenceStore,keywordFor}=require('../core/preferences');
+const {normalizeDictionary}=require('../core/topic-dictionary');
 const { MODES, DEFAULT_MODE, iconId, arrange, overlapCount } = require('../core/layout');
 const { selectTopics,prepareTopicMoves } = require('../core/topic-moves');
+const {layoutComplete}=require('./desktop-layout');
 
 // Keep scope IDs, preview tokens and filesystem paths in the main process.
 // A renderer can choose entries of the current preview, never supply a move list.
@@ -21,6 +24,20 @@ class Scopes {
     this.revision = 0;
     this.preview = null;
   }
+
+  available() {
+    if (this.writing) throw new Error('正在处理文件，请稍后再试');
+  }
+
+  async exclusive(fn) {
+    this.available();
+    this.writing=true;
+    try { return await fn(); } finally { this.writing=false; }
+  }
+
+  run(...args) { return this.exclusive(()=>this._run(...args)); }
+  confirm(...args) { return this.exclusive(()=>this._confirm(...args)); }
+  undo(...args) { return this.exclusive(()=>this._undo(...args)); }
 
   invalidate() {
     this.preview = null;
@@ -37,6 +54,7 @@ class Scopes {
   scope(id) {
     return {
       ...this.store.ws(id),
+      reviewPaths:this.batches(id).flatMap(b=>b.items.filter(i=>i.review).map(i=>i.src)),
       sample: id === 'sample',
       checkAttributes: this.checkAttributes && id !== 'sample',
       protectedRoots: id === 'sample' ? [] : this.protectedRoots,
@@ -57,7 +75,7 @@ class Scopes {
       const history = this.batches(id);
       ws.pending = ws.pending.filter(p => {
         const b = history.find(b => b.id === p.batchId);
-        return b && !b.restoreStarted && !b.undo && samePath(path.dirname(p.path), ws.scanDir)
+        return b && !b.items.some(i=>i.review && samePath(i.src,p.path)) && !b.restoreStarted && !b.undo && samePath(path.dirname(p.path), ws.scanDir)
           && !b.items.some(i => i.status === 'moved' && samePath(i.src, p.path));
       });
     }
@@ -65,12 +83,15 @@ class Scopes {
   }
 
   activate(id) {
+    this.available();
     this.invalidate();
     return this.store.activate(id);
   }
 
   async pick(dir) {
+    this.available();
     const canonical = await sourceDirectory(dir, this.protectedRoots);
+    this.available();
     const desktop = this.store.ws('real').scanDir;
     this.invalidate();
     if (samePath(dir, desktop) || samePath(canonical, desktop)) return this.store.activate('real');
@@ -78,22 +99,66 @@ class Scopes {
   }
 
   async configure(id, patch) {
+    this.available();
     const ws = this.requireActive(id);
     if (id === 'sample') throw new Error('样例目录固定，请在左侧选择真实位置');
     if (patch.targetRoot || patch.resetTarget) {
       const next = patch.resetTarget ? defaultRoot(ws.scanDir) : patch.targetRoot;
       const real = await physicalDirectory(next);
+      this.available();
+      this.requireActive(id);
       if (this.protectedRoots.some(p => contains(p, real))) throw new Error('不能将应用数据或系统目录设为归档目录');
       // Previously suggested targets are tied to the old root.
       if (!samePath(ws.targetRoot, next)) ws.pending = [];
       ws.targetRoot = next;
     }
+    if (typeof patch.strictVerification==='boolean') ws.strictVerification=patch.strictVerification;
     if (typeof patch.byType === 'boolean') ws.byType = patch.byType;
     this.invalidate();
     this.store.save();
   }
 
+  preferenceView(id) {
+    return new PreferenceStore(this.store.ws(id).preferences).view();
+  }
+
+  updateLearning(id,patch) {
+    this.available();
+    const ws=this.requireActive(id);
+    if (id==='sample') throw Error('样例不会记录偏好');
+    const before={preferences:ws.preferences,dictionary:ws.dictionary};
+    if (patch.action==='dictionary') {
+      ws.dictionary=normalizeDictionary(patch.rows);
+    } else {
+      const prefs=new PreferenceStore(ws.preferences);
+      prefs.update(patch);
+      ws.preferences=prefs.data;
+    }
+    try {this.store.save();}
+    catch(e) {Object.assign(ws,before);throw e;}
+    this.invalidate();
+    return this.preferenceView(id);
+  }
+
+  rememberChoices(id,choices) {
+    if (id==='sample'||!choices.length) return;
+    const ws=this.store.ws(id),prefs=new PreferenceStore(ws.preferences);
+    if (!prefs.data.learn) return;
+    // One batch edit is one confirmation per keyword. Mixed destinations
+    // within the same edit do not constitute a preference.
+    const unique=new Map();
+    for (const choice of choices) {
+      const key=keywordFor(choice.name,ws.dictionary)?.toLowerCase();
+      if (!key) continue;
+      if (!unique.has(key)) unique.set(key,choice);
+      else if (unique.get(key)?.target!==choice.target) unique.set(key,null);
+    }
+    for (const choice of unique.values()) if (choice) prefs.observe(choice,ws.dictionary);
+    if (unique.size) ws.preferences=prefs.data;
+  }
+
   saveRules(id, rules) {
+    this.available();
     const ws = this.requireActive(id);
     const list = rules.map(normalizeRule);
     for (const r of list) {
@@ -110,6 +175,7 @@ class Scopes {
   }
 
   async previewFiles(id, onProgress, {archiveMode='central',ocr=false}={}) {
+    this.available();
     this.requireActive(id);
     if (id === 'sample') throw new Error('请使用样例体验');
     if (!['central','topics'].includes(archiveMode)) throw new Error('请选择有效的归档方式');
@@ -128,7 +194,20 @@ class Scopes {
       reason: desktop.reason, count: desktop.view?.icons.length, overlap:desktop.overlap } };
   }
 
+  async retarget({workspace,previewId,ids},target) {
+    return this.exclusive(async()=>{
+      this.requireActive(workspace);
+      const before=this.preview;
+      if (!before || before.id!==workspace || before.plan.id!==previewId) throw Error('预览已过期，请重新预览');
+      const plan=await retargetPlan(before.plan,ids,target);
+      if (this.preview!==before) throw Error('预览已过期，请重新预览');
+      this.preview={...before,plan};
+      return describePlan(plan);
+    });
+  }
+
   async reviewTopics({workspace,previewId,topics}) {
+    this.available();
     this.requireActive(workspace);
     const preview=this.preview;
     if (preview?.id!==workspace || !preview.plan.suggestions || preview.plan.id!==previewId) {
@@ -143,6 +222,7 @@ class Scopes {
   }
 
   setLayout(id,mode) {
+    this.available();
     const ws=this.requireActive(id);
     if (id!=='real' || !MODES.includes(mode)) throw new Error('请选择有效的桌面排列方式');
     // Changes presentation only. Keep the preview token and checked rows.
@@ -168,13 +248,23 @@ class Scopes {
 
   newerLayout(batch) {
     const all=this.batches('real');
-    return all.slice(all.indexOf(batch)+1).some(b=>b.layout?.before && b.layout.phase!=='restored' &&
+    return all.slice(all.indexOf(batch)+1).some(b=>b.layout?.before && !layoutComplete(b.layout) &&
       (b.layout.only || b.items.some(it=>it.status==='moved') || b.restoreStarted));
   }
 
-  async run(id, options, onProgress) {
+  async inspectRestore(id,batchId) {
+    this.available();
+    this.requireActive(id);
+    const batch=this.batches(id).find(b=>b.id===batchId);
+    if (id!=='real' || !batch?.layout?.before || !this.desktopLayout) throw new Error('本批没有桌面布局记录');
+    if (this.newerLayout(batch)) throw new Error('请先撤回较新的桌面排列');
+    return this.desktopLayout.inspectRestore(batch);
+  }
+
+  async _run(id, options, onProgress) {
     const ws = this.requireActive(id);
     const common = { journal: this.journal(id), onProgress };
+    const startTime=Date.now();
     let res;
     if (options.iconsOnly && id!=='real') throw new Error('只有系统桌面可以调整图标');
     if (id === 'sample') {
@@ -225,6 +315,9 @@ class Scopes {
       }
       res = await applyPlan({ ...common, plan, layout, selectedIds: options.selectedIds,
         label: plan.topics ? '按主题归档' : id === 'real' ? '整理我的桌面' : '整理文件夹 · ' + path.basename(ws.scanDir) });
+      this.rememberChoices(id,res.moved.filter(m=>m.decidedBy==='user' && (!plan.topics||!m.evidence?.length))
+        .map(m=>({name:m.name,target:plan.topics?path.basename(m.targetDir):m.targetDir,
+          mode:plan.topics?'topics':'central',origin:plan.topics?'topic':'preview'})));
       if (!plan.topics) ws.setupDone = true;
     }
     ws.pending = res.batch.topics
@@ -234,10 +327,14 @@ class Scopes {
       onProgress?.({phase:'layout',text:'正在核对桌面布局…'});
       await this.desktopLayout.place(common.journal,res.batch);
     }
+    if (res.batch.summary) {
+      res.batch.summary.elapsedMs=Date.now()-startTime;
+      await common.journal.save();
+    }
     return res;
   }
 
-  async confirm({workspace: id, id: itemId, targetDir, saveRule}) {
+  async _confirm({workspace: id, id: itemId, targetDir, saveRule}) {
     const ws = this.requireActive(id);
     const item = ws.pending.find(p => p.id === itemId);
     if (!item) throw new Error('这一项已经处理过了');
@@ -248,8 +345,9 @@ class Scopes {
       await this.journal(id).save();
     }
     const r = await confirmPending({ workspace: this.scope(id), journal: this.journal(id), item, targetDir, saveRule });
-    if (r.ok || r.error === '文件已不在原处') ws.pending = ws.pending.filter(p => p.id !== itemId);
+    if (r.ok || r.item?.review || r.error === '文件已不在原处') ws.pending = ws.pending.filter(p => p.id !== itemId);
     if (r.rule) ws.rules.push(r.rule);
+    else if (r.ok) this.rememberChoices(id,[{name:item.name,target:r.item.targetDir,mode:'central',origin:'pending'}]);
     this.store.save();
     if (r.ok && id==='real' && batch.layout?.before && this.desktopLayout && !this.newerLayout(batch)) {
       await this.desktopLayout.place(this.journal(id),batch);
@@ -257,15 +355,40 @@ class Scopes {
     return r;
   }
 
-  async undo(id, batchId) {
+  async recheck({workspace:id,batchId,itemId,confirmLegacy}) {
+    return this.exclusive(async()=>{
+      this.requireActive(id);
+      if (!this.batches(id).some(b=>b.id===batchId)) throw new Error('该记录不属于当前位置');
+      this.invalidate();
+      const result=await this.journal(id).recheck(batchId,itemId,confirmLegacy===true);
+      this.reconcile();
+      return result;
+    });
+  }
+
+  async _undo(id,batchId,onProgress,{snapshot=false,iconsOnly=false}={}) {
     const ws = this.requireActive(id);
-    if (!this.batches(id).some(b => b.id === batchId)) throw new Error('这批文件不属于当前整理位置');
+    const record=this.batches(id).find(b=>b.id===batchId);
+    if (!record) throw new Error('这批文件不属于当前整理位置');
+    const desktop=id==='real' && record.layout?.before && this.desktopLayout;
+    if (iconsOnly && (!desktop || (!record.layout.only && !record.restoreStarted && !record.undo) ||
+        record.items.some(it=>it.status==='moved' && !it.review))) {
+      throw new Error('本批仍有文件未撤回或没有桌面布局，请重新查看记录');
+    }
     this.invalidate();
-    const { batch, results } = await this.journal(id).undo(batchId);
+    if (iconsOnly && (record.restoreStarted || record.undo)) {
+      // Rechecking coordinates must not repeat file operations, remove a
+      // directory, clear a pending list or change the original undo time.
+      await this.desktopLayout.restore(this.journal(id),record,this.newerLayout(record),{snapshot,again:true});
+      return [];
+    }
+    const { batch, results } = await this.journal(id).undo(batchId,onProgress,{requireReview:true});
     ws.pending = ws.pending.filter(item => item.batchId !== batchId);
     this.store.save();
-    if (id==='real' && batch.layout?.before && this.desktopLayout) {
-      await this.desktopLayout.restore(this.journal(id),batch,this.newerLayout(batch));
+    if (desktop) {
+      const restored=new Set(results.filter(r=>r.ok).map(r=>r.id));
+      const fresh=batch.items.filter(it=>restored.has(it.id)).map(it=>iconId(it.src));
+      await this.desktopLayout.restore(this.journal(id),batch,this.newerLayout(batch),{snapshot,fresh});
     }
     return results;
   }

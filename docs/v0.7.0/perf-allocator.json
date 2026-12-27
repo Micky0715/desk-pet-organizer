@@ -1,0 +1,318 @@
+[
+  {
+    "mode": "base",
+    "loadMs": 401.78,
+    "peakMiB": 720.59,
+    "rows": [
+      {
+        "id": 1,
+        "ms": 797.34,
+        "alpha": "74175674aaa83b906d8b289c8ae4feb130af57d1367d9d6893a76e089dd71558",
+        "rss": 450.57
+      },
+      {
+        "id": 7,
+        "ms": 635.98,
+        "alpha": "940b64b1f576d3eee9e3a900acefea3d3ae556e8979796db264331d5b11ebc5b",
+        "rss": 656.03
+      },
+      {
+        "id": 9,
+        "ms": 628.89,
+        "alpha": "c10faf48f7d09ba56e63b5c2b4640a10bb0419b8ca90e9fe24abb8c90524aad2",
+        "rss": 666.87
+      },
+      {
+        "id": 15,
+        "ms": 861.1,
+        "alpha": "67e70c7701aacaac0beba68d70b7e7cadedb4f432ca64c4fe3a3bf617e5c8041",
+        "rss": 677.16
+      },
+      {
+        "id": 21,
+        "ms": 857.74,
+        "alpha": "1c5cd95928c7cd41c21e7c9e640db6a25d45e2328b767139b9157b962da411a7",
+        "rss": 690.35
+      },
+      {
+        "id": 29,
+        "ms": 579.76,
+        "alpha": "4168eb1f01f4f62ef3761c09eec0d913ed87949b724672c5cd57edeb21a78ed3",
+        "rss": 699.1
+      },
+      {
+        "id": 43,
+        "ms": 621.84,
+        "alpha": "c96f5ae86420ab1f588561867a5e12c84ebbf65e77450f56293d85d360e79ae4",
+        "rss": 671.17
+      },
+      {
+        "id": 51,
+        "ms": 680.01,
+        "alpha": "43303f71220a5b95d11fe0531aac2911a271529e80caffd359c1f6fa4d172811",
+        "rss": 676.86
+      },
+      {
+        "id": 60,
+        "ms": 713.43,
+        "alpha": "a523419952628d32dde9e3474569f9218e791ac3781d5999ac5817a8783810f3",
+        "rss": 685.67
+      },
+      {
+        "id": 67,
+        "ms": 653.59,
+        "alpha": "d4057e955637550fa1eeb3cfcff6c098e8371dc1bd82575f70f2c6556c9f38b8",
+        "rss": 693.02
+      },
+      {
+        "id": 72,
+        "ms": 642,
+        "alpha": "716814c98a44261397bb149148a0301b85052c8b1cc69e3e9b0a7cc7454ff17d",
+        "rss": 707.73
+      },
+      {
+        "id": 85,
+        "ms": 621.85,
+        "alpha": "295028d1b4b72bdb85498ba8d02f703d26f9b9111c41cfdba5b026a11f934a9f",
+        "rss": 688.26
+      }
+    ]
+  },
+  {
+    "mode": "no-arena",
+    "loadMs": 434.99,
+    "peakMiB": 487.49,
+    "rows": [
+      {
+        "id": 1,
+        "ms": 881.81,
+        "alpha": "74175674aaa83b906d8b289c8ae4feb130af57d1367d9d6893a76e089dd71558",
+        "rss": 184.48
+      },
+      {
+        "id": 7,
+        "ms": 928,
+        "alpha": "940b64b1f576d3eee9e3a900acefea3d3ae556e8979796db264331d5b11ebc5b",
+        "rss": 189.63
+      },
+      {
+        "id": 9,
+        "ms": 697.33,
+        "alpha": "c10faf48f7d09ba56e63b5c2b4640a10bb0419b8ca90e9fe24abb8c90524aad2",
+        "rss": 200.04
+      },
+      {
+        "id": 15,
+        "ms": 1126.32,
+        "alpha": "67e70c7701aacaac0beba68d70b7e7cadedb4f432ca64c4fe3a3bf617e5c8041",
+        "rss": 206.69
+      },
+      {
+        "id": 21,
+        "ms": 1245.21,
+        "alpha": "1c5cd95928c7cd41c21e7c9e640db6a25d45e2328b767139b9157b962da411a7",
+        "rss": 221.91
+      },
+      {
+        "id": 29,
+        "ms": 949.19,
+        "alpha": "4168eb1f01f4f62ef3761c09eec0d913ed87949b724672c5cd57edeb21a78ed3",
+        "rss": 230.07
+      },
+      {
+        "id": 43,
+        "ms": 928.6,
+        "alpha": "c96f5ae86420ab1f588561867a5e12c84ebbf65e77450f56293d85d360e79ae4",
+        "rss": 205.4
+      },
+      {
+        "id": 51,
+        "ms": 861.3,
+        "alpha": "43303f71220a5b95d11fe0531aac2911a271529e80caffd359c1f6fa4d172811",
+        "rss": 210
+      },
+      {
+        "id": 60,
+        "ms": 860.32,
+        "alpha": "a523419952628d32dde9e3474569f9218e791ac3781d5999ac5817a8783810f3",
+        "rss": 218.97
+      },
+      {
+        "id": 67,
+        "ms": 832.16,
+        "alpha": "d4057e955637550fa1eeb3cfcff6c098e8371dc1bd82575f70f2c6556c9f38b8",
+        "rss": 226.71
+      },
+      {
+        "id": 72,
+        "ms": 798.04,
+        "alpha": "716814c98a44261397bb149148a0301b85052c8b1cc69e3e9b0a7cc7454ff17d",
+        "rss": 237.13
+      },
+      {
+        "id": 85,
+        "ms": 758.82,
+        "alpha": "295028d1b4b72bdb85498ba8d02f703d26f9b9111c41cfdba5b026a11f934a9f",
+        "rss": 217.22
+      }
+    ]
+  },
+  {
+    "mode": "no-cache",
+    "loadMs": 432.34,
+    "peakMiB": 491.54,
+    "rows": [
+      {
+        "id": 1,
+        "ms": 1164.29,
+        "alpha": "74175674aaa83b906d8b289c8ae4feb130af57d1367d9d6893a76e089dd71558",
+        "rss": 184.71
+      },
+      {
+        "id": 7,
+        "ms": 1040.91,
+        "alpha": "940b64b1f576d3eee9e3a900acefea3d3ae556e8979796db264331d5b11ebc5b",
+        "rss": 189.37
+      },
+      {
+        "id": 9,
+        "ms": 978.03,
+        "alpha": "c10faf48f7d09ba56e63b5c2b4640a10bb0419b8ca90e9fe24abb8c90524aad2",
+        "rss": 185.34
+      },
+      {
+        "id": 15,
+        "ms": 1188.83,
+        "alpha": "67e70c7701aacaac0beba68d70b7e7cadedb4f432ca64c4fe3a3bf617e5c8041",
+        "rss": 195.21
+      },
+      {
+        "id": 21,
+        "ms": 913.73,
+        "alpha": "1c5cd95928c7cd41c21e7c9e640db6a25d45e2328b767139b9157b962da411a7",
+        "rss": 207.99
+      },
+      {
+        "id": 29,
+        "ms": 1251.61,
+        "alpha": "4168eb1f01f4f62ef3761c09eec0d913ed87949b724672c5cd57edeb21a78ed3",
+        "rss": 222.14
+      },
+      {
+        "id": 43,
+        "ms": 1110.92,
+        "alpha": "c96f5ae86420ab1f588561867a5e12c84ebbf65e77450f56293d85d360e79ae4",
+        "rss": 233.65
+      },
+      {
+        "id": 51,
+        "ms": 1284.87,
+        "alpha": "43303f71220a5b95d11fe0531aac2911a271529e80caffd359c1f6fa4d172811",
+        "rss": 209.1
+      },
+      {
+        "id": 60,
+        "ms": 1027.54,
+        "alpha": "a523419952628d32dde9e3474569f9218e791ac3781d5999ac5817a8783810f3",
+        "rss": 221.5
+      },
+      {
+        "id": 67,
+        "ms": 903.4,
+        "alpha": "d4057e955637550fa1eeb3cfcff6c098e8371dc1bd82575f70f2c6556c9f38b8",
+        "rss": 230.73
+      },
+      {
+        "id": 72,
+        "ms": 812.23,
+        "alpha": "716814c98a44261397bb149148a0301b85052c8b1cc69e3e9b0a7cc7454ff17d",
+        "rss": 245.72
+      },
+      {
+        "id": 85,
+        "ms": 986.68,
+        "alpha": "295028d1b4b72bdb85498ba8d02f703d26f9b9111c41cfdba5b026a11f934a9f",
+        "rss": 259.82
+      }
+    ]
+  },
+  {
+    "mode": "arena-dynamic",
+    "loadMs": 598,
+    "peakMiB": 505.91,
+    "rows": [
+      {
+        "id": 1,
+        "ms": 1152,
+        "alpha": "74175674aaa83b906d8b289c8ae4feb130af57d1367d9d6893a76e089dd71558",
+        "rss": 450.79
+      },
+      {
+        "id": 7,
+        "ms": 852.23,
+        "alpha": "940b64b1f576d3eee9e3a900acefea3d3ae556e8979796db264331d5b11ebc5b",
+        "rss": 459.31
+      },
+      {
+        "id": 9,
+        "ms": 772.94,
+        "alpha": "c10faf48f7d09ba56e63b5c2b4640a10bb0419b8ca90e9fe24abb8c90524aad2",
+        "rss": 469.13
+      },
+      {
+        "id": 15,
+        "ms": 777.29,
+        "alpha": "67e70c7701aacaac0beba68d70b7e7cadedb4f432ca64c4fe3a3bf617e5c8041",
+        "rss": 480.93
+      },
+      {
+        "id": 21,
+        "ms": 779.06,
+        "alpha": "1c5cd95928c7cd41c21e7c9e640db6a25d45e2328b767139b9157b962da411a7",
+        "rss": 490.71
+      },
+      {
+        "id": 29,
+        "ms": 627.77,
+        "alpha": "4168eb1f01f4f62ef3761c09eec0d913ed87949b724672c5cd57edeb21a78ed3",
+        "rss": 494.96
+      },
+      {
+        "id": 43,
+        "ms": 655.33,
+        "alpha": "c96f5ae86420ab1f588561867a5e12c84ebbf65e77450f56293d85d360e79ae4",
+        "rss": 469.49
+      },
+      {
+        "id": 51,
+        "ms": 641.95,
+        "alpha": "43303f71220a5b95d11fe0531aac2911a271529e80caffd359c1f6fa4d172811",
+        "rss": 462.35
+      },
+      {
+        "id": 60,
+        "ms": 767.34,
+        "alpha": "a523419952628d32dde9e3474569f9218e791ac3781d5999ac5817a8783810f3",
+        "rss": 475.71
+      },
+      {
+        "id": 67,
+        "ms": 867.57,
+        "alpha": "d4057e955637550fa1eeb3cfcff6c098e8371dc1bd82575f70f2c6556c9f38b8",
+        "rss": 482.35
+      },
+      {
+        "id": 72,
+        "ms": 614.06,
+        "alpha": "716814c98a44261397bb149148a0301b85052c8b1cc69e3e9b0a7cc7454ff17d",
+        "rss": 489.41
+      },
+      {
+        "id": 85,
+        "ms": 651.01,
+        "alpha": "295028d1b4b72bdb85498ba8d02f703d26f9b9111c41cfdba5b026a11f934a9f",
+        "rss": 503.32
+      }
+    ]
+  }
+]

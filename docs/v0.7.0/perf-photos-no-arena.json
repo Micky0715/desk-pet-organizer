@@ -1,0 +1,417 @@
+{
+  "name": "photos",
+  "version": "0.7.0",
+  "launch": 1798301977532,
+  "stages": [
+    {
+      "label": "editor",
+      "ms": 1755.52,
+      "n": 16,
+      "cpu": 2.46,
+      "peakCPU": 10.5,
+      "rss": {
+        "n": 16,
+        "min": 416.23,
+        "median": 551.58,
+        "p95": 554.7,
+        "max": 554.7,
+        "mean": 531.2
+      },
+      "begin": 416.23,
+      "end": 554.7,
+      "peakWorker": 0,
+      "processes": 5,
+      "windows": 2,
+      "petFps": 7.41,
+      "frameMs": {
+        "n": 12,
+        "min": 125.94,
+        "median": 137.48,
+        "p95": 141.43,
+        "max": 141.43,
+        "mean": 136.53
+      }
+    },
+    {
+      "label": "photos",
+      "ms": 26747.78,
+      "n": 286,
+      "cpu": 9.98,
+      "peakCPU": 19.42,
+      "rss": {
+        "n": 286,
+        "min": 555.04,
+        "median": 999.63,
+        "p95": 1244.5,
+        "max": 1250.3,
+        "mean": 1010.75
+      },
+      "begin": 555.04,
+      "end": 891.06,
+      "peakWorker": 496.55,
+      "processes": 6,
+      "windows": 2,
+      "petFps": 9.83,
+      "frameMs": {
+        "n": 262,
+        "min": 12.25,
+        "median": 125.44,
+        "p95": 154.58,
+        "max": 530.64,
+        "mean": 101.59
+      },
+      "details": {
+        "records": [
+          {
+            "key": "kitten",
+            "ms": 1836.79,
+            "modelMs": 957,
+            "workingSet": 814.13
+          },
+          {
+            "key": "collie",
+            "ms": 1008.98,
+            "modelMs": 624,
+            "workingSet": 869.54
+          },
+          {
+            "key": "muddy",
+            "ms": 991.24,
+            "modelMs": 801,
+            "workingSet": 871.45
+          },
+          {
+            "key": "rufus",
+            "ms": 1987.37,
+            "modelMs": 875,
+            "workingSet": 921.41
+          },
+          {
+            "key": "black-cat",
+            "ms": 1010.27,
+            "modelMs": 664,
+            "workingSet": 929.38
+          },
+          {
+            "key": "running",
+            "ms": 3302.8,
+            "modelMs": 2851,
+            "workingSet": 922.49
+          },
+          {
+            "key": "kitten",
+            "ms": 1181.5,
+            "modelMs": 1039,
+            "workingSet": 959.64
+          },
+          {
+            "key": "collie",
+            "ms": 802.26,
+            "modelMs": 699,
+            "workingSet": 972.42
+          },
+          {
+            "key": "muddy",
+            "ms": 3951.83,
+            "modelMs": 3003,
+            "workingSet": 886.7
+          },
+          {
+            "key": "rufus",
+            "ms": 1356.65,
+            "modelMs": 1143,
+            "workingSet": 866.17
+          },
+          {
+            "key": "black-cat",
+            "ms": 915.61,
+            "modelMs": 757,
+            "workingSet": 860.4
+          },
+          {
+            "key": "running",
+            "ms": 888.6,
+            "modelMs": 706,
+            "workingSet": 871.37
+          },
+          {
+            "key": "kitten",
+            "ms": 822.01,
+            "modelMs": 733,
+            "workingSet": 867.54
+          },
+          {
+            "key": "collie",
+            "ms": 732.76,
+            "modelMs": 639,
+            "workingSet": 857.89
+          },
+          {
+            "key": "muddy",
+            "ms": 836.59,
+            "modelMs": 746,
+            "workingSet": 865.38
+          },
+          {
+            "key": "rufus",
+            "ms": 947.2,
+            "modelMs": 806,
+            "workingSet": 892.39
+          },
+          {
+            "key": "black-cat",
+            "ms": 867.55,
+            "modelMs": 703,
+            "workingSet": 899.62
+          },
+          {
+            "key": "running",
+            "ms": 1007.12,
+            "modelMs": 773,
+            "workingSet": 890.46
+          },
+          {
+            "key": "kitten",
+            "ms": 1104.22,
+            "modelMs": 973,
+            "workingSet": 954.91
+          },
+          {
+            "key": "kitten",
+            "ms": 922.73,
+            "modelMs": 809,
+            "workingSet": 894.06
+          }
+        ],
+        "cold": 1836.79,
+        "warm": {
+          "n": 19,
+          "min": 732.76,
+          "median": 991.24,
+          "p95": 3951.83,
+          "max": 3951.83,
+          "mean": 1296.7
+        },
+        "modelCold": 957,
+        "modelWarm": {
+          "n": 19,
+          "min": 624,
+          "median": 773,
+          "p95": 3003,
+          "max": 3003,
+          "mean": 1018.11
+        }
+      }
+    },
+    {
+      "label": "unload",
+      "ms": 41177.25,
+      "n": 82,
+      "cpu": 0.56,
+      "peakCPU": 3.93,
+      "rss": {
+        "n": 82,
+        "min": 631.34,
+        "median": 787.8,
+        "p95": 906.74,
+        "max": 909.26,
+        "mean": 804.51
+      },
+      "begin": 887.84,
+      "end": 633.02,
+      "peakWorker": 175.93,
+      "processes": 6,
+      "windows": 2,
+      "petFps": 10.66,
+      "frameMs": {
+        "n": 438,
+        "min": 3.99,
+        "median": 126.02,
+        "p95": 140.21,
+        "max": 141.92,
+        "mean": 93.56
+      },
+      "details": {
+        "elapsedAfterLastResult": 40019
+      }
+    },
+    {
+      "label": "saveAndClose",
+      "ms": 2358.43,
+      "n": 20,
+      "cpu": 0.82,
+      "peakCPU": 4.68,
+      "rss": {
+        "n": 20,
+        "min": 443.84,
+        "median": 450.57,
+        "p95": 455.55,
+        "max": 633.18,
+        "mean": 459.42
+      },
+      "begin": 633.18,
+      "end": 455.55,
+      "peakWorker": 0,
+      "processes": 5,
+      "windows": 2,
+      "petFps": 27.56,
+      "frameMs": {
+        "n": 64,
+        "min": 14.33,
+        "median": 43.41,
+        "p95": 50.46,
+        "max": 51.77,
+        "mean": 36.16
+      }
+    },
+    {
+      "label": "photoAnimated",
+      "ms": 12014.91,
+      "n": 25,
+      "cpu": 0.31,
+      "peakCPU": 0.8,
+      "rss": {
+        "n": 25,
+        "min": 433.82,
+        "median": 441.24,
+        "p95": 456.61,
+        "max": 458.37,
+        "mean": 442.38
+      },
+      "begin": 455.69,
+      "end": 435.16,
+      "peakWorker": 0,
+      "processes": 4,
+      "windows": 1,
+      "petFps": 9.07,
+      "frameMs": {
+        "n": 108,
+        "min": 12.9,
+        "median": 135.08,
+        "p95": 139.96,
+        "max": 141.96,
+        "mean": 110.51
+      }
+    },
+    {
+      "label": "photoGesture",
+      "ms": 5866.48,
+      "n": 49,
+      "cpu": 0.68,
+      "peakCPU": 2.11,
+      "rss": {
+        "n": 49,
+        "min": 433.94,
+        "median": 438.82,
+        "p95": 448.15,
+        "max": 449.4,
+        "mean": 439.59
+      },
+      "begin": 435.31,
+      "end": 439.04,
+      "peakWorker": 0,
+      "processes": 4,
+      "windows": 1,
+      "petFps": 23.18,
+      "frameMs": {
+        "n": 135,
+        "min": 16.72,
+        "median": 47.72,
+        "p95": 50.95,
+        "max": 52,
+        "mean": 43.07
+      }
+    },
+    {
+      "label": "switch",
+      "ms": 3748.92,
+      "n": 32,
+      "cpu": 1.23,
+      "peakCPU": 2.4,
+      "rss": {
+        "n": 32,
+        "min": 437.25,
+        "median": 449.29,
+        "p95": 460.03,
+        "max": 460.47,
+        "mean": 449.15
+      },
+      "begin": 439.17,
+      "end": 439.73,
+      "peakWorker": 0,
+      "processes": 4,
+      "windows": 1,
+      "petFps": 27.21,
+      "frameMs": {
+        "n": 101,
+        "min": 2.16,
+        "median": 33.5,
+        "p95": 106.04,
+        "max": 118.6,
+        "mean": 36.94
+      },
+      "details": {
+        "timings": {
+          "n": 30,
+          "min": 8.67,
+          "median": 10.44,
+          "p95": 15.44,
+          "max": 97.99,
+          "mean": 13.8
+        }
+      }
+    },
+    {
+      "label": "afterSwitch",
+      "ms": 5505.71,
+      "n": 12,
+      "cpu": 0.23,
+      "peakCPU": 0.43,
+      "rss": {
+        "n": 12,
+        "min": 439.78,
+        "median": 444.64,
+        "p95": 450.14,
+        "max": 450.14,
+        "mean": 445.23
+      },
+      "begin": 439.78,
+      "end": 450.14,
+      "peakWorker": 0,
+      "processes": 4,
+      "windows": 1,
+      "petFps": 9.26,
+      "frameMs": {
+        "n": 50,
+        "min": 28.89,
+        "median": 126.56,
+        "p95": 139.94,
+        "max": 141.01,
+        "mean": 109.16
+      }
+    }
+  ],
+  "workers": 1,
+  "launchMs": 1124,
+  "machine": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "cores": 16,
+    "release": "10.0.26200",
+    "electron": "45.4.1",
+    "scale": 1.25,
+    "ram": 15.63
+  },
+  "before": {
+    "ipc": 8,
+    "windows": 1,
+    "monitor": 1
+  },
+  "lastResult": 1798302007080,
+  "workerExit": 1798302047099,
+  "after": {
+    "ipc": 8,
+    "windows": 1,
+    "monitor": 1
+  },
+  "finished": 1798302077865
+}

@@ -1,0 +1,460 @@
+{
+  "version": "0.8.0",
+  "environment": {
+    "os": "Windows x64",
+    "kernel": "10.0.26200",
+    "node": "v24.16.0",
+    "electron": "45.4.1",
+    "isolated": true,
+    "liveExplorer": false,
+    "personalPhotos": false
+  },
+  "package": {
+    "name": "TidyPet-0.8.0-portable-x64.exe",
+    "sha256": "a0300f246704f2956bc3c4a05d9b1328c5df28baff7e4ef5a8a6b2f46f3a63d1",
+    "bytes": 142871637,
+    "signed": false,
+    "published": false,
+    "appFilesChecked": 101
+  },
+  "suites": {
+    "source": {
+      "unitSourceOnly": {
+        "tests": 200,
+        "pass": 200,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "electronPassed": [
+        "sample",
+        "scan",
+        "scope",
+        "pet",
+        "appearance",
+        "photo",
+        "buddy",
+        "carry",
+        "topics",
+        "layout",
+        "legacy-layout",
+        "story",
+        "recovery",
+        "viewport"
+      ],
+      "viewports": [
+        "1366x768 at 100% (1064x680 DIP)",
+        "1920x1080 at 100% (1064x740 DIP)",
+        "2560x1440 at 100% (1064x740 DIP)",
+        "1366x768 at 125% (1064x528 DIP)",
+        "1920x1080 at 125% (1064x740 DIP)",
+        "2560x1440 at 125% (1064x740 DIP)",
+        "1366x768 at 150% (894x424 DIP)",
+        "1920x1080 at 150% (1064x632 DIP)",
+        "2560x1440 at 150% (1064x740 DIP)"
+      ]
+    },
+    "ASAR": {
+      "unitSourceOnly": {
+        "tests": 200,
+        "pass": 200,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "electronPassed": [
+        "sample",
+        "scan",
+        "scope",
+        "pet",
+        "appearance",
+        "photo",
+        "buddy",
+        "carry",
+        "topics",
+        "layout",
+        "legacy-layout",
+        "story",
+        "recovery",
+        "viewport"
+      ],
+      "viewports": [
+        "1366x768 at 100% (1064x680 DIP)",
+        "1920x1080 at 100% (1064x740 DIP)",
+        "2560x1440 at 100% (1064x740 DIP)",
+        "1366x768 at 125% (1064x528 DIP)",
+        "1920x1080 at 125% (1064x740 DIP)",
+        "2560x1440 at 125% (1064x740 DIP)",
+        "1366x768 at 150% (894x424 DIP)",
+        "1920x1080 at 150% (1064x632 DIP)",
+        "2560x1440 at 150% (1064x740 DIP)"
+      ]
+    }
+  },
+  "rehearsal": {
+    "desktop": "simulated",
+    "personalScreenCapture": false,
+    "moved": 33,
+    "retained": 2,
+    "restored": 33,
+    "simulatedPositionsRestored": 41
+  },
+  "hiddenNativeWindow": {
+    "ASAR": true,
+    "visible": false,
+    "observedFrames": 611,
+    "testedStyles": [
+      "layered",
+      "mouse-transparent",
+      "non-activating",
+      "not topmost"
+    ],
+    "interruptions": [
+      "drag",
+      "change of foreground",
+      "DPI",
+      "screen removal",
+      "animation off",
+      "costume change",
+      "overlay renderer loss",
+      "pet renderer loss"
+    ]
+  },
+  "syntheticTopics": {
+    "harnessLabel": "v0.6.0",
+    "source": "src/core/topics.js",
+    "total": 328,
+    "assigned": 210,
+    "correct": 210,
+    "wrong": 0,
+    "ambiguous": 106,
+    "refused": 106,
+    "moved": 328,
+    "recovered": 328,
+    "collisions": 12
+  },
+  "executables": {
+    "portable": {
+      "sample": {
+        "ok": true,
+        "moved": 6,
+        "pending": 3,
+        "failed": 0,
+        "skipped": 2,
+        "layout": null
+      },
+      "restored": 6,
+      "desktopFixture": "pass",
+      "provider": "u2netp",
+      "head": {
+        "x": 589.7604572512334,
+        "y": 13.978349382207613,
+        "w": 271.9876500301278,
+        "h": 288.0092743138157
+      },
+      "move": "ORGANIZATION_COMPLETED",
+      "undo": "UNDO_COMPLETED",
+      "actionChecks": 24,
+      "wallClock": {
+        "toSandboxMs": 49374,
+        "demoMs": 9960,
+        "childExitMs": 62065
+      },
+      "strips": {
+        "move": "e57ddf36fe269bc145a7cc62dee2d1fe64b323aac39b6805f7cc65a10d78b2ab",
+        "undo": "29d36d1bd853610f900ea0c87316909831a9bc531b31fceccb8834d9c808b277",
+        "buddy-move": "d3b15e39110e1f4e8180f23a5cc1a790f0ea498b47b5d95d4257af8fd9ab2341",
+        "buddy-undo": "42dce1630c61572fc030ad04749240b41cac233f5025cc77b38b1be0ceb5b30d"
+      },
+      "repeatWallClock": {
+        "toSandboxMs": 74561,
+        "demoMs": 12048,
+        "childExitMs": 92154
+      }
+    },
+    "unpacked": {
+      "sample": {
+        "ok": true,
+        "moved": 6,
+        "pending": 3,
+        "failed": 0,
+        "skipped": 2,
+        "layout": null
+      },
+      "restored": 6,
+      "desktopFixture": "pass",
+      "provider": "u2netp",
+      "head": {
+        "x": 589.7604572512334,
+        "y": 13.978349382207613,
+        "w": 271.9876500301278,
+        "h": 288.0092743138157
+      },
+      "move": "ORGANIZATION_COMPLETED",
+      "undo": "UNDO_COMPLETED",
+      "actionChecks": 24,
+      "wallClock": {
+        "toSandboxMs": 692,
+        "demoMs": 6296,
+        "childExitMs": 7183
+      },
+      "strips": {
+        "move": "e57ddf36fe269bc145a7cc62dee2d1fe64b323aac39b6805f7cc65a10d78b2ab",
+        "undo": "29d36d1bd853610f900ea0c87316909831a9bc531b31fceccb8834d9c808b277",
+        "buddy-move": "d3b15e39110e1f4e8180f23a5cc1a790f0ea498b47b5d95d4257af8fd9ab2341",
+        "buddy-undo": "42dce1630c61572fc030ad04749240b41cac233f5025cc77b38b1be0ceb5b30d"
+      },
+      "repeatWallClock": {
+        "toSandboxMs": 860,
+        "demoMs": 11847,
+        "childExitMs": 13287
+      }
+    }
+  },
+  "uiPhotos": {
+    "collie": {
+      "provider": "u2netp",
+      "body": "dog",
+      "coat": "#393647",
+      "alphaSum": 74994127,
+      "clear": 363548,
+      "partial": 64494,
+      "solid": 261110,
+      "sourceMs": 1015,
+      "ASARMs": 953
+    },
+    "black-cat": {
+      "provider": "u2netp",
+      "body": "cat",
+      "coat": "#36373c",
+      "alphaSum": 74459292,
+      "clear": 431644,
+      "partial": 53318,
+      "solid": 266654,
+      "sourceMs": 953,
+      "ASARMs": 732
+    },
+    "running": {
+      "provider": "u2netp",
+      "body": "dog",
+      "coat": "#937866",
+      "alphaSum": 54569435,
+      "clear": 599328,
+      "partial": 54393,
+      "solid": 184935,
+      "sourceMs": 965,
+      "ASARMs": 717
+    },
+    "muddy": {
+      "provider": "u2netp",
+      "body": "dog",
+      "coat": "#988d8a",
+      "alphaSum": 85347318,
+      "clear": 312269,
+      "partial": 110542,
+      "solid": 276581,
+      "sourceMs": 1396,
+      "ASARMs": 969
+    },
+    "rufus": {
+      "provider": "u2netp",
+      "body": "other",
+      "coat": "#3d3a3f",
+      "alphaSum": 110323938,
+      "clear": 371227,
+      "partial": 91951,
+      "solid": 386742,
+      "sourceMs": 1128,
+      "ASARMs": 1200
+    },
+    "kitten": {
+      "provider": "u2netp",
+      "body": "cat",
+      "coat": "#b7927a",
+      "alphaSum": 63014857,
+      "clear": 511931,
+      "partial": 54543,
+      "solid": 219958,
+      "sourceMs": 1074,
+      "ASARMs": 990
+    }
+  },
+  "photosAdditional": {
+    "sourceAndASAR": true,
+    "transparentPNG": true,
+    "EXIF": 6,
+    "regionRetry": true,
+    "faceRepairAndUndo": [
+      21,
+      30,
+      76
+    ]
+  },
+  "edgeCheck": {
+    "canvas": [
+      220,
+      212
+    ],
+    "opacityThreshold": 96,
+    "synthetic": {
+      "frames": 2880,
+      "clipped": 0
+    },
+    "actual": [
+      {
+        "key": "kitten",
+        "frames": 1440,
+        "clipped": 0,
+        "hits": {}
+      },
+      {
+        "key": "collie",
+        "frames": 1440,
+        "clipped": 0,
+        "hits": {}
+      },
+      {
+        "key": "black-cat",
+        "frames": 1440,
+        "clipped": 0,
+        "hits": {}
+      },
+      {
+        "key": "running",
+        "frames": 1440,
+        "clipped": 0,
+        "hits": {}
+      }
+    ]
+  },
+  "benchmark": {
+    "role": "buddy",
+    "drag": {
+      "steps": 300,
+      "span": 168,
+      "drift": 0
+    },
+    "idle": {
+      "name": "residence",
+      "ms": 1800007.435,
+      "cpu": 0.565,
+      "samples": 181,
+      "first": 436.297,
+      "last": 96.066,
+      "main": 62.693,
+      "mainMax": 225.227,
+      "renderers": 45.119,
+      "renderersMax": 88.391,
+      "total": 141.358,
+      "totalMax": 436.297
+    }
+  },
+  "readme": {
+    "cmark": {
+      "offline": true,
+      "views": [
+        "README-1012-light",
+        "README-375-light",
+        "README-1012-dark",
+        "README-375-dark",
+        "README.zh-CN-1012-light",
+        "README.zh-CN-375-light",
+        "README.zh-CN-1012-dark",
+        "README.zh-CN-375-dark"
+      ],
+      "cachedBadges": 6,
+      "badLinks": 0,
+      "overflow": 0
+    },
+    "marked": {
+      "offline": true,
+      "views": [
+        "README-1012-light",
+        "README-375-light",
+        "README-1012-dark",
+        "README-375-dark",
+        "README.zh-CN-1012-light",
+        "README.zh-CN-375-light",
+        "README.zh-CN-1012-dark",
+        "README.zh-CN-375-dark"
+      ],
+      "cachedBadges": 6,
+      "badLinks": 0,
+      "overflow": 0
+    }
+  },
+  "media": {
+    "../media/demo.mp4": {
+      "sha256": "98c5b0f8e08844c572912ed391282ee5195093a0a5013b08211e150baa8ca29f",
+      "bytes": 9458986
+    },
+    "../media/hero.gif": {
+      "sha256": "f6d1622aad83868fe1d2cdc0ea6c4a10cd8316bc004bea2f90e0bbf1bd17a353",
+      "bytes": 6625925
+    },
+    "ratios.png": {
+      "sha256": "3d15d3a058056061d4ba9082b5602afd7b86eb83c5e1080dfb0ea2ca9edb6d2e",
+      "bytes": 1201499
+    },
+    "three-modes.gif": {
+      "sha256": "f0bc308175ed619b60a1d1aca69ebfbfeee466bbaf64c68b630ec334178d6952",
+      "bytes": 3076700
+    },
+    "motion.mp4": {
+      "sha256": "7f090de40b253c460d752f389b8ad1c52cb39a0235bb27e7596ecb6f6392667d",
+      "bytes": 7024478
+    },
+    "kitten.gif": {
+      "sha256": "1f8f5f668838f74d6c8524240d1067b54f06ee33788019fef7d6a4f20caa82aa",
+      "bytes": 3727895
+    },
+    "collie.gif": {
+      "sha256": "76a12d79f7a734ada0c368e885b36bbf8a294165ce6cc2e13adeee8a0c8e143d",
+      "bytes": 3883022
+    },
+    "running.gif": {
+      "sha256": "b64f47dd973421e0ae10b708e704c6757a91dbcd4bd3ca8ae3119298408b814b",
+      "bytes": 4408925
+    },
+    "black-cat.gif": {
+      "sha256": "52704a2bf1cf4196ca5211fe330f61c8430f009aae3d75d35b7a052e6bc9ccae",
+      "bytes": 4120181
+    },
+    "actions.png": {
+      "sha256": "385d9407e46670bb91e60d7a1f78edd332af762fb0b259fdbd5223c482749742",
+      "bytes": 743289
+    },
+    "expressions.png": {
+      "sha256": "b304556fa6e68240433efab2689032ab65389a3d06b8a68cfe9e2e22573b7dff",
+      "bytes": 934101
+    },
+    "automatic.png": {
+      "sha256": "435363218abd19cd2959cfda747405b2de0bc6db14730c6f25ee9a49d3fa3d55",
+      "bytes": 1000273
+    },
+    "../media/paint-bucket.png": {
+      "sha256": "2de84e050a278cf1c754854a4543adabbf6b19240bed1a6c6e20edb833256dff",
+      "bytes": 107378
+    },
+    "buddy-move.png": {
+      "sha256": "d3b15e39110e1f4e8180f23a5cc1a790f0ea498b47b5d95d4257af8fd9ab2341",
+      "bytes": 69171
+    },
+    "buddy-undo.png": {
+      "sha256": "42dce1630c61572fc030ad04749240b41cac233f5025cc77b38b1be0ceb5b30d",
+      "bytes": 67836
+    }
+  },
+  "windowsZip": {
+    "name": "TidyPet-0.8.0-windows-x64.zip",
+    "sha256": "851caad8d10f89a1b1fdd1a39f7b79b8d334483e0de14ab487186a012ca32566",
+    "bytes": 222055534,
+    "filesChecked": 293,
+    "unicodePathWithSpaces": true,
+    "extractMs": 12037,
+    "fullSmokeMs": 15640,
+    "sameAsUnpacked": true
+  }
+}

@@ -30,9 +30,9 @@ if (process.argv.includes('--quiet')) {
     w.show = w.showInactive = w.focus = () => {};
   });
 }
-require(process.argv.includes('--packed')
-  ? '../dist/win-unpacked/resources/app.asar/src/main/main.js' : '../src/main/main');
+require('./isolated-main');
 (async()=>{
+  if(process.platform==='win32')assert.ok(app.commandLine.hasSwitch('disable-renderer-backgrounding'));
   const creator=await win('creator');
   const windowId=creator.id;
   assert.equal(BrowserWindow.getAllWindows().filter(w=>w.webContents.getURL().includes('/renderer/panel/')).length,0);

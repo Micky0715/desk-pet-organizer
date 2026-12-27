@@ -8,6 +8,9 @@ const titleEl = document.getElementById('title');
 const subtitleEl = document.getElementById('subtitle');
 const runBtn = document.getElementById('runBtn');
 const runState = document.getElementById('runState');
+const skipTrip=document.getElementById('skipTrip');
+skipTrip.onclick=()=>api.invoke('pet:skip');
+api.on('pet:traveling',value=>{skipTrip.hidden=!value;});
 document.getElementById('petHome').onclick = async () => {
   const result = await api.invoke('pet:home');
   toast(result.ok ? '桌宠已回到主屏幕右下方' : result.error);
@@ -32,8 +35,15 @@ function showPetImage({url}) {
   const image = document.getElementById('settingsPet');
   if (image) image.src = url;
 }
+function releaseAppearance() {
+  // A close event can arrive after a fast reopen. Never dispose the new editor.
+  if (appearance.open || !editor) return;
+  editor.dispose();
+  editor = null;
+}
 function openAppearance() {
-  if (editor || document.querySelector('dialog[open]')) return;
+  if (document.querySelector('dialog[open]')) return;
+  releaseAppearance();
   const mount = document.createElement('div');
   mount.className = 'pet-editor';
   appearance.append(mount);
@@ -48,10 +58,7 @@ function openAppearance() {
   mount.querySelector('[data-mode][aria-pressed=true]').focus({preventScroll:true});
 }
 appearance.addEventListener('cancel', e => { if (editor?.saving) e.preventDefault(); });
-appearance.addEventListener('close', () => {
-  editor?.dispose();
-  editor = null;
-});
+appearance.addEventListener('close', releaseAppearance);
 document.getElementById('changePet').onclick = openAppearance;
 api.on('pet:image', showPetImage);
 
@@ -61,7 +68,9 @@ function ws() {
   return snap.workspaces[snap.activeWorkspace];
 }
 
-const preview = window.makePreview({ api, getState: () => snap, refresh, switchScope, configure, openDir, go, run });
+const preview = window.makePreview({ api, getState: () => snap, refresh, switchScope, configure, openDir, go, run,
+  restore:()=>{const b=ws().latest;if(b) showRestore(b.id,b.count,b.layout,b.topics);} });
+const learning=window.makeLearning({api,getState:()=>snap,view,refresh,clear:()=>preview.clear()});
 
 async function refresh() {
   const seq = ++refreshId;
@@ -95,6 +104,7 @@ async function refresh() {
   const nc = document.getElementById('navCount');
   nc.hidden = !ws().pending.length;
   nc.textContent = ws().pending.length;
+  skipTrip.hidden=!snap.traveling;
   runState.textContent = snap.running ? snap.petStatus.text || '' : '';
   render();
 }
@@ -140,8 +150,12 @@ function render() {
   document.getElementById('restoreBtn').textContent = layout?.retry && !latest?.count ? '重试图标恢复' : '↶ 恢复原样';
   document.getElementById('openOutput').hidden = !latest?.count;
   document.getElementById('openOutput').textContent = latest?.topics?'打开所在位置':'打开归档目录';
-  document.getElementById('restoreInfo').textContent = layout?.only
+  document.getElementById('restoreInfo').textContent = layout?.retry && !latest?.count && !latest?.undo?.skipped
+    ? (latest?.undo?.restored?'文件已放回，':'')+(Number.isInteger(layout.verified)
+      ? '图标已核对 '+layout.verified+' / '+layout.total : '图标位置还需核对')
+    : layout?.only
     ? (layout.phase==='restored' ? '已恢复桌面布局' : '本批只调整图标，没有移动文件')
+    : latest?.undo?.skipped ? '还有 '+latest.undo.skipped+' 项未恢复，原因见记录'
     : latest?.count
     ? (latest.undo ? '还有 ' + latest.count + ' 个文件未恢复，原因见记录' : '本批已归档 ' + latest.count + ' 个文件')
     : (layout?.phase==='restored' && !layout.warning ? '文件和图标位置已恢复' : '文件已恢复到整理前的位置');
@@ -189,7 +203,7 @@ async function configure(patch) {
   changing = false;
   if (!r.ok) { toast(r.error, 4000); return refresh(); }
   preview.clear();
-  tab = 'home';
+  if (!Object.hasOwn(patch,'strictVerification')) tab = 'home';
   await refresh();
 }
 
@@ -227,9 +241,39 @@ function stem(name) {
 
 const restoreDialog = document.getElementById('restoreDialog');
 const restoreYes = document.getElementById('restoreYes');
+const restoreFull = document.getElementById('restoreFull');
+const restoreCheck = document.getElementById('restoreCheck');
 let request;
+function updateRestoreText(layout) {
+  const full=restoreFull.checked;
+  const message=full?'会还原后来手动调整过的原图标。新增图标不动。':'只放回本批移动的文件图标和直接调整过的图标，保留其他位置。';
+  const stack=layout.overlap && full
+    ? '原有 '+layout.overlap+' 个重叠图标，将尝试还原，Windows 可能再次分开。':'';
+  document.getElementById('restoreExplain').textContent=message+stack;
+}
+async function checkCurrentLayout(payload) {
+  restoreCheck.textContent='正在只读核对当前布局…';
+  const result=await api.invoke('history:layoutCheck',payload);
+  if (payload!==request || !restoreDialog.open || restoreYes.disabled) return;
+  if (!result.ok) {
+    restoreCheck.classList.add('warn');
+    restoreCheck.textContent=result.error;
+    return;
+  }
+  const a=result.audit;
+  const info=['当前 '+a.verified+' / '+a.total+' 个原图标在原位'];
+  if (a.different) info.push(a.different+' 个位置有变化');
+  if (a.missing) info.push(a.missing+' 个未找到');
+  if (a.protectedCount) info.push(a.protectedCount+' 个身份需核对');
+  if (a.outstanding) info.push(a.outstanding+' 个文件尚未放回');
+  if (a.extra) info.push(a.extra+' 个新增');
+  if (a.blocked) info.push(a.blocked+' 个原位被占用');
+  restoreCheck.classList.toggle('warn',!!(a.blocked || a.missing || a.protectedCount));
+  restoreCheck.textContent=info.join('，')+'。';
+}
 function showRestore(batchId, count, layout, topics=false) {
-  request = { workspace: snap.activeWorkspace, batchId };
+  const desktop=snap.activeWorkspace==='real' && !!layout?.saved;
+  request = { workspace:snap.activeWorkspace,batchId,iconsOnly:desktop && !count };
   document.getElementById('restoreTitle').textContent = count ? '恢复到整理前？' : '恢复桌面图标位置？';
   document.getElementById('restoreSummary').textContent = count
     ? ws().scanDir + ' · 将尝试放回 ' + count + ' 个文件。' +
@@ -238,11 +282,16 @@ function showRestore(batchId, count, layout, topics=false) {
   document.getElementById('restoreFiles').hidden = !count;
   const note=document.getElementById('restoreLayout');
   note.hidden=snap.activeWorkspace!=='real';
-  note.textContent=layout?.saved
-    ? '将按整理前的记录恢复本批调整过的图标，并核对坐标。新图标会保留，原位置被占用时可稍后重试。'+
-      (layout.overlap?'整理前有 '+layout.overlap+' 个图标与其他图标重叠，将跳过冲突的位置。':'')
-    : '本批没有图标位置记录，只恢复文件。';
+  document.getElementById('restoreChoice').hidden=!desktop;
+  restoreCheck.hidden=!request.iconsOnly;
+  restoreCheck.classList.remove('warn');
+  restoreFull.checked=desktop && (layout.mode!=='keep' || layout.retry);
+  restoreFull.onchange=desktop ? ()=>updateRestoreText(layout) : null;
+  if (desktop) updateRestoreText(layout);
+  else document.getElementById('restoreExplain').textContent='本批没有图标位置记录，只恢复文件。';
   restoreDialog.showModal();
+  restoreDialog.scrollTop=0;
+  if (request.iconsOnly) checkCurrentLayout(request);
 }
 document.getElementById('restoreBtn').onclick = () => showRestore(ws().latest.id, ws().latest.count,ws().latest.layout,ws().latest.topics);
 document.getElementById('restoreCancel').onclick = () => restoreDialog.close();
@@ -250,19 +299,24 @@ restoreDialog.addEventListener('cancel',e=>{if (restoreYes.disabled) e.preventDe
 restoreYes.onclick = async () => {
   restoreYes.disabled = document.getElementById('restoreCancel').disabled = true;
   restoreYes.textContent = '恢复并核对中…';
-  const payload = request;
+  const payload = {...request,layoutScope:restoreFull.checked?'snapshot':'affected'};
+  restoreFull.disabled=true;
   try {
     const r = await api.invoke('history:undo', payload);
     if (!r.ok) return toast(r.error);
     lastUndo = { batchId: payload.batchId, results: r.results };
     const ok = r.results.filter(x => x.ok).length;
-    const skipped = r.results.length - ok;
+    const skipped = r.skipped ?? r.results.length - ok;
     if (skipped || r.layout?.warning) tab = 'history';
     preview.clear(true);
     await refresh();
     const message = ok || skipped ? '已恢复 ' + ok + ' 个文件' + (skipped ? '，跳过 ' + skipped + ' 个' : '') : '';
-    toast([message,r.layout?.warning ? '图标详情见整理记录' : r.layout?.phase==='restored' ? '已恢复图标位置' : ''].filter(Boolean).join('，') || '已核对整理记录');
+    const position=r.layout?.warning
+      ? (Number.isInteger(r.layout.verified)?'图标已核对 '+r.layout.verified+' / '+r.layout.total+'，可在记录中重试':'图标详情见整理记录')
+      : r.layout?.phase==='restored' ? '已恢复图标位置' : '';
+    toast([message,position].filter(Boolean).join('，') || '已核对整理记录');
   } finally {
+    restoreFull.disabled=false;
     restoreYes.disabled = document.getElementById('restoreCancel').disabled = false;
     restoreYes.textContent = '确认恢复';
     restoreDialog.close();
@@ -282,17 +336,40 @@ view.addEventListener('click',e=>{
   const button=e.target.closest('[data-topic-path]');
   if (button) openDir(button.dataset.topicPath);
 });
+function outcome(b) {
+  const s=b?.summary;
+  if (!s || b.layout?.only) return '';
+  const failed=b.failures.length,remaining=Math.max(0,s.scanned-b.count);
+  const alert=failed || b.layout?.warning || b.undo?.skipped || (!b.undo && s.interrupted);
+  const pending=ws().pending.filter(p=>p.batchId===b.id).length;
+  const heading=b.undo ? (b.count||alert?'恢复后仍有项目需核对':'已恢复本批文件') :
+    alert?'有项目需要核对':pending?'还有 '+pending+' 个文件需要确认':b.count?'本批整理结果':'本批未移动文件';
+  const elapsed=s.elapsedMs==null?'未记录':s.elapsedMs<1000 ? s.elapsedMs+' ms':(s.elapsedMs/1000).toFixed(1)+' 秒';
+  const stats=[['已归档',b.undo?s.moved:b.count],['已跳过',s.skipped+' 项'],['失败 / 待核对',failed],
+    ['新建目录',b.createdCount],['整理耗时',elapsed]];
+  const details=failed && !b.topics?'<details class="issues"><summary>核对失败原因</summary>'+
+    b.failures.map(f=>'<div>'+esc(f.name)+' · '+esc(f.error)+'</div>').join('')+'</details>':'';
+  return '<section id="resultStats" class="'+(alert?'attention':'')+'">'+
+    '<div class="row"><h2>'+heading+'</h2><div class="spacer"></div>'+
+    '<button class="small" id="viewDetails">查看详情</button></div>'+
+    (s.interrupted&&!b.undo?'<p>上次整理中断。已执行的项目见记录，其余文件请重新预览。</p>':'')+
+    '<div class="before-after">'+(b.undo?'本批已恢复 <b>'+b.undo.restored+'</b> 个文件，跳过 '+b.undo.skipped+' 个':
+      '本批散文件 <b>'+s.scanned+'</b> 个 <span>→</span> 原处保留 <b>'+remaining+'</b> 个')+'</div>'+
+    '<dl>'+stats.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'+
+    (s.skipped?'<div class="muted small-note">跳过数含文件夹、快捷方式等未参与整理的项目。</div>':'')+details+'</section>';
+}
+view.addEventListener('click',e=>{if(e.target.id==='viewDetails')go('history');});
 function renderConfirm() {
   titleEl.textContent = ws().latest ? '整理结果' : '待确认';
   const list = ws().pending;
   const topics=topicResults(ws().latest);
-  const info = layouts.result(ws().latest?.layout)+topics;
+  const info = outcome(ws().latest)+layouts.result(ws().latest?.layout)+topics+learning.offers();
   if (!list.length) {
     const latest = ws().latest;
     const result = latest?.layout?.only ? '本批没有移动文件。' : latest?.count ? '已归档到 ' + latest.targetRoot :
       latest?.undo ? '文件已返回 ' + ws().scanDir :
       snap.activeWorkspace === 'sample' ? '从「样例体验」开始试用。' : '可在整理预览中查看文件去向。';
-    view.innerHTML = info + (topics ? '' : '<div class="empty"><b>没有待确认的文件</b>' +
+    view.innerHTML = info + (topics || latest?.summary ? '<p class="muted">没有待确认的文件</p>' : '<div class="empty"><b>没有待确认的文件</b>' +
       '<p class="result-path">' + esc(result) + '</p></div>');
     return;
   }
@@ -396,7 +473,20 @@ const STATUS = {
   undone: ['', '已撤回'],
   failed: ['bad', '失败'],
   moving: ['warn', '执行中'],
+  review: ['bad','需核对'], restoring:['warn','恢复中'],
 };
+
+function reviewActions(it) {
+  const legacy=it.review.kind==='legacy';
+  const label={present:'文件存在',missing:'未找到',unknown:'无法确认'};
+  const describe=p=>esc(label[p?.state]||'未核对')+(p?.proof ? ' · '+esc(size(p.proof.size))+
+    (p.proof.sha256 ? ' · SHA-256 '+esc(p.proof.sha256.slice(0,12))+'…' : '') : '');
+  return '<div class="review-actions"><p>请先核对两处文件。重新检查不会移动或删除任何文件。</p>'+
+    '<div>原位置　'+describe(it.review.source)+' <button class="small" data-act="reveal" data-path="'+esc(it.src)+'">定位原文件</button></div>'+
+    '<div>归档处　'+describe(it.review.target)+' <button class="small" data-act="reveal" data-path="'+esc(it.dest)+'">定位归档文件</button></div>'+
+    '<button class="small" data-act="recheck" data-item="'+esc(it.id)+'" data-legacy="'+legacy+'">'+
+    (legacy?'我已确认该归档文件的身份':'重新核对两处文件')+'</button></div>';
+}
 
 let historyLayouts = new Map();
 async function renderHistory() {
@@ -404,6 +494,7 @@ async function renderHistory() {
   const wsName = snap.activeWorkspace;
   const r = await api.invoke('history:list', { workspace: wsName });
   if (tab !== 'history' || snap.activeWorkspace !== wsName) return;
+  if (ws().historyError) { view.textContent=ws().historyError; return; }
   const batches = r.batches || [];
   historyLayouts = new Map(batches.map(b=>[b.id,b.layout]));
   if (!batches.length) {
@@ -413,7 +504,8 @@ async function renderHistory() {
   const latestUndoable = batches[0];
   view.innerHTML = batches.map((b, batchIndex) => {
     const root = b.targetRoot || ws().targetRoot;
-    const moved = b.items.filter((i) => i.status === 'moved').length;
+    const moved = b.items.filter(i=>i.status==='moved' && !i.review).length;
+    const reviews=b.items.filter(i=>i.review).length;
     const undone = b.items.filter((i) => i.status === 'undone').length;
     const failed = b.items.filter((i) => i.status === 'failed').length;
     const s = b.summary || {};
@@ -425,29 +517,31 @@ async function renderHistory() {
         <div class="spacer"></div>
         ${moved ? `<span class="tag ok">已归档 ${moved}</span>` : ''}
         ${undone ? `<span class="tag">已撤回 ${undone}</span>` : ''}
+        ${reviews ? `<span class="tag bad">需核对 ${reviews}</span>` : ''}
+        ${s.interrupted ? '<span class="tag warn">整理中断</span>' : ''}
         ${failed ? `<span class="tag bad">失败 ${failed}</span>` : ''}
         ${s.pending ? `<span class="tag warn">当时待确认 ${s.pending}</span>` : ''}
         ${s.skipped ? `<span class="tag" title="文件夹、快捷方式等">跳过 ${s.skipped}</span>` : ''}
         <button class="small" data-act="openroot" data-root="${esc(root)}" ${b.layout?.only?'hidden':''}>${b.topics?'打开所在位置':'打开归档目录'}</button>
-        <button class="small danger" data-act="undo" data-topics="${!!b.topics}" data-count="${moved}" ${moved || b.layout?.undoable || b.layout?.retry ? '' : 'hidden'}>${moved?'恢复这批':b.layout?.retry?'重试图标恢复':'恢复图标位置'}</button>
+        <button class="small ${b.layout?.recheck?'ghost':'danger'}" data-act="undo" data-topics="${!!b.topics}" data-count="${moved}" ${moved || b.layout?.undoable || b.layout?.retry || b.layout?.recheck ? '' : 'hidden'}>${moved?'恢复这批':b.layout?.retry?'重试图标恢复':b.layout?.recheck?'重新核对图标':'恢复图标位置'}</button>
       </div>
       <div class="history-path">${esc(b.scanDir)}${b.layout?.only ? '' : ' → '+esc(b.topics?b.topics.map(t=>t.name).join('、'):root)}</div>
       ${layouts.result(b.layout)}
       ${b.undo && !b.layout?.only ? `<div class="faint" style="padding:0 16px 10px">${esc(time(b.undo.at))} 撤回：恢复 ${undone} 个${b.undo.skipped ? `，跳过 ${b.undo.skipped} 个（原因见下表）` : ''}</div>` : ''}
-      ${b.items.length ? `<details class="batch-files" ${!batchIndex || failed || b.undo?.skipped ? 'open' : ''}>
+      ${b.items.length ? `<details class="batch-files" ${!batchIndex || failed || reviews || b.undo?.skipped ? 'open' : ''}>
       <summary>文件明细 · ${b.items.length}</summary>
       <table class="items"><thead><tr><th>文件</th><th>去向</th><th>状态</th><th>依据</th><th></th></tr></thead><tbody>
         ${b.items.map((it, itemIndex) => {
-          const [cls, label] = STATUS[it.status] || ['', it.status];
+          const [cls, label] = STATUS[it.review?'review':it.status] || ['', it.status];
           const undoRes = resultMap[it.id];
-          const sub = it.error || it.undoNote || it.note;
+          const sub = it.review?.message || it.error || it.undoNote || it.note;
           const detailId = 'path-' + batchIndex + '-' + itemIndex;
           const destination = it.dest || it.targetDir;
           const unchanged = it.dest && basename(it.dest) === it.name;
           const folder = unchanged ? it.dest.slice(0,-it.name.length-1) : destination;
           const display = rel(root, folder);
           return `<tr data-item="${esc(it.id)}">
-            <td class="name"><button class="path-toggle" data-act="paths" aria-expanded="false" aria-controls="${detailId}" title="查看完整路径和依据">${esc(it.name)}</button></td>
+            <td class="name"><button class="path-toggle" data-act="paths" aria-expanded="${!!it.review}" aria-controls="${detailId}" title="查看完整路径和依据">${esc(it.name)}</button></td>
             <td class="where" title="${esc(destination)}">${esc(display === '.' ? '归档根目录' : display)}</td>
             <td><span class="tag ${cls}">${esc(label)}</span>${it.decidedBy === 'user' ? ' <span class="tag accent">你确认</span>' : ''}
               ${sub ? `<div class="sub ${it.error || it.undoNote ? 'bad' : ''}">${esc(it.undoNote ? `撤回跳过：${it.undoNote}` : sub)}</div>` : ''}
@@ -455,9 +549,11 @@ async function renderHistory() {
             <td class="where">${esc(it.reason)}</td>
             <td>${it.status === 'moved' ? `<button class="ghost small" data-act="reveal" data-path="${esc(it.dest)}">定位</button>` : it.status === 'undone' ? `<button class="ghost small" data-act="reveal" data-path="${esc(it.src)}">定位</button>` : ''}</td>
           </tr>
-          <tr class="path-detail" id="${detailId}" hidden><td colspan="5">
+          <tr class="path-detail" id="${detailId}" ${it.review?'':'hidden'}><td colspan="5">
             <div>原位置　${esc(it.src)}</div>
             <div>归档到　${esc(destination)}</div>
+            ${it.review ? reviewActions(it) : ''}
+            ${(it.undoFailures || []).map(f => `<div class="sub">上次恢复未完成 · ${esc(time(f.at))} · ${esc(f.reason)}</div>`).join('')}
             ${(it.evidence || []).map(e => `<div class="sub">${esc(e.text)}</div>`).join('')}
           </td></tr>`;
         }).join('')}
@@ -470,6 +566,15 @@ view.addEventListener('click', async (e) => {
   const btn = e.target.closest('button[data-act]');
   if (!btn || !btn.closest('.batch')) return;
   const batchId = btn.closest('.batch').dataset.batch;
+  if (btn.dataset.act==='recheck') {
+    const confirmLegacy=btn.dataset.legacy==='true';
+    if (confirmLegacy && !confirm('旧版记录没有文件身份凭据。确定已核对原位置和归档文件，允许在之后手动撤回吗？')) return;
+    btn.disabled=true;
+    const result=await api.invoke('history:recheck',{workspace:snap.activeWorkspace,batchId,itemId:btn.dataset.item,confirmLegacy});
+    toast(result.message || result.error);
+    await refresh();
+    return;
+  }
   if (btn.dataset.act === 'paths') {
     const detail = document.getElementById(btn.getAttribute('aria-controls'));
     detail.hidden = !detail.hidden;
@@ -617,6 +722,30 @@ view.addEventListener('click', async (e) => {
 
 // ------------------------------------------------------------------ 设置
 
+view.addEventListener('change',async e=>{
+  const el=e.target;
+  if (el.id==='strictVerify') configure({strictVerification:el.checked});
+  if (el.id==='awarenessEnabled'||el.id==='awarenessThreshold') {
+    const r=await api.invoke('settings:awareness',el.id==='awarenessEnabled'?{enabled:el.checked}:{threshold:Number(el.value)});
+    if (r.ok) snap.awareness=r.options;
+    else toast(r.error);
+    const toggle=document.getElementById('awarenessEnabled'),input=document.getElementById('awarenessThreshold');
+    if (toggle && input) {
+      toggle.checked=snap.awareness.enabled;
+      input.value=snap.awareness.threshold;
+      input.disabled=!toggle.checked;
+    }
+  }
+  if (el.dataset.petOption) {
+    const r=await api.invoke('settings:pet',{[el.dataset.petOption]:el.checked});
+    if (r.ok) snap.petOptions=r.options;
+    else {el.checked=!el.checked;toast(r.error);}
+    if (el.dataset.petOption==='idle') {
+      const walk=view.querySelector('[data-pet-option=walk]');
+      if (walk) walk.disabled=!el.checked;
+    }
+  }
+});
 function renderSettings() {
   titleEl.textContent = '设置';
   const w = ws();
@@ -626,6 +755,32 @@ function renderSettings() {
       <img id="settingsPet" src="${esc(snap.petUrl)}" alt="">
       <h2>桌宠形象</h2><div class="spacer"></div>
       <button data-act="creator">更换形象</button>
+    </div>
+    <div class="card section">
+      <h2>桌宠动作与提示</h2>
+      <div class="line">
+        ${Object.entries({idle:'闲置动画',walk:'小范围行走',bubbles:'气泡提示',quiet:'安静模式',reduced:'减少动态效果'}).map(([key,label])=>
+          '<label><input type="checkbox" data-pet-option="'+key+'" '+(snap.petOptions[key]?'checked ':'')+
+          (key==='walk'&&!snap.petOptions.idle?'disabled':'')+'>'+label+'</label>').join('')}
+      </div>
+      <div class="line">
+        <label><input type="checkbox" data-pet-option="carry" ${snap.petOptions.carry?'checked':''}>搬运动画</label>
+        <label><input type="checkbox" data-pet-option="simple" ${snap.petOptions.simple?'checked':''}>简化为身边一次搬运</label>
+        <label><input type="checkbox" data-pet-option="fast" ${snap.petOptions.fast?'checked':''}>快速播放</label>
+      </div>
+      <div class="muted">只演示已成功的文件，托盘和面板均可跳过。安静模式会暂停气泡、提醒和动作。Windows 提示全屏或演示状态时也会暂停。减少动态效果会保留静态提示。</div>
+    </div>
+    <div class="card section">
+      <h2>桌面提醒</h2>
+      <div class="line">
+        <label><input type="checkbox" data-pet-option="rare" ${snap.petOptions.rare?'checked':''}>24 小时内只提醒一次</label>
+        <label><input type="checkbox" data-pet-option="english" ${snap.petOptions.english?'checked':''}>英文气泡 · English</label>
+      </div>
+      <div class="line">
+        <label><input id="awarenessEnabled" type="checkbox" ${snap.awareness.enabled?'checked':''}>主动提醒</label>
+        <label>散文件达到 <input id="awarenessThreshold" type="number" min="5" max="500" step="1" value="${snap.awareness.threshold}" ${snap.awareness.enabled?'':'disabled'}> 个</label>
+      </div>
+      <div class="muted">仅在「我的桌面」下查看顶层文件名和属性。截图集中新增、项目文件聚集或长期未整理时也会提醒。每天同类最多一次，选择「明天再说」可暂停 24 小时。关闭气泡或隐藏桌宠也会暂停监听。</div>
     </div>
     <div class="card section">
       <h2>${isSample ? '样例桌面' : '扫描范围'}</h2>
@@ -641,13 +796,15 @@ function renderSettings() {
         <button class="small" data-act="openRoot">打开</button>
         ${isSample ? '' : '<button class="small" data-act="pickRoot">更换…</button>'}</div>
     </div>
+    ${learning.settings()}
     ${isSample ? `<div class="card section">
       <h2>重置样例</h2>
       <div class="muted">还原样例文件、分类规则和整理记录。</div>
       <div class="line"><button data-act="resetSample">重置样例</button></div>
     </div>` : ''}
     <div class="card section">
-      <h2>隐私</h2>
+      <h2>隐私与完整性</h2>
+      ${isSample?'':'<label class="line"><input type="checkbox" id="strictVerify" '+(w.strictVerification?'checked':'')+'>严格校验此位置的全部文件</label><div class="muted">跨盘复制始终校验 SHA-256。同盘默认检查文件身份、重要文档和小文件摘要。开启后，大文件耗时可能增加。</div>'}
       <div class="muted">文件识别和图片处理都在本机完成。整理记录会保留，重启后仍可撤回。</div>
     </div>`;
 }

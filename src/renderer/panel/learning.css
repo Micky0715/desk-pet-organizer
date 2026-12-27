@@ -1,0 +1,14 @@
+#learningDialog {width:min(760px,88vw);max-width:92vw;max-height:88vh;box-sizing:border-box}
+#learningDialog[open] {display:flex;flex-direction:column;gap:14px}
+#learningDialog .edit-area {overflow:auto;padding:3px;line-height:1.7}
+#learningDialog .edit-area > label {display:block;margin-bottom:14px}
+#learningDialog .edit-area > label input {display:block;width:100%;margin-top:6px;box-sizing:border-box}
+#learningDialog input {border:1px solid #d9d8d0;border-radius:7px;padding:8px 10px;color:inherit;min-width:0}
+#learningDialog .edit-error {color:#9e3728}
+#learningDialog .edit-error:empty {display:none}
+.dict-item {display:grid;grid-template-columns:minmax(90px,1.2fr) minmax(100px,2.8fr) minmax(80px,1.3fr) 58px;align-items:center;gap:8px;margin-bottom:9px}
+.dict-header {position:sticky;top:-3px;background:white;padding:5px 0;font-size:13px}
+.habit {padding:12px 0;overflow-wrap:anywhere;border-top:1px solid #e8e6df}
+.habit.proposal {padding:14px 18px;margin:10px 0;background:#f2f9f5;border:1px solid #ccdfd6;line-height:1.75}
+.habit .line {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+#awarenessThreshold {width:66px;padding:5px;border:1px solid #d9d8d0;border-radius:6px}

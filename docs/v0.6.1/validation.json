@@ -1,0 +1,76 @@
+{
+  "version": "0.6.1",
+  "source": {
+    "unit": {
+      "tests": 138,
+      "pass": 138,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "application": "source",
+    "seconds": {
+      "unit": 45.966,
+      "sample": 12.394,
+      "scan": 21.257,
+      "scope": 9.11,
+      "pet": 5.954,
+      "appearance": 23.953,
+      "topics": 11.52,
+      "layout": 23.271,
+      "legacy-layout": 4.809,
+      "story": 20.857,
+      "recovery": 13.763,
+      "viewport": 131.245
+    },
+    "displayCombinations": 9
+  },
+  "packed": {
+    "unit": {
+      "tests": 138,
+      "pass": 138,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "application": "ASAR",
+    "seconds": {
+      "unit": 54.388,
+      "sample": 14.595,
+      "scan": 12.966,
+      "scope": 8.853,
+      "pet": 20.028,
+      "appearance": 24.798,
+      "topics": 12.95,
+      "layout": 23.097,
+      "legacy-layout": 6.003,
+      "story": 18.87,
+      "recovery": 12.27,
+      "viewport": 127.5
+    },
+    "displayCombinations": 9
+  },
+  "executable": {
+    "name": "TidyPet-0.6.1-portable-x64.exe",
+    "bytes": 129645905,
+    "sha256": "237e9bfa7a7c0e5e7e8ba076f83d113f8426a1e3cd2854c1c86b29891b993c8d",
+    "launchMs": {
+      "portable": 84274,
+      "unpacked": 7614
+    },
+    "entries": 794,
+    "checkedFiles": 68,
+    "asarSha256": "e97372e540a559709e581e4aaa32230b0876319b674d0a711bf2b99ef4768a35"
+  },
+  "testedWith": {
+    "os": "win32 10.0.26200 x64",
+    "electron": "45.4.1",
+    "node": "v24.16.0"
+  },
+  "limits": [
+    "Synthetic files and simulated Shell writes only",
+    "ASAR scenarios use development Electron",
+    "Smoke launch duration includes sample, local OCR, undo and verification",
+    "Unsigned local build"
+  ]
+}

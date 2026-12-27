@@ -1,0 +1,124 @@
+@scope (.pet-editor) {
+  .photo-welcome { display:flex; flex-direction:column; align-items:center; gap:8px; }
+  #photoEmpty { flex:1; min-height:0; height:auto; }
+  #tryKitten {
+    display:flex; justify-content:center; align-items:center; gap:9px;
+    padding:4px 12px; border-radius:20px; color:#136b58; font-size:13px;
+    background:#f4f9f6; border:1px solid #d5e8df;
+  }
+  #tryKitten:hover { background:#e4f4ec; }
+  #tryKitten img { width:28px; height:28px; object-fit:cover; object-position:85% 20%; border-radius:50%; }
+  .buddy-thumb { width:88px; height:88px; }
+  #buddyArea { --buddy-accent:#147560; gap:8px; min-width:0; overflow:auto; }
+  .head-line, .head-line label, #buddyActions { display:flex; align-items:center; gap:7px; color:var(--ink-2); font-size:12.5px; }
+  .head-line { flex:none; min-height:31px; }
+  .head-line > * { white-space:nowrap; }
+  .head-line label { gap:6px; }
+  .head-line .seg { gap:2px; padding:3px; }
+  .head-line .seg button { padding:4px 12px; }
+  .head-tools .seg button { padding-inline:10px; }
+  .head-tools svg { width:16px; height:16px; display:block; }
+  .head-line .seg button.on, #autoTone[aria-pressed=true] { color:var(--buddy-accent); }
+  .head-line input[type=color] { width:28px; height:26px; margin:0; }
+  .head-line input[type=checkbox] { width:15px; height:15px; margin:0; accent-color:var(--buddy-accent); }
+  .head-options { gap:10px; }
+  #autoTone[aria-pressed=true] { background:#edf8f2; border-color:#a6d6c5; }
+  #headStage { position:relative; display:grid; place-items:center; flex:1; container-type:size; border-radius:12px; overflow:hidden; min-height:88px; }
+  #headCanvas {
+    position:absolute; width:min(100cqw,calc(100cqh * var(--head-aspect,1)));
+    height:auto; max-height:100%; touch-action:none; user-select:none;
+  }
+  #headCursor { position:absolute; pointer-events:none; border-radius:50%; border:1px solid white; box-shadow:0 0 0 1px #18372da6; transform:translate(-50%,-50%); }
+  #headTag { pointer-events:none; position:absolute; top:8px; left:8px; background:#153a36cb; color:white; padding:4px 8px; border-radius:7px; font-size:11px; }
+  #headGeometry { gap:18px; }
+  #headGeometry label { flex:1; min-width:0; }
+  #buddyArea .size input { flex:1; min-width:30px; width:100%; accent-color:var(--buddy-accent); }
+  #angleLabel { min-width:30px; text-align:right; }
+  #headBrushTools label { width:45%; }
+  #headBrushTools, #eyeTools { gap:12px; }
+  #brushTip,#eyeTip { font-size:12px; white-space:normal; }
+  #buddyActions select { flex:1; min-width:0; padding:5px; font-size:13px; line-height:17px; border:1px solid var(--line); border-radius:7px; }
+  #buddyActions #replay { padding:4px 6px; color:var(--action); }
+  #replay svg { display:block; width:15px; height:15px; }
+  .mini.is-buddy { width:min(170px,74cqh,78cqw); height:min(170px,74cqh,78cqw); bottom:12%; }
+  .mini.is-buddy #rolePreview { width:128%;height:128%;left:-14%;top:-14%; }
+  .library-buttons { flex-wrap:wrap; }
+  .library-buttons #editPhoto { color:#146e59; background:#ebf7f0; border-color:#b4dbca; }
+  @container (width < 860px) or (height < 545px) {
+    #buddyArea { gap:4px; padding-top:6px; }
+    .head-line { gap:5px; min-height:25px; }
+    .head-line, .head-line label, #buddyActions { font-size:12px; }
+    .head-line label { gap:4px; }
+    .head-line .seg { gap:0; padding:2px; }
+    .head-line .seg button { padding:3px 8px; }
+    #headGeometry { gap:8px; }
+    .head-options { gap:7px; }
+    #buddyActions select { padding-block:3px; }
+    .head-tools button,.head-line select { padding:4px 6px; }
+    .photo-actions button, .photo-actions select { padding-inline:5px; }
+    #photoEmpty { gap:6px; }
+    #photoEmpty strong { margin:0; padding:7px 23px; }
+    #tryKitten { font-size:12px; padding:2px 10px; }
+    #tryKitten img { width:24px;height:24px; }
+    .photo-welcome { gap:5px; }
+  }
+  @container (width < 720px) {
+    .tabs button svg { display:none; }
+    .head-line,.head-line label,.head-tools { gap:4px; }
+    .head-tools button,.head-line .seg button,.head-line select,#autoTone { padding-inline:5px; }
+    .head-tools svg { width:13px; height:13px; }
+    .head-options label { font-size:11px; }
+    .head-options select { padding-inline:2px; }
+    #eyeTip,#brushTip { font-size:11px; }
+    .photo-actions { flex-wrap:wrap; }
+    .head-line .seg { padding:1px; }
+    .editor-note { line-height:1.3; }
+    #photoEmpty span,#photoEmpty small { font-size:11px; }
+  }
+  @container (height < 455px) {
+    #photoEmpty svg { display:none; }
+    #headTag { font-size:10px; top:4px; left:4px; padding:2px 4px; }
+    #buddyArea .head-line { min-height:22px; }
+    #buddyArea button, #buddyArea select { padding-block:2px; }
+    #buddyArea .head-options .seg { padding-block:1px; }
+    #headStage { min-height:75px; }
+    #headGeometry { gap:6px; }
+    #buddyActions select { padding-block:1px; }
+  }
+}
+
+@scope (.pet-editor) {
+  #photoEmpty .sample-strip { display:flex; align-items:center; justify-content:center; gap:15px; margin-bottom:10px; }
+  #photoEmpty .sample-strip img { width:113px; height:104px; object-fit:contain; }
+  #photoEmpty .sample-strip img:first-child {
+    object-fit:cover; object-position:76% 40%; transform:rotate(-6deg); padding:5px 5px 12px;
+    background:#fff; border-radius:6px; box-shadow:0 4px 14px #294d4026;
+  }
+  #photoEmpty .sample-strip svg { width:47px; height:28px; stroke:#58a591; stroke-width:2.5; }
+  #photoEmpty .sample-strip img:last-child { transform:rotate(4deg) scale(1.15); filter:drop-shadow(0 4px 2px #51412f20); }
+  #headStage:has(#headCanvas[data-view-tool=frame]) { background:#e8f0ed; }
+  .head-options { justify-content:flex-start; }
+  @container (height < 622px) or (width < 780px) {
+    #photoEmpty .sample-strip { gap:10px; margin-bottom:5px; }
+    #photoEmpty .sample-strip img { width:78px; height:65px; }
+    #photoEmpty .sample-strip svg { width:36px; }
+  }
+  @container (height < 470px) {
+    #photoEmpty .sample-strip { display:none; }
+  }
+}
+
+@scope (.pet-editor) {
+  #faceNotice { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; font-size:12px; color:#435b52; }
+  #faceNotice strong { font-size:14px; color:#214337; }
+  #faceNotice div { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
+  #faceNotice button { padding:5px 8px; font-size:12px; }
+  #headBrushTools label { flex:1; min-width:0; }
+  #repairBrush { color:var(--buddy-accent); }
+  @container (height < 480px) or (width < 690px) {
+    #faceNotice { gap:3px; }
+    #faceNotice span { display:none; }
+    #faceNotice button { font-size:11px; padding:3px 5px; }
+    #brushTip { display:none; }
+  }
+}

@@ -10,6 +10,7 @@
 // destination among enabled rules that actually matched.
 
 const path = require('path');
+const {projectCodes}=require('./classifier');
 
 const CATEGORY = [
   { name: '文档', exts: ['.pdf', '.doc', '.docx', '.txt', '.md', '.rtf', '.wps', '.ppt', '.pptx'] },
@@ -31,13 +32,11 @@ function norm(s) {
   return (s || '').toLowerCase().replace(/\s+/g, '');
 }
 
-function snippetAround(text, keyword) {
-  const flat = (text || '').replace(/\s+/g, ' ');
-  const idx = flat.toLowerCase().indexOf(keyword.toLowerCase());
-  if (idx < 0) return keyword;
-  const start = Math.max(0, idx - 14);
-  const end = Math.min(flat.length, idx + keyword.length + 14);
-  return (start > 0 ? '…' : '') + flat.slice(start, end).trim() + (end < flat.length ? '…' : '');
+function keywordIn(text,word) {
+  // A project ID must be a complete token, even when OCR split its letters.
+  if (!/^[a-z]{1,7}[-_]?\d{2,6}(?:-\d{1,4})?$/i.test(word)) return norm(text).includes(norm(word));
+  const token=word.split('').join('\\s*');
+  return new RegExp('(?:^|[^a-z0-9])'+token+'(?=$|[^a-z0-9])','i').test(String(text||''));
 }
 
 function normalizeRule(r) {
@@ -78,8 +77,7 @@ function matchByName(rule, file) {
     return { source: '类型', keyword: file.ext, text: `文件类型 ${file.ext}` };
   }
   if (!rule.fields.includes('name')) return null;
-  const n = norm(file.name);
-  const kw = rule.keywords.find((k) => n.includes(norm(k)));
+  const kw = rule.keywords.find((k) => keywordIn(file.name,k));
   return kw ? { source: '文件名', keyword: kw, text: `文件名包含「${kw}」` } : null;
 }
 
@@ -87,9 +85,8 @@ function matchByName(rule, file) {
 function matchByContent(rule, file, read) {
   if (rule.exts.length && !rule.exts.includes(file.ext)) return null;
   if (!rule.keywords.length || !rule.fields.includes('content')) return null;
-  const t = norm(read.text);
-  const kw = rule.keywords.find((k) => t.includes(norm(k)));
-  return kw ? { source: read.label || '正文', keyword: kw, text: `${read.label || '正文'}：${snippetAround(read.text, kw)}` } : null;
+  const kw = rule.keywords.find((k) => keywordIn(read.text,k));
+  return kw ? { source: read.label || '正文', keyword: kw, text: `${read.label || '正文'}包含「${kw}」` } : null;
 }
 
 function groupByTarget(matches, targetRoot) {
@@ -148,19 +145,28 @@ async function decide(file, rulesIn, targetRoot, extractor) {
   // Stage 1: file name and type.
   const nameMatches = rules.map((rule) => ({ rule, ev: matchByName(rule, file) })).filter((m) => m.ev);
   const nameGroups = groupByTarget(nameMatches, targetRoot);
-  if (nameGroups.length === 1) return auto(nameGroups[0], '文件名/类型');
+
   nameMatches.forEach((m) => evidenceLog.push({ source: m.ev.source, text: m.ev.text }));
 
   const contentRules = rules.filter((r) => r.keywords.length && r.fields.includes('content')
     && (!r.exts.length || r.exts.includes(file.ext)));
   const readable = extractor && extractor.canRead(file.ext);
+  const ids=projectCodes(file.name,true);
+  if (ids.length>1) return ask('multiple','文件名含有多个项目编号，请核对',toCandidates(nameGroups,targetRoot));
+  // Explicit filename-only rules are authoritative even for formats with
+  // no usable text. A rule that authorizes content checks must validate it.
+  const verifyName=nameGroups.length===1 && readable && nameMatches.some(m=>m.rule.fields.includes('content')) &&
+    (ids.length || contentRules.length) &&
+    (!/^\.(png|jpg|jpeg|gif|webp|bmp)$/i.test(file.ext) || ids.length);
+  if (nameGroups.length===1 && !verifyName) return auto(nameGroups[0],'文件名/类型');
 
   // Stage 2/3: read limited content, then widen only if still no clue.
   let lastRead = null;
   for (const level of ['brief', 'full']) {
-    if (!readable || !contentRules.length) break;
+    if (!readable || !contentRules.length && !verifyName) break;
     if (level === 'full' && !(lastRead && lastRead.ok && lastRead.truncated)) break;
-    const read = await extractor.read(file, level);
+    let read;
+    try {read=await extractor.read(file,level);} catch {read={ok:false,error:'读取失败'};}
     lastRead = read;
     if (!read.ok) {
       evidenceLog.push({ source: read.label || '读取', text: read.error });
@@ -169,19 +175,16 @@ async function decide(file, rulesIn, targetRoot, extractor) {
 
     const contentMatches = contentRules.map((rule) => ({ rule, ev: matchByContent(rule, file, read) })).filter((m) => m.ev);
 
-    if (nameGroups.length > 1) {
-      // Several destinations from the name: let content narrow it down.
-      const narrowed = groupByTarget(
-        nameMatches.filter((nm) => contentMatches.some((cm) => cm.rule.id === nm.rule.id)).map((nm) => ({
-          rule: nm.rule,
-          ev: contentMatches.find((cm) => cm.rule.id === nm.rule.id).ev,
-        })),
-        targetRoot,
-      );
-      if (narrowed.length === 1) return auto(narrowed[0], `${read.label}确认`);
-      continue;
+    const all=groupByTarget([...nameMatches,...contentMatches],targetRoot);
+    const bodyIds=projectCodes(read.text||'');
+    if (new Set([...ids,...bodyIds]).size>1) {
+      return ask('multiple','项目编号有冲突，请核对文件名和正文',toCandidates(all,targetRoot));
     }
-
+    if (nameGroups.length) {
+      if (all.length>1) return ask('multiple','文件名或正文指向多个去向',toCandidates(all,targetRoot));
+      if (level==='brief' && read.truncated && ids.length && !bodyIds.length) continue;
+      return auto(all[0],'文件名与摘要核对');
+    }
     const groups = groupByTarget(contentMatches, targetRoot);
     if (groups.length === 1) return auto(groups[0], read.label);
     if (groups.length > 1) {
@@ -191,6 +194,7 @@ async function decide(file, rulesIn, targetRoot, extractor) {
     evidenceLog.push({ source: read.label, text: `读取了${read.label}，没有找到规则中的关键词` });
   }
 
+  if (nameGroups.length===1 && lastRead?.ok) return auto(nameGroups[0],'文件名与摘要核对');
   if (nameGroups.length > 1) {
     return ask('multiple', `文件名同时符合 ${nameGroups.length} 个去向，需要你来选`, toCandidates(nameGroups, targetRoot));
   }

@@ -98,7 +98,7 @@ async function child() {
   const own=new Set(files.map(iconId));
   assert.ok(testIcons.length===3 && testIcons.every(i=>own.has(i.id)));
   app.setPath('userData',path.join(root,'profile'));
-  const base=path.join(__dirname,process.argv.includes('--packed')?'../dist/win-unpacked/resources/app.asar/src':'../src');
+  const base=path.join(__dirname,process.argv.includes('--packed')?require('./packed-path')+'/src':'../src');
   const mod=require(path.join(base,'main/desktop-shell'));
   const shell=mod.DesktopShell;
   let writes=0;

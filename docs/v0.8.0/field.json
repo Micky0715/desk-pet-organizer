@@ -1,0 +1,1233 @@
+{
+  "model": "7a5511b6b92c49182da55e8e8df69e13534f091eb825308e22527af940e67e81",
+  "manifest": "b9cd85827a04fa466e9a9d26088cab9524a97723200720cd1210802ed7dae12f",
+  "crop": "d6c180bb3719d982cfb54620ba5f66ac8cf463b1ecccd4b06dcea63e72de11bb",
+  "summary": {
+    "photos": 76,
+    "cat": 41,
+    "dog": 35,
+    "proposals": 76,
+    "rendered": 76,
+    "same": 59,
+    "different": 15,
+    "generic": 2
+  },
+  "results": [
+    {
+      "case": 1,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 246,
+        "y": 37,
+        "w": 632,
+        "h": 784
+      },
+      "proposal": true,
+      "body": "other",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 3,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 153,
+        "y": 0,
+        "w": 771,
+        "h": 605
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 4,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 158,
+        "y": 189,
+        "w": 327,
+        "h": 325
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 5,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 531,
+        "y": 162,
+        "w": 186,
+        "h": 189
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 6,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 281,
+        "y": 16,
+        "w": 243,
+        "h": 303
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": true,
+      "difficulty": "hard"
+    },
+    {
+      "case": 7,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 188,
+        "y": 17,
+        "w": 367,
+        "h": 397
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": true,
+      "difficulty": "hard"
+    },
+    {
+      "case": 8,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 963,
+        "h": 854
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 9,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 514,
+        "y": 26,
+        "w": 318,
+        "h": 285
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 10,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 358,
+        "y": 0,
+        "w": 562,
+        "h": 481
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 11,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 86,
+        "y": 50,
+        "w": 304,
+        "h": 310
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 12,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 0,
+        "y": 13,
+        "w": 770,
+        "h": 641
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 13,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 217,
+        "y": 76,
+        "w": 472,
+        "h": 397
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": true,
+      "difficulty": "hard"
+    },
+    {
+      "case": 14,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 124,
+        "y": 0,
+        "w": 701,
+        "h": 651
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 15,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 619,
+        "h": 555
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 17,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 474,
+        "y": 2,
+        "w": 358,
+        "h": 372
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 18,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 280,
+        "y": 0,
+        "w": 326,
+        "h": 365
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 19,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 190,
+        "y": 0,
+        "w": 526,
+        "h": 474
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 20,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 169,
+        "y": 97,
+        "w": 444,
+        "h": 358
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 21,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 34,
+        "y": 0,
+        "w": 971,
+        "h": 824
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 22,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 77,
+        "y": 0,
+        "w": 524,
+        "h": 512
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 23,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 389,
+        "y": 0,
+        "w": 635,
+        "h": 615
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 24,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 253,
+        "y": 0,
+        "w": 618,
+        "h": 585
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 25,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 240,
+        "y": 0,
+        "w": 582,
+        "h": 550
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 26,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 265,
+        "y": 40,
+        "w": 759,
+        "h": 796
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 27,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 81,
+        "y": 0,
+        "w": 806,
+        "h": 511
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 28,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 221,
+        "y": 51,
+        "w": 491,
+        "h": 399
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "easy"
+    },
+    {
+      "case": 29,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 4,
+        "y": 258,
+        "w": 453,
+        "h": 397
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": true,
+      "difficulty": "hard"
+    },
+    {
+      "case": 30,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 152,
+        "y": 0,
+        "w": 398,
+        "h": 365
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 31,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 228,
+        "y": 293,
+        "w": 275,
+        "h": 277
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": true,
+      "difficulty": "hard"
+    },
+    {
+      "case": 32,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 464,
+        "y": 0,
+        "w": 514,
+        "h": 504
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 33,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 186,
+        "y": 81,
+        "w": 382,
+        "h": 406
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 34,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 548,
+        "y": 67,
+        "w": 351,
+        "h": 346
+      },
+      "proposal": true,
+      "body": "other",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 35,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 386,
+        "y": 1,
+        "w": 221,
+        "h": 321
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 36,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 500,
+        "y": 291,
+        "w": 350,
+        "h": 461
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 37,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 523,
+        "y": 0,
+        "w": 403,
+        "h": 433
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 38,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 498,
+        "y": 47,
+        "w": 473,
+        "h": 558
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 40,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 44,
+        "y": 0,
+        "w": 663,
+        "h": 570
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 41,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 807,
+        "y": 191,
+        "w": 216,
+        "h": 222
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 42,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 10,
+        "y": 0,
+        "w": 658,
+        "h": 617
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 43,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 276,
+        "y": 101,
+        "w": 439,
+        "h": 395
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 44,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 417,
+        "y": 200,
+        "w": 302,
+        "h": 328
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": true,
+      "difficulty": "hard"
+    },
+    {
+      "case": 45,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 398,
+        "y": 4,
+        "w": 404,
+        "h": 448
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 46,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 174,
+        "y": 0,
+        "w": 774,
+        "h": 714
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 47,
+      "subject": "cat",
+      "provider": "u2netp",
+      "box": {
+        "x": 531,
+        "y": 96,
+        "w": 207,
+        "h": 227
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 49,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 195,
+        "y": 84,
+        "w": 407,
+        "h": 314
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": true,
+      "difficulty": "hard"
+    },
+    {
+      "case": 50,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 236,
+        "y": 0,
+        "w": 490,
+        "h": 473
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 52,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 378,
+        "y": 2,
+        "w": 382,
+        "h": 451
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 53,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 227,
+        "y": 73,
+        "w": 552,
+        "h": 389
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 55,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 118,
+        "y": 0,
+        "w": 747,
+        "h": 563
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "easy"
+    },
+    {
+      "case": 56,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 125,
+        "y": 13,
+        "w": 393,
+        "h": 421
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 57,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 93,
+        "y": 3,
+        "w": 589,
+        "h": 683
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "easy"
+    },
+    {
+      "case": 58,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 261,
+        "y": 0,
+        "w": 539,
+        "h": 591
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 59,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 42,
+        "y": 0,
+        "w": 982,
+        "h": 664
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 60,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 831,
+        "h": 734
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 62,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 560,
+        "y": 91,
+        "w": 297,
+        "h": 281
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 63,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 2,
+        "y": 192,
+        "w": 678,
+        "h": 686
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 64,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 330,
+        "y": 129,
+        "w": 177,
+        "h": 161
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 65,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 167,
+        "y": 18,
+        "w": 614,
+        "h": 571
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 66,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 149,
+        "y": 0,
+        "w": 724,
+        "h": 653
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 67,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 316,
+        "y": 13,
+        "w": 417,
+        "h": 426
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": true,
+      "difficulty": "hard"
+    },
+    {
+      "case": 68,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 271,
+        "y": 127,
+        "w": 527,
+        "h": 438
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 69,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 889,
+        "h": 676
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 70,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 215,
+        "y": 0,
+        "w": 505,
+        "h": 519
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 71,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 526,
+        "y": 149,
+        "w": 279,
+        "h": 331
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "easy"
+    },
+    {
+      "case": 73,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1024,
+        "h": 678
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 74,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 307,
+        "y": 0,
+        "w": 566,
+        "h": 502
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 76,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 257,
+        "y": 26,
+        "w": 404,
+        "h": 351
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 79,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 72,
+        "y": 38,
+        "w": 731,
+        "h": 566
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 80,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 392,
+        "y": 49,
+        "w": 407,
+        "h": 411
+      },
+      "proposal": true,
+      "body": "cat",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 82,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 442,
+        "y": 0,
+        "w": 462,
+        "h": 387
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 83,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 56,
+        "y": 0,
+        "w": 758,
+        "h": 635
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 84,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 352,
+        "y": 170,
+        "w": 197,
+        "h": 176
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 85,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 59,
+        "y": 146,
+        "w": 480,
+        "h": 357
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 86,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 9,
+        "y": 0,
+        "w": 639,
+        "h": 596
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    },
+    {
+      "case": 87,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 177,
+        "y": 152,
+        "w": 448,
+        "h": 411
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "hard"
+    },
+    {
+      "case": 88,
+      "subject": "dog",
+      "provider": "u2netp",
+      "box": {
+        "x": 94,
+        "y": 0,
+        "w": 624,
+        "h": 485
+      },
+      "proposal": true,
+      "body": "dog",
+      "rendered": true,
+      "multipleLabels": false,
+      "difficulty": "mid"
+    }
+  ]
+}

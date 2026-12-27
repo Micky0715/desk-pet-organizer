@@ -1,0 +1,90 @@
+[
+  {
+    "case": 101,
+    "width": 2592,
+    "height": 1458,
+    "ms": 1382.6902,
+    "sha256": "e76a38f93a7ced72d8cecb45b63523e94eefaf848005b1445404c7d5e342c49e",
+    "provider": "u2netp",
+    "warnings": [],
+    "priorVisible": 0.4445478651258681,
+    "nowVisible": 0.2877112494574653
+  },
+  {
+    "case": 102,
+    "width": 1920,
+    "height": 1080,
+    "ms": 868.0396000000001,
+    "sha256": "bac28217d038a2b8ee14eb00cdfd964bb08af5ae5ca24253cb8ec0b4a65cf350",
+    "provider": "u2netp",
+    "warnings": [],
+    "priorVisible": 0.1355556911892361,
+    "nowVisible": 0.1429935031467014
+  },
+  {
+    "case": 103,
+    "width": 6000,
+    "height": 4000,
+    "ms": 1181.0753999999997,
+    "sha256": "ab7e0cbdfd7020d1f22d7bea53416cac7eaf70d472e1a8150ecb73ccfdfc3398",
+    "provider": "u2netp",
+    "warnings": [],
+    "priorVisible": 0.7416027063506588,
+    "nowVisible": 0.283025828147877
+  },
+  {
+    "case": 105,
+    "width": 3039,
+    "height": 2014,
+    "ms": 1055.0295999999998,
+    "sha256": "911d7d4b56c576c559c6741748bee2f64fca42fd718b3410261b68b6aa07299a",
+    "provider": "u2netp",
+    "warnings": [],
+    "priorVisible": 0.25206530743740796,
+    "nowVisible": 0.17951059692562593
+  },
+  {
+    "case": 106,
+    "width": 1859,
+    "height": 1371,
+    "ms": 747.5511000000006,
+    "sha256": "69f5ad0158af1cca5d4ebac4d8de21f500641988a776d192715ab0f12e81468c",
+    "provider": "u2netp",
+    "warnings": [],
+    "priorVisible": 1,
+    "nowVisible": 0.39964171150662253
+  },
+  {
+    "case": 107,
+    "width": 1269,
+    "height": 1600,
+    "ms": 698.3809000000001,
+    "sha256": "a3bc60138094504fdf360f43af13507e129eb86424f5716062fb4497403de5b8",
+    "provider": "u2netp",
+    "warnings": [],
+    "priorVisible": 0.6219283982450738,
+    "nowVisible": 0.2839415601908867
+  },
+  {
+    "case": 109,
+    "width": 1504,
+    "height": 1000,
+    "ms": 719.0516000000007,
+    "sha256": "47b75ca39c393dd0015ced3e726d4c4eed99f79bf59f0c055c84de4cf3b2652f",
+    "provider": "u2netp",
+    "warnings": [],
+    "priorVisible": 0.27359380736049926,
+    "nowVisible": 0.639539452551395
+  },
+  {
+    "case": 111,
+    "width": 2362,
+    "height": 1575,
+    "ms": 742.9483,
+    "sha256": "2135ead9994aaafef88b46e659fcda7f2ac3ae08700c377b7ccd7ad0bde0ed19",
+    "provider": "u2netp",
+    "warnings": [],
+    "priorVisible": 0.44150776674597364,
+    "nowVisible": 0.49239768255856514
+  }
+]

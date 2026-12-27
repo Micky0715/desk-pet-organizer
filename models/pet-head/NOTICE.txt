@@ -1,0 +1,28 @@
+TidyPet pet-head.onnx
+SPDX-License-Identifier: CC-BY-SA-4.0
+
+TidyPet contributors trained this compact cat and dog head proposal model
+from randomly initialized weights and exported it to ONNX. The weights are
+shared under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+
+Training annotations and input data were obtained from The Oxford-IIIT Pet
+Dataset, by Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman and C. V.
+Jawahar, Cats and Dogs, IEEE Conference on Computer Vision and Pattern
+Recognition, 2012. The dataset page specifies CC BY-SA 4.0 and notes that
+image copyrights remain with their original owners.
+https://www.robots.ox.ac.uk/~vgg/data/pets/
+
+Changes include filtering single head annotations, fitting photos to a
+160 x 160 input, geometric and colour augmentation, learning a location
+heatmap with box offsets and a species score, and freezing the network for
+offline CPU inference. The dataset, thumbnails and annotation archives are
+excluded from the application and source archive. Training scripts and
+evaluation details are in eval/pet-head. The model has no endorsement from
+the dataset authors and is provided without warranty.
+
+Keep this attribution and the license link when sharing the weights.
+Indicate changes and share adaptations under the same license. The MIT
+license on the surrounding source code does not replace these terms.
+The bundled example photo has its own credit in assets/examples/CREDITS.txt.

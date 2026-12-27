@@ -1,0 +1,395 @@
+{
+  "platform": "win32 x64",
+  "windows": "10.0.26200",
+  "node": "24.16.0",
+  "electron": "45.4.1",
+  "screenCoordinates": "simulated",
+  "source": {
+    "unitTestSource": "workspace",
+    "counts": {
+      "tests": 176,
+      "pass": 176,
+      "fail": 0,
+      "skipped": 0
+    },
+    "seconds": {
+      "unit": 49.29,
+      "sample": 8.373,
+      "scan": 9.735,
+      "scope": 10.464,
+      "pet": 18.746,
+      "appearance": 20.481,
+      "photo": 29.127,
+      "carry": 57.777,
+      "topics": 10.141,
+      "layout": 17.747,
+      "legacy-layout": 7.184,
+      "story": 19.148,
+      "recovery": 11.896,
+      "viewport": 120.894
+    },
+    "photoStats": {
+      "kitten": {
+        "width": 1024,
+        "height": 768,
+        "clear": 511931,
+        "solid": 219958,
+        "soft": 54543,
+        "ms": 1123,
+        "engine": "u2netp"
+      },
+      "collie": {
+        "width": 673,
+        "height": 1024,
+        "clear": 363548,
+        "solid": 261110,
+        "soft": 64494,
+        "ms": 600,
+        "engine": "u2netp"
+      },
+      "muddy": {
+        "width": 683,
+        "height": 1024,
+        "clear": 312269,
+        "solid": 276581,
+        "soft": 110542,
+        "ms": 732,
+        "engine": "u2netp"
+      },
+      "rufus": {
+        "width": 1024,
+        "height": 830,
+        "clear": 371227,
+        "solid": 386742,
+        "soft": 91951,
+        "ms": 790,
+        "engine": "u2netp"
+      },
+      "running": {
+        "width": 819,
+        "height": 1024,
+        "clear": 599328,
+        "solid": 184935,
+        "soft": 54393,
+        "ms": 723,
+        "engine": "u2netp"
+      },
+      "black-cat": {
+        "width": 734,
+        "height": 1024,
+        "clear": 431644,
+        "solid": 266654,
+        "soft": 53318,
+        "ms": 714,
+        "engine": "u2netp"
+      },
+      "transparent": {
+        "width": 734,
+        "height": 1024,
+        "clear": 431644,
+        "solid": 253726,
+        "soft": 66246,
+        "ms": 34,
+        "engine": "transparent"
+      }
+    },
+    "rehearsal": {
+      "screenCapture": false,
+      "desktop": "simulated",
+      "coordinates": 41,
+      "routes": [
+        {
+          "mode": "SIMULATED_DESKTOP_ANIMATION",
+          "undo": false,
+          "count": 33,
+          "actions": [
+            "NOTICE-",
+            "PREPARE-",
+            "RUNNING-",
+            "PICKING_UP-",
+            "PICKING_UP-file",
+            "CARRYING-file",
+            "DROPPING-file",
+            "DROPPING-",
+            "DELIVERED-",
+            "PICKING_UP-cart",
+            "CARRYING-cart",
+            "DROPPING-cart",
+            "RETURNING-"
+          ]
+        },
+        {
+          "mode": "SIMULATED_DESKTOP_ANIMATION",
+          "undo": true,
+          "count": 33,
+          "actions": [
+            "NOTICE-",
+            "PREPARE-",
+            "RUNNING-",
+            "PICKING_UP-",
+            "PICKING_UP-file",
+            "CARRYING-file",
+            "DROPPING-file",
+            "DROPPING-",
+            "DELIVERED-",
+            "PICKING_UP-cart",
+            "CARRYING-cart",
+            "DROPPING-cart",
+            "RETURNING-"
+          ]
+        }
+      ]
+    },
+    "hiddenWindow": {
+      "visible": false,
+      "focused": false,
+      "ex": "0x8280020",
+      "base": "0x4000000",
+      "desktop": "simulated",
+      "nativeWindow": true
+    },
+    "events": {
+      "ORGANIZATION_STARTED": 12,
+      "FILE_MOVE_STARTED": 144,
+      "FILE_MOVE_SUCCEEDED": 143,
+      "GROUP_COMPLETED": 44,
+      "ORGANIZATION_COMPLETED": 11,
+      "UNDO_STARTED": 11,
+      "FILE_RESTORE_STARTED": 131,
+      "FILE_RESTORED": 131,
+      "UNDO_COMPLETED": 11,
+      "FILE_MOVE_FAILED": 1,
+      "ORGANIZATION_PARTIALLY_COMPLETED": 1
+    }
+  },
+  "asar": {
+    "unitTestSource": "workspace",
+    "counts": {
+      "tests": 176,
+      "pass": 176,
+      "fail": 0,
+      "skipped": 0
+    },
+    "seconds": {
+      "unit": 35.897,
+      "sample": 9.247,
+      "scan": 7.172,
+      "scope": 6.772,
+      "pet": 17.915,
+      "appearance": 18.711,
+      "photo": 39.326,
+      "carry": 45.558,
+      "topics": 8.501,
+      "layout": 21.933,
+      "legacy-layout": 3.594,
+      "story": 25.605,
+      "recovery": 7.791,
+      "viewport": 117.587
+    },
+    "photoStats": {
+      "kitten": {
+        "width": 1024,
+        "height": 768,
+        "clear": 511931,
+        "solid": 219958,
+        "soft": 54543,
+        "ms": 1173,
+        "engine": "u2netp"
+      },
+      "collie": {
+        "width": 673,
+        "height": 1024,
+        "clear": 363548,
+        "solid": 261110,
+        "soft": 64494,
+        "ms": 665,
+        "engine": "u2netp"
+      },
+      "muddy": {
+        "width": 683,
+        "height": 1024,
+        "clear": 312269,
+        "solid": 276581,
+        "soft": 110542,
+        "ms": 663,
+        "engine": "u2netp"
+      },
+      "rufus": {
+        "width": 1024,
+        "height": 830,
+        "clear": 371227,
+        "solid": 386742,
+        "soft": 91951,
+        "ms": 730,
+        "engine": "u2netp"
+      },
+      "running": {
+        "width": 819,
+        "height": 1024,
+        "clear": 599328,
+        "solid": 184935,
+        "soft": 54393,
+        "ms": 944,
+        "engine": "u2netp"
+      },
+      "black-cat": {
+        "width": 734,
+        "height": 1024,
+        "clear": 431644,
+        "solid": 266654,
+        "soft": 53318,
+        "ms": 948,
+        "engine": "u2netp"
+      },
+      "transparent": {
+        "width": 734,
+        "height": 1024,
+        "clear": 431644,
+        "solid": 253726,
+        "soft": 66246,
+        "ms": 37,
+        "engine": "transparent"
+      }
+    },
+    "rehearsal": {
+      "screenCapture": false,
+      "desktop": "simulated",
+      "coordinates": 41,
+      "routes": [
+        {
+          "mode": "SIMULATED_DESKTOP_ANIMATION",
+          "undo": false,
+          "count": 33,
+          "actions": [
+            "NOTICE-",
+            "PREPARE-",
+            "RUNNING-",
+            "PICKING_UP-",
+            "PICKING_UP-file",
+            "CARRYING-file",
+            "DROPPING-file",
+            "DROPPING-",
+            "DELIVERED-",
+            "PICKING_UP-cart",
+            "CARRYING-cart",
+            "DROPPING-cart",
+            "RETURNING-"
+          ]
+        },
+        {
+          "mode": "SIMULATED_DESKTOP_ANIMATION",
+          "undo": true,
+          "count": 33,
+          "actions": [
+            "NOTICE-",
+            "PREPARE-",
+            "RUNNING-",
+            "PICKING_UP-",
+            "PICKING_UP-file",
+            "CARRYING-file",
+            "DROPPING-file",
+            "DROPPING-",
+            "DELIVERED-",
+            "PICKING_UP-cart",
+            "CARRYING-cart",
+            "DROPPING-cart",
+            "RETURNING-"
+          ]
+        }
+      ]
+    },
+    "hiddenWindow": {
+      "visible": false,
+      "focused": false,
+      "ex": "0x8280020",
+      "base": "0x4000000",
+      "desktop": "simulated",
+      "nativeWindow": true
+    },
+    "events": {
+      "ORGANIZATION_STARTED": 12,
+      "FILE_MOVE_STARTED": 144,
+      "FILE_MOVE_SUCCEEDED": 143,
+      "GROUP_COMPLETED": 44,
+      "ORGANIZATION_COMPLETED": 11,
+      "UNDO_STARTED": 11,
+      "FILE_RESTORE_STARTED": 131,
+      "FILE_RESTORED": 131,
+      "UNDO_COMPLETED": 11,
+      "FILE_MOVE_FAILED": 1,
+      "ORGANIZATION_PARTIALLY_COMPLETED": 1
+    }
+  },
+  "version": "0.7.0",
+  "file": "TidyPet-0.7.0-portable-x64.exe",
+  "bytes": 141431536,
+  "sha256": "a3617899bfa03e1559575add7ba80f666bf415d1b6acfae8cfb856ef4ee33a94",
+  "portable": {
+    "proof": {
+      "sample": {
+        "ok": true,
+        "moved": 6,
+        "pending": 3,
+        "failed": 0,
+        "skipped": 2,
+        "layout": null
+      },
+      "restored": 6,
+      "desktop": "pass",
+      "photo": {
+        "id": "pet-photo-97acdecd7f0d598e89f68b32cb5ae5b5ba069c00762b422b289d96aceba938b3.png",
+        "provider": "u2netp",
+        "clear": 519762,
+        "opaque": 232933,
+        "pixels": 786432
+      },
+      "move": "ORGANIZATION_COMPLETED",
+      "undo": "UNDO_COMPLETED",
+      "version": "0.7.0"
+    },
+    "timing": {
+      "toSandboxMs": 36195,
+      "demoMs": 6016,
+      "childExitMs": 45558
+    },
+    "pngChecksums": {
+      "move": "e57ddf36fe269bc145a7cc62dee2d1fe64b323aac39b6805f7cc65a10d78b2ab",
+      "undo": "29d36d1bd853610f900ea0c87316909831a9bc531b31fceccb8834d9c808b277",
+      "pet": "97acdecd7f0d598e89f68b32cb5ae5b5ba069c00762b422b289d96aceba938b3"
+    }
+  },
+  "unpacked": {
+    "proof": {
+      "sample": {
+        "ok": true,
+        "moved": 6,
+        "pending": 3,
+        "failed": 0,
+        "skipped": 2,
+        "layout": null
+      },
+      "restored": 6,
+      "desktop": "pass",
+      "photo": {
+        "id": "pet-photo-97acdecd7f0d598e89f68b32cb5ae5b5ba069c00762b422b289d96aceba938b3.png",
+        "provider": "u2netp",
+        "clear": 519762,
+        "opaque": 232933,
+        "pixels": 786432
+      },
+      "move": "ORGANIZATION_COMPLETED",
+      "undo": "UNDO_COMPLETED",
+      "version": "0.7.0"
+    },
+    "timing": {
+      "toSandboxMs": 639,
+      "demoMs": 7747,
+      "childExitMs": 8593
+    },
+    "pngChecksums": {
+      "move": "e57ddf36fe269bc145a7cc62dee2d1fe64b323aac39b6805f7cc65a10d78b2ab",
+      "undo": "29d36d1bd853610f900ea0c87316909831a9bc531b31fceccb8834d9c808b277",
+      "pet": "97acdecd7f0d598e89f68b32cb5ae5b5ba069c00762b422b289d96aceba938b3"
+    }
+  }
+}

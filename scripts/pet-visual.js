@@ -46,7 +46,7 @@ app.on('browser-window-created',(_,w)=>{
     wait(600).then(()=>inspect('initial')).catch(fail);
   });
 });
-require(process.argv.includes('--packed')?'../dist/win-unpacked/resources/app.asar/src/main/main':'../src/main/main');
+require(process.argv.includes('--packed')?require('./packed-path')+'/src/main/main':'../src/main/main');
 ipcMain.on('pet:dragStart',(_,grip)=>{moves=0;console.log('start',grip,screen.getCursorScreenPoint(),pet.getBounds());});
 ipcMain.on('pet:dragMove',()=>{if(moves++<4) console.log('move',screen.getCursorScreenPoint(),pet.getBounds());});
 ipcMain.on('pet:dragEnd',async()=>{

@@ -1,0 +1,61 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const os=require('node:os');
+const path=require('node:path');
+const {Scopes}=require('../src/main/scopes');
+const {Store}=require('../src/main/store');
+const {Journal}=require('../src/core/journal');
+function make(t) {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'TidyTargets-'));
+  t.after(()=>{
+    assert.equal(path.dirname(root),path.resolve(os.tmpdir()));
+    assert.match(path.basename(root),/^TidyTargets-/);
+    fs.rmSync(root,{force:true,recursive:true});
+  });
+  const profile=path.join(root,'profile'),desktop=path.join(root,'in'),target=path.join(root,'out');
+  for(const dir of [profile,desktop,target]) fs.mkdirSync(dir);
+  for(const name of ['账单.txt','报告.zip','待确认.xyz']) fs.writeFileSync(path.join(desktop,name),'source');
+  fs.writeFileSync(path.join(target,'报告.zip'),'original');
+  const store=new Store(profile,{desktop,sampleRoot:path.join(root,'sample')}).load();
+  const journals={real:new Journal(path.join(profile,'real.json')).load()};
+  const scopes=new Scopes({store,journals,extractorFactory:()=>null,protectedRoots:[profile]});
+  return {desktop,target,profile,scopes};
+}
+test('retarget accepts current move and pending IDs only; neither review nor cancellation writes',async t=>{
+  const {desktop,profile,target,scopes:s}=make(t);
+  const p=await s.previewFiles('real');
+  const all=p.rows.map(r=>r.id);
+  const opts={workspace:'real',previewId:p.id,ids:all};
+  assert.equal(p.rows.filter(r=>r.action==='ask').length,1);
+  for (const bad of [[],[5],[0,0]]) await assert.rejects(s.retarget({...opts,ids:bad},target));
+  await assert.rejects(s.retarget(opts,profile),/系统/);
+  await assert.rejects(s.retarget(opts,desktop),/相同/);
+  const next=await s.retarget(opts,target);
+  assert.notEqual(next.id,p.id);
+  assert.ok(next.rows.every(r=>r.action==='move' && r.external && r.code==='manual'));
+  assert.equal(next.rows.filter(r=>r.renamed).length,1);
+  await assert.rejects(s.run('real',{previewId:p.id,selectedIds:all}),/有效预览/);
+  s.invalidate();
+  await assert.rejects(s.run('real',{previewId:next.id,selectedIds:all}),/有效预览/);
+  assert.equal(s.batches('real').length,0);
+  assert.equal(fs.readdirSync(desktop).length,3);
+  assert.deepEqual(fs.readdirSync(target),['报告.zip']);
+});
+test('manual destinations beat rules, collisions after retarget do not silently rename or overwrite',async t=>{
+  const {desktop,target,scopes:s}=make(t);
+  const plan=await s.previewFiles('real');
+  const ids=plan.rows.map(r=>r.id);
+  const sealed=await s.retarget({workspace:'real',previewId:plan.id,ids},target);
+  fs.writeFileSync(path.join(target,'账单.txt'),'new');
+  const result=await s.run('real',{previewId:sealed.id,selectedIds:ids});
+  assert.equal(result.moved.length,2);
+  assert.equal(result.failed.length,1);
+  assert.ok(result.moved.every(r=>r.decidedBy==='user'&&r.targetDir===target));
+  assert.equal(fs.readFileSync(path.join(target,'账单.txt'),'utf8'),'new');
+  assert.equal(fs.readFileSync(path.join(target,'报告.zip'),'utf8'),'original');
+  assert.equal(fs.readFileSync(path.join(desktop,'账单.txt'),'utf8'),'source');
+  await s.undo('real',result.batch.id);
+  assert.equal(fs.readdirSync(desktop).length,3);
+});

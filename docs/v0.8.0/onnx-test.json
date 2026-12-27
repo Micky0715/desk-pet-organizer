@@ -1,0 +1,135 @@
+{
+  "group": "test",
+  "model": "7a5511b6b92c49182da55e8e8df69e13534f091eb825308e22527af940e67e81",
+  "msPerImage": 6.929,
+  "peak": {
+    "all": {
+      "n": 381,
+      "iou": 0.738,
+      "at50": 0.89764,
+      "species": 0.91076,
+      "unknown": 13,
+      "missing": 0
+    },
+    "cats": {
+      "n": 132,
+      "iou": 0.75713,
+      "at50": 0.90909,
+      "species": 0.79545,
+      "unknown": 8,
+      "missing": 0
+    },
+    "dogs": {
+      "n": 249,
+      "iou": 0.72787,
+      "at50": 0.89157,
+      "species": 0.97189,
+      "unknown": 5,
+      "missing": 0
+    }
+  },
+  "local": {
+    "all": {
+      "n": 381,
+      "iou": 0.73862,
+      "at50": 0.90026,
+      "species": 0.91339,
+      "unknown": 15,
+      "missing": 0
+    },
+    "cats": {
+      "n": 132,
+      "iou": 0.75758,
+      "at50": 0.91667,
+      "species": 0.79545,
+      "unknown": 10,
+      "missing": 0
+    },
+    "dogs": {
+      "n": 249,
+      "iou": 0.72857,
+      "at50": 0.89157,
+      "species": 0.9759,
+      "unknown": 5,
+      "missing": 0
+    }
+  },
+  "flip": {
+    "all": {
+      "n": 381,
+      "iou": 0.74465,
+      "at50": 0.89501,
+      "species": 0.93438,
+      "unknown": 20,
+      "missing": 0
+    },
+    "cats": {
+      "n": 132,
+      "iou": 0.7756,
+      "at50": 0.93182,
+      "species": 0.84848,
+      "unknown": 13,
+      "missing": 0
+    },
+    "dogs": {
+      "n": 249,
+      "iou": 0.72824,
+      "at50": 0.8755,
+      "species": 0.97992,
+      "unknown": 7,
+      "missing": 0
+    }
+  },
+  "fused": {
+    "all": {
+      "n": 381,
+      "iou": 0.74601,
+      "at50": 0.90289,
+      "species": 0.93701,
+      "unknown": 20,
+      "missing": 0
+    },
+    "cats": {
+      "n": 132,
+      "iou": 0.77678,
+      "at50": 0.93939,
+      "species": 0.84848,
+      "unknown": 13,
+      "missing": 0
+    },
+    "dogs": {
+      "n": 249,
+      "iou": 0.7297,
+      "at50": 0.88353,
+      "species": 0.98394,
+      "unknown": 7,
+      "missing": 0
+    }
+  },
+  "selected": {
+    "all": {
+      "n": 381,
+      "iou": 0.74601,
+      "at50": 0.90289,
+      "species": 0.91601,
+      "unknown": 14,
+      "missing": 0
+    },
+    "cats": {
+      "n": 132,
+      "iou": 0.77678,
+      "at50": 0.93939,
+      "species": 0.81061,
+      "unknown": 10,
+      "missing": 0
+    },
+    "dogs": {
+      "n": 249,
+      "iou": 0.7297,
+      "at50": 0.88353,
+      "species": 0.97189,
+      "unknown": 4,
+      "missing": 0
+    }
+  }
+}

@@ -454,3 +454,64 @@ test('six holes in first four columns need only six moves from the tail, then no
   assert.deepEqual(arrange(placed,placed,'hold'),[]);
   assert.equal(diagram(v,v,'hold').screens[0].free,9);
 });
+
+test('restart: restore 89 real synthetic files and all 186 simulated desktop coordinates including original stacks',async()=>{
+  const {load,create,desktop,fake,run,journalPath}=fixture();
+  fake.current.icons=[];
+  const index=n=>n<180?n:[0,0,1,2,3,4][n-180];
+  for(let i=0;i<186;i++){
+    const slot=index(i),col=Math.floor(slot/9),row=slot%9;
+    if (i>=36 && i<125) create('synthetic-'+i+'.txt',col,row);
+    else fake.current.icons.push(at('shell-'+i,col,row,i%2?'app':'folder'));
+  }
+  const start=structuredClone(fake.current);
+  const bytes=()=>fs.readdirSync(desktop).sort().map(f=>[f,fs.readFileSync(path.join(desktop,f),'base64')]);
+  const originalFiles=bytes();
+  const {batch,moved}=await run(load());
+  assert.equal(moved.length,89);
+  assert.equal(batch.layout.phase,'placed');
+  assert.equal(overlapCount(fake.current),0);
+  assert.equal(overlapCount(batch.layout.before),6);
+  const untouched=start.icons.filter(i=>i.id.startsWith('shell-')&&!batch.layout.affected.includes(i.id));
+  assert.ok(untouched.length>=25);
+  const list=fake.read.bind(fake);
+  const write=fake.position.bind(fake);
+  let shifted=false,replayed=false;
+  fake.read=async dir=>{
+    const v=await list(dir);
+    if(!shifted && v.icons.length===186) {
+      // As the final folder disappears, simulate Explorer reshuffling even
+      // the previously pinned shortcuts and wrapping onto different cells.
+      shifted=true;
+      fake.current.icons=start.icons.map((p,i)=>{
+        const n=(i+57)%180;
+        return at(p.id,Math.floor(n/9),n%9,p.kind);
+      });
+      assert.ok(untouched.every(i=>!samePoint(i,fake.current.icons.find(p=>p.id===i.id))));
+    }
+    return structuredClone(fake.current);
+  };
+  fake.position=async (token,moves)=>{
+    if(!shifted)return write(token,moves);
+    assert.deepEqual(token,fake.current);
+    const active=JSON.parse(fs.readFileSync(journalPath,'utf8')).batches.at(-1);
+    assert.equal(active.layout.phase,'restoring');
+    assert.equal(active.layout.restoreScope,'snapshot');
+    const request=new Map(moves.map(p=>[p.id,p]));
+    const target=view(token.icons.map(i=>({...i,...request.get(i.id)})));
+    // This Shell variant accepts shared cells only for the exact original owners.
+    assert.deepEqual(coords(target),coords(start));
+    fake.current=target;
+    replayed=true;
+  };
+  const after=load();
+  const results=await after.undo('real',batch.id,undefined,{snapshot:true});
+  assert.ok(shifted && replayed);
+  assert.equal(results.filter(i=>i.ok).length,89);
+  assert.deepEqual(bytes(),originalFiles);
+  assert.deepEqual(coords(await fake.read(desktop)),coords(start));
+  const restored=load().journal('real').getBatch(batch.id);
+  assert.equal(restored.layout.verified,186);
+  assert.equal(restored.layout.phase,'restored');
+  assert.equal(restored.undo.skipped,0);
+});

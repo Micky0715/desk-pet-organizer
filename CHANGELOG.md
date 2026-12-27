@@ -1,0 +1,41 @@
+# Changelog · 更新日志
+
+## 0.8.0 · Unreleased · 本地预览
+
+- Turn a photo into a cat, dog or plush companion. The offline detector suggests a head, the coat follows the photo, and the editor offers three proportions and four accessories. A separate, optional layer follows two user-marked eye positions.
+- Reopen saved photos and switch between a full-body sticker and an articulated body. The original bytes, automatic alpha and both edited masks stay in application storage on this PC.
+- Paint enclosed regions with G and undo or redo a fill. Quickly reopening the editor no longer races a previous close event.
+- 新增实拍大头与卡通小身体、耳尖保护、框选修正、旋转缩放、独立表情和动作预览。保留全身贴纸、手绘及旧形象。
+- 保存照片后可继续编辑，原片和初次抠图可找回。画板支持分层填色与撤销重做。修复快速关闭后无法立即重开形象编辑器的问题。
+
+## 0.7.0 · Unreleased · 本地预览
+
+- Create a pet from a JPG or PNG using bundled U²-NetP on the CPU. Compare the result, retry a crop, erase or restore the mask and save a named companion. A basic method and the original remain available.
+- The tabby, photos and drawings can pick up files, push a cart and return items on undo. Confirmed journal events drive the trip. Reduced motion, nearby routes and skipping keep the animation optional.
+- Fix hidden windows stalling on busy Windows systems. If a scanned page fails to render within 30 seconds, keep the file for review and allow a retry.
+- Add [licensed photo evaluation](docs/v0.7.0/cutout-benchmark.md), [performance measurements](docs/v0.7.0/performance-report.md) and a [47-second simulated desktop tour](docs/media/demo.mp4). The Windows Shell still needs a disposable desktop for full live validation.
+
+离线抠图可对比原图、裁剪重试、擦除和补回。支持给形象命名、调整拿取位置。内置猫、手绘和照片会根据实际移动结果搬运、推车和送回文件。可以减少动态效果或跳过动画。修复高负载下窗口启动停滞的问题。扫描件渲染超时后可重新读取。新版演示使用隔离测试文件和模拟桌面。此版本尚未公开发布。
+
+## 0.6.1 · Unreleased · 图标恢复修复
+
+- Desktop undo can replay the full snapshot, including original icons displaced by Explorer. Clear the checkbox to limit it to the batch. Later arrivals and detected replacements stay put.
+- Wait for a stable icon list, re-plan after partial writes, and verify the whole original layout. The history view can recheck icons independently of file recovery, including older incomplete records. Windows can still reject overlap or reposition icons.
+
+系统桌面可勾选「恢复整理前的完整图标布局」，包括资源管理器连带挪动的图标。关闭该项可保留其他手动位置。新增图标和能识别出的同名替换项受保护。放回文件后等待桌面稳定，部分写入会重新计算。仅在所有原坐标核对通过时显示完整恢复。已撤回的批次可从历史单独核对和重试图标，无需再次操作文件。
+
+## 0.6.0 · Unreleased · 本地候选版
+
+- Draw a pet, receive a metadata-only suggestion and check the selected source at the top of the panel. New work, partial failure, review and restore states follow task events. Idle actions, walks and bubbles are optional.
+- Preview a group of files, change their destination together, and see actual results, elapsed time and restore options. Topic suggestions consider competing project codes and provide reasons. Preferences only activate after consent.
+- File operations record evidence before moving, stream SHA-256 across volumes, detect stale plans and route incomplete or duplicate copies to manual review. The settings page adds strict verification.
+- Added bilingual guides, a reproducible isolated tour, a labeled synthetic evaluation, Windows checks and portable verification. Updated PDF processing and bounded background resources.
+- Fixed repeated Windows notifications after a monitored directory disappears. A damaged image no longer breaks the OCR queue. The home panel shows outstanding restores and flags layout warnings.
+
+增加元数据提醒与任务动作、批量改去向、结果统计、主题证据和可管理的偏好。补强跨盘校验、异常复核、并发保护及重启撤回。修复监听目录消失后持续占用 CPU、坏图中断 OCR 和首页未显示撤回冲突的问题。新增双语指南、可复现演示、合成评测与便携版验证。此版本尚未对外发布。
+
+## [0.5.0](https://github.com/Micky0715/desk-pet-organizer/releases/tag/v0.5.0) · Public build · 公开版本
+
+Includes in-panel pet selection, custom drawing and photos, source-specific previews, centralized and topic filing, icon layout and batch undo. This remains the download offered in both READMEs.
+
+支持面板换形象、手绘或导入照片、选择整理位置、集中与主题归档、桌面排列和整批撤回。两个首页仍指向这个已发布版本。

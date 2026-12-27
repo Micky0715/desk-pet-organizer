@@ -1,6 +1,7 @@
 'use strict';
 
 const path = require('node:path');
+const {lstat} = require('node:fs/promises');
 const { execFile } = require('node:child_process');
 const { samePath } = require('../core/locations');
 const { iconId, validateView } = require('../core/layout');
@@ -26,17 +27,39 @@ function invoke(action, input = '') {
       else if (reason === 'changed') message = '桌面刚刚发生了变化，请重试';
       else if (reason === 'auto arrange') message = 'Windows 已开启自动排列图标';
       const stale = reason === 'changed' || /^(item |position |parsing name |final count |ambiguous id)/.test(reason);
-      reject(Object.assign(new Error(message), { stale, detail: reason }));
+      reject(Object.assign(new Error(message), { stale, detail: reason,
+        positionRejected:action==='write' && reason.startsWith('position items ') }));
     });
     child.stdin.on('error', () => {}); // early exit is reported by execFile
     child.stdin.end(input);
   });
 }
 
+// A parsing name alone also matches a different file created at the old
+// path. Use the same volume and file ID as journal proofs. Persist only a
+// hash, never the extra paths. Read attributes, not file contents or links.
+function iconStamp(id) {
+  return id ? iconId('object-'+id) : '';
+}
+async function stampIcons(raw,icons) {
+  let next=0;
+  async function worker() {
+    while (next<icons.length) {
+      const n=next++, key=raw[n].key;
+      if (!path.isAbsolute(key)) continue; // virtual Shell item
+      try {
+        const st=await lstat(key,{bigint:true});
+        icons[n].stamp=iconStamp(st.ino && [st.dev,st.ino].join(':'));
+      } catch { icons[n].stamp=''; }
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(8,icons.length)},worker));
+}
+
 class DesktopShell {
   constructor() { this.tokens = new WeakMap(); }
 
-  async read(desktop) {
+  async read(desktop,{identify=false}={}) {
     let raw;
     // Explorer can remove an item between ItemCount and GetItemPosition.
     for (let n=0; n<3; n++) {
@@ -54,6 +77,7 @@ class DesktopShell {
         ? 'app' : directory ? 'folder' : 'file',
     })) };
     validateView(view);
+    if (identify) await stampIcons(icons,view.icons);
     this.tokens.set(view,raw);
     return view;
   }
@@ -73,4 +97,4 @@ class DesktopShell {
   }
 }
 
-module.exports = { DesktopShell };
+module.exports = { DesktopShell, iconStamp };

@@ -1,0 +1,67 @@
+/* Compact on small Windows work areas, with scrollable content between the
+   stable page heading and dialog actions. */
+#side {background:#f7f6f0}
+#side .brand img {background:#fffdfa;border-color:#eae4d6}
+#side .brand b {color:#1d5242}
+#side button:hover,.file-row.movable:hover {background:#f1f5ee}
+#side .ws-switch button.on::after {background:#468264}
+#nav button.on {background:#dfefe6}
+#subtitle {color:var(--ink-2);font-size:13px}
+#view .locations {background:#f6f6f0}
+.preview-tools,.preview-head,.ask-head,.reason-head,.recent-summary {flex-wrap:wrap}
+.preview-head {gap:0 16px}
+.preview-head button {white-space:nowrap}
+#query {min-width:80px;max-width:185px;flex:1}
+.list-heading {background:#f4f6f2}
+.file-row {border-color:#eeeee8}
+.file-row.movable:has(input:not(:checked)) {background:#faf9f4}
+.file-row.movable:has(input:not(:checked)) .file-target::before {content:'保留原位 · ';color:#84622f}
+.quality {display:block;font-size:12px;color:#357457}
+.ask-head,.reason-head,.recent-summary {display:flex;align-items:center;gap:8px}
+.reason-head {justify-content:space-between}
+.ask-head button {margin-left:auto}
+#retarget {font-size:12px;color:var(--action);padding:3px 8px}
+.recent-summary {margin-top:6px;padding:5px 8px;border-block:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.recent-summary span {margin-right:auto}
+#resultStats {border-bottom:1px solid var(--line);padding:8px 2px 16px;margin-bottom:15px}
+#resultStats h2 {margin:0;font-size:17px}
+#resultStats.attention h2,#resultStats .issues {color:#975023}
+#resultStats .before-after {font-size:15px;margin:6px 0 12px;color:var(--ink-2)}
+.before-after b {font:600 24px/1.45 "Segoe UI",sans-serif;color:#265e4a}
+.before-after span {color:#729383;margin:0 8px}
+#resultStats dl {display:grid;grid-template-columns:repeat(5,1fr);margin:0;gap:10px}
+#resultStats dt {font-size:12.5px;color:var(--ink-2)}
+#resultStats dd {font-size:16px;margin:1px 0;font-weight:600}
+#resultStats .small-note {margin-top:8px;font-size:12px}
+#resultStats .issues {margin-top:10px;cursor:pointer;overflow-wrap:anywhere}
+#restoreBar.warn {color:#78421b;background:#fbefdc}
+#restoreBar {max-height:35vh;overflow:auto}
+#restoreDialog {width:min(460px,94vw);max-height:90vh;overflow:auto}
+#restoreDialog #restoreLayout {background:#f2f6f0;color:var(--ink-2);margin-block:12px;padding:12px 14px}
+#restoreChoice {display:flex;align-items:center;gap:8px;cursor:pointer;color:#245640;font-size:14px;margin-bottom:5px}
+#restoreChoice input {margin:0;accent-color:#286e54}
+#restoreCheck {border-top:1px solid #d6e2d6;padding-top:6px;margin-top:6px;font-variant-numeric:tabular-nums}
+#restoreCheck.warn {color:#8a4918}
+#restoreDialog .restore-actions {position:sticky;bottom:-1px;background:var(--card);padding-top:6px}
+#view .section .line {flex-wrap:wrap}
+#view .section .line label {display:inline-flex;align-items:center;gap:6px}
+#view .section .line .path {overflow-wrap:anywhere}
+#view .section h2 {overflow-wrap:anywhere}
+#appearanceDialog,#moveDialog,#topicPicker {max-height:94vh}
+@media (max-width:900px) {
+  .preview-head {gap:4px 10px}
+  .preview-head button {font-size:12.5px}
+  #query {padding:5px 7px}
+  .file-row small {margin-left:5px}
+}
+@media (max-height:530px) {
+  #side {gap:5px}
+  #side button {padding-block:4px}
+  #nav {padding-top:5px}
+  #top {padding-block:6px}
+  #restoreDialog {padding:16px 20px}
+  #restoreDialog p {margin-block:6px}
+  #moveDialog {padding-block:12px}
+  #resultStats {padding-top:0}
+  #resultStats .before-after {margin:3px 0 6px}
+}

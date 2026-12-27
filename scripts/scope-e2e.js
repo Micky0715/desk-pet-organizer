@@ -1,6 +1,6 @@
 'use strict';
 // Run with Electron. All files including the redirected Windows desktop are
-// synthetic. Only the native directory picker is stubbed, at its dialog boundary.
+// synthetic. Provide the test picker and Shell at their OS boundaries.
 const { app, BrowserWindow, dialog } = require('electron');
 const fs = require('fs');
 const path = require('path');
@@ -109,8 +109,7 @@ if (process.argv.includes('--quiet')) {
     w.show = w.showInactive = w.focus = () => {};
   });
 }
-require(process.argv.includes('--packed')
-  ? '../dist/win-unpacked/resources/app.asar/src/main/main.js' : '../src/main/main');
+require('./isolated-main');
 (async () => {
   await app.whenReady();
   const pet = await win('pet');

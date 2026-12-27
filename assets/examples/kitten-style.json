@@ -1,0 +1,14 @@
+{
+  "body": "cat",
+  "neck": "scarf",
+  "pack": true,
+  "tone": "#b7927a",
+  "bounds": {
+    "x": 0.07,
+    "y": 0.025,
+    "w": 0.8575,
+    "h": 0.9575
+  },
+  "ratio": 70,
+  "eyes": null
+}

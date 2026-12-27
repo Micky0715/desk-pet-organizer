@@ -1,0 +1,833 @@
+{
+  "version": "0.7.0",
+  "desktop": "SIMULATED_DESKTOP_ANIMATION",
+  "seed": 23,
+  "media": {
+    "hero.gif": {
+      "format": "gif",
+      "width": 960,
+      "height": 540,
+      "duration": 15,
+      "rate": "15/1",
+      "pixel": "bgra",
+      "frames": 225,
+      "bytes": 6345766,
+      "sha256": "009a81ac262a049e42fc671b13a4ee10fc11e80498a5b654ad7755700654b449"
+    },
+    "photo-to-pet.gif": {
+      "format": "gif",
+      "width": 920,
+      "height": 518,
+      "duration": 9.8,
+      "rate": "15/1",
+      "pixel": "bgra",
+      "frames": 147,
+      "bytes": 2636966,
+      "sha256": "de67fa6195b204d0b9c01ef8e002a47454bb9255355d8d6daad4a53b66c74f4d"
+    },
+    "draw-to-pet.gif": {
+      "format": "gif",
+      "width": 920,
+      "height": 518,
+      "duration": 5,
+      "rate": "15/1",
+      "pixel": "bgra",
+      "frames": 75,
+      "bytes": 844636,
+      "sha256": "4c466c41a5bdd7962bfc2bd455c73fe0839d74a6663ab5e40013763288cdb096"
+    },
+    "pet-carrying-files.gif": {
+      "format": "gif",
+      "width": 950,
+      "height": 534,
+      "duration": 7,
+      "rate": "15/1",
+      "pixel": "bgra",
+      "frames": 105,
+      "bytes": 4295967,
+      "sha256": "410646e5302ae079fef39d741c87435a47d36814d444a7bc77950c0ec1608f76"
+    },
+    "batch-organization.gif": {
+      "format": "gif",
+      "width": 900,
+      "height": 506,
+      "duration": 9.6,
+      "rate": "15/1",
+      "pixel": "bgra",
+      "frames": 144,
+      "bytes": 4410337,
+      "sha256": "de6e15126a4565bdc628c2af7971122b798e28a4e182a68e94b2ef87f5ff3f2c"
+    },
+    "undo.gif": {
+      "format": "gif",
+      "width": 920,
+      "height": 518,
+      "duration": 5.4,
+      "rate": "15/1",
+      "pixel": "bgra",
+      "frames": 81,
+      "bytes": 1656132,
+      "sha256": "701b7fa82b0fc0025c3be5af5da2858e1e8f9645f45b90dcb2acfa6a73246ae5"
+    },
+    "demo.mp4": {
+      "format": "h264",
+      "width": 1920,
+      "height": 1080,
+      "duration": 47,
+      "rate": "30/1",
+      "pixel": "yuv420p",
+      "frames": 1410,
+      "bytes": 8709594,
+      "sha256": "790e1aa2a03d36892d60146855a63b2354aff527785d05b3d692b8b559e263ad"
+    }
+  },
+  "input": {
+    "width": 1024,
+    "height": 768,
+    "clear": 511931,
+    "solid": 219958,
+    "soft": 54543,
+    "sum": 63014857,
+    "box": {
+      "x": 0,
+      "y": 1,
+      "w": 867,
+      "h": 767
+    },
+    "ms": 1227,
+    "engine": "u2netp",
+    "hash": "705283ca2527863acb94737eb61d1f8a15130cbaad1ef9421d87dd86a7e77e10"
+  },
+  "photo": "5849a1ca6b5910621f7f9164057363f7a28371c5cd7491e29e8702c006a5840e",
+  "drawing": "c7e957c7a89be138cce43efb78208b0f1ff1244c101922f7c4fcb5c562766885",
+  "receipts": 142,
+  "moved": 33,
+  "before": {
+    "03-17.md": "efcc3ba450e35ca38ca1fd9f61cc9d0c2858e63be9e79038d280043cf91dfaac",
+    "A102_March.csv": "afb92f50685339a3dba0ddd477121136a8901f0e1c73acc312817309c6365b26",
+    "A102_封面.docx": "5c0eaaf6d73878f90bc589deacc6378f86dfc06d1f8a3125a638f88d923a43ac",
+    "Agenda.txt": "098ca469b68e9f5c298bc6db9acef726759d7b04baef9c4c730b4bc3042d5f6e",
+    "Assignment.txt": "d2096da34576a46d1997389f8c5e906044ea1ad0161dde5e7100ca022407d07e",
+    "CV_English.pdf": "d58315c60a0c938d10a8a357e78c23fecaed0cb49676c85516151c2e2e5dace8",
+    "Interview_Notes.docx": "08e9b8fab2b754a4672a76d623480a2a766e7f843e5853c6880d2fe6acf4f4f4",
+    "Invoice.pdf": "2d163bf328776040458598211486450219eb5b816b2fef111c5b6d46f842fa40",
+    "Lecture_Notes.pdf": "d1b9f4670290f81d7b5a506c572fab0f1b5cfb851b1ba9b7dbf64bbf46b51bf4",
+    "Meeting_Notes.docx": "9f4dee66343f2338bb0570e4d5489d7f0d80cf13c4a10eb2d1c0219a72783656",
+    "Project_A102.xlsx": "c1e278c0ea748ffebb9726dfaf6eeb0746fbe53d04d054883bce5a0cdf0edfa1",
+    "Report_Final_v3.pdf": "d6edeab874c0b2fdab15e50e68f436d0f9078b9646da2301631e59f8643eac61",
+    "Resume.pdf": "c136db5feb394bee6ff17074ab8ed9d2a1357b6b5d47220a8f4a6f486d7538f7",
+    "Screenshot_01.png": "a9ae5991f1831d39579fb4e7ce80e7c35bca827fc1e86a7b5e29c99d9afa6efd",
+    "Screenshot_02.png": "f9f1060d99bea66176ad0df447cfb148c277b7e4f65937907aaf3f8c0c9c5799",
+    "Travel_Plan.pdf": "cbdf78418347b983b27dec1fcc20eee1e4a8f85a994dd21399862bc45060ca15",
+    "个人简历.docx": "f07b2c0896f0e9f4296400165a24044129237f28fe9f2e42f2a025a5aed62121",
+    "会议纪要.docx": "ddd2b3b23503dbda14277149ae5c5cb97b41ba0a4880b7719fef017ff10f8e87",
+    "发票明细.xlsx": "b8384dd056864c76efe89afd45f88bcff01b28a2e456aae9741aa519afbbefce",
+    "周会.md": "074d712e50ed02eb3ec47bad5645387f75287d80d8d0d2658db858847430910c",
+    "实验报告.docx": "471d3e524c99649b487db39ed1e580a9bac1957745a3f6f31e5d1a2b2133d084",
+    "截图_参考.png": "dd58b766c7dca00cb340561690ed8f2b98606c60956100d006fc9321bb405551",
+    "截图_周三.png": "3aa7864ab91f1d6034d78cfa1d8aba6bfc257b10462437eaa4da2f89ef937208",
+    "截图_周五.png": "a571e825808fe8307211bd16c5727ddfb3eea559c183ac272dfb4427c423da47",
+    "截图_报价.png": "d253e1c0661ade91dd2eb0cf04a2a36f79eb049becefa87fe9a801b7497430cc",
+    "截图_灵感.png": "0040a9bd6224e39272606f2c40c864df85177a00ce8f4c038ee1021337a2c36e",
+    "求职信.txt": "8fc1bbe5eccf53e9599232a09a72e66b7b9a7179a1b3c6da210d665a414505a9",
+    "画图.lnk": "d106ff5b9ba386740c78bd7093353b61674ec11d2775bccaaf1f76630f3e0194",
+    "相册": null,
+    "笔记 02.txt": "f1eed58527eb06beb5c12d153f1b8ca4dcad015b896dbb054a968873f4737f26",
+    "简历": null,
+    "简历\\Resume.pdf": "524f9331cdeb04dc5ace57f11493f976cd609cb8272e4d4a650849275761d73f",
+    "简历设计.md": "49ebd4bcb5ed099a7e474fb3256f44b71d55e7f06327f8ba23c88d05c2d15af6",
+    "行程安排.docx": "a159bd520f01df028d2f8a311183382e5a0e0c240e1b2181b53d4f07fb75ce73",
+    "记事本.lnk": "d106ff5b9ba386740c78bd7093353b61674ec11d2775bccaaf1f76630f3e0194",
+    "设计说明.md": "2991c6573d5e36d49cae6dc7e1a70ce49f89828438871a88b4b260ae7ac6c028",
+    "课堂笔记.md": "500d9e079fe202fdfce0edcd055d0d1393baef0ade97d61af88112f955ecdacf",
+    "阅读清单": null,
+    "随手记.txt": "3e9b5bb87da9cf3e2296676eceaf31d33beade6e85a406f10d75125dfbe8df0e",
+    "面试复盘.md": "7bc771e5687c43f2f2783cc9a78aedd88177335ebb3169bb323ca5cca2895fb7",
+    "预算表.xlsx": "053e3bb6913503b48af39e8f317f49e916e2fe5c748811a9507b91da03e167d8"
+  },
+  "after": {
+    "03-17.md": "efcc3ba450e35ca38ca1fd9f61cc9d0c2858e63be9e79038d280043cf91dfaac",
+    "A102": null,
+    "A102\\A102_March.csv": "afb92f50685339a3dba0ddd477121136a8901f0e1c73acc312817309c6365b26",
+    "A102\\A102_封面.docx": "5c0eaaf6d73878f90bc589deacc6378f86dfc06d1f8a3125a638f88d923a43ac",
+    "A102\\Project_A102.xlsx": "c1e278c0ea748ffebb9726dfaf6eeb0746fbe53d04d054883bce5a0cdf0edfa1",
+    "A102\\Report_Final_v3.pdf": "d6edeab874c0b2fdab15e50e68f436d0f9078b9646da2301631e59f8643eac61",
+    "A102\\设计说明.md": "2991c6573d5e36d49cae6dc7e1a70ce49f89828438871a88b4b260ae7ac6c028",
+    "A102\\预算表.xlsx": "053e3bb6913503b48af39e8f317f49e916e2fe5c748811a9507b91da03e167d8",
+    "会议记录": null,
+    "会议记录\\Agenda.txt": "098ca469b68e9f5c298bc6db9acef726759d7b04baef9c4c730b4bc3042d5f6e",
+    "会议记录\\Meeting_Notes.docx": "9f4dee66343f2338bb0570e4d5489d7f0d80cf13c4a10eb2d1c0219a72783656",
+    "会议记录\\会议纪要.docx": "ddd2b3b23503dbda14277149ae5c5cb97b41ba0a4880b7719fef017ff10f8e87",
+    "会议记录\\周会.md": "074d712e50ed02eb3ec47bad5645387f75287d80d8d0d2658db858847430910c",
+    "发票报销": null,
+    "发票报销\\Invoice.pdf": "2d163bf328776040458598211486450219eb5b816b2fef111c5b6d46f842fa40",
+    "发票报销\\发票明细.xlsx": "b8384dd056864c76efe89afd45f88bcff01b28a2e456aae9741aa519afbbefce",
+    "截图": null,
+    "截图\\Screenshot_01.png": "a9ae5991f1831d39579fb4e7ce80e7c35bca827fc1e86a7b5e29c99d9afa6efd",
+    "截图\\Screenshot_02.png": "f9f1060d99bea66176ad0df447cfb148c277b7e4f65937907aaf3f8c0c9c5799",
+    "截图\\截图_参考.png": "dd58b766c7dca00cb340561690ed8f2b98606c60956100d006fc9321bb405551",
+    "截图\\截图_周三.png": "3aa7864ab91f1d6034d78cfa1d8aba6bfc257b10462437eaa4da2f89ef937208",
+    "截图\\截图_周五.png": "a571e825808fe8307211bd16c5727ddfb3eea559c183ac272dfb4427c423da47",
+    "截图\\截图_报价.png": "d253e1c0661ade91dd2eb0cf04a2a36f79eb049becefa87fe9a801b7497430cc",
+    "截图\\截图_灵感.png": "0040a9bd6224e39272606f2c40c864df85177a00ce8f4c038ee1021337a2c36e",
+    "旅行计划": null,
+    "旅行计划\\Travel_Plan.pdf": "cbdf78418347b983b27dec1fcc20eee1e4a8f85a994dd21399862bc45060ca15",
+    "旅行计划\\行程安排.docx": "a159bd520f01df028d2f8a311183382e5a0e0c240e1b2181b53d4f07fb75ce73",
+    "画图.lnk": "d106ff5b9ba386740c78bd7093353b61674ec11d2775bccaaf1f76630f3e0194",
+    "相册": null,
+    "简历": null,
+    "简历\\CV_English.pdf": "d58315c60a0c938d10a8a357e78c23fecaed0cb49676c85516151c2e2e5dace8",
+    "简历\\Resume (2).pdf": "c136db5feb394bee6ff17074ab8ed9d2a1357b6b5d47220a8f4a6f486d7538f7",
+    "简历\\Resume.pdf": "524f9331cdeb04dc5ace57f11493f976cd609cb8272e4d4a650849275761d73f",
+    "简历\\个人简历.docx": "f07b2c0896f0e9f4296400165a24044129237f28fe9f2e42f2a025a5aed62121",
+    "简历\\求职信.txt": "8fc1bbe5eccf53e9599232a09a72e66b7b9a7179a1b3c6da210d665a414505a9",
+    "简历\\简历设计.md": "49ebd4bcb5ed099a7e474fb3256f44b71d55e7f06327f8ba23c88d05c2d15af6",
+    "记事本.lnk": "d106ff5b9ba386740c78bd7093353b61674ec11d2775bccaaf1f76630f3e0194",
+    "课程作业": null,
+    "课程作业\\Assignment.txt": "d2096da34576a46d1997389f8c5e906044ea1ad0161dde5e7100ca022407d07e",
+    "课程作业\\Lecture_Notes.pdf": "d1b9f4670290f81d7b5a506c572fab0f1b5cfb851b1ba9b7dbf64bbf46b51bf4",
+    "课程作业\\实验报告.docx": "471d3e524c99649b487db39ed1e580a9bac1957745a3f6f31e5d1a2b2133d084",
+    "课程作业\\课堂笔记.md": "500d9e079fe202fdfce0edcd055d0d1393baef0ade97d61af88112f955ecdacf",
+    "阅读清单": null,
+    "随手记.txt": "3e9b5bb87da9cf3e2296676eceaf31d33beade6e85a406f10d75125dfbe8df0e",
+    "面试准备": null,
+    "面试准备\\Interview_Notes.docx": "08e9b8fab2b754a4672a76d623480a2a766e7f843e5853c6880d2fe6acf4f4f4",
+    "面试准备\\笔记 02.txt": "f1eed58527eb06beb5c12d153f1b8ca4dcad015b896dbb054a968873f4737f26",
+    "面试准备\\面试复盘.md": "7bc771e5687c43f2f2783cc9a78aedd88177335ebb3169bb323ca5cca2895fb7"
+  },
+  "restored": {
+    "03-17.md": "efcc3ba450e35ca38ca1fd9f61cc9d0c2858e63be9e79038d280043cf91dfaac",
+    "A102_March.csv": "afb92f50685339a3dba0ddd477121136a8901f0e1c73acc312817309c6365b26",
+    "A102_封面.docx": "5c0eaaf6d73878f90bc589deacc6378f86dfc06d1f8a3125a638f88d923a43ac",
+    "Agenda.txt": "098ca469b68e9f5c298bc6db9acef726759d7b04baef9c4c730b4bc3042d5f6e",
+    "Assignment.txt": "d2096da34576a46d1997389f8c5e906044ea1ad0161dde5e7100ca022407d07e",
+    "CV_English.pdf": "d58315c60a0c938d10a8a357e78c23fecaed0cb49676c85516151c2e2e5dace8",
+    "Interview_Notes.docx": "08e9b8fab2b754a4672a76d623480a2a766e7f843e5853c6880d2fe6acf4f4f4",
+    "Invoice.pdf": "2d163bf328776040458598211486450219eb5b816b2fef111c5b6d46f842fa40",
+    "Lecture_Notes.pdf": "d1b9f4670290f81d7b5a506c572fab0f1b5cfb851b1ba9b7dbf64bbf46b51bf4",
+    "Meeting_Notes.docx": "9f4dee66343f2338bb0570e4d5489d7f0d80cf13c4a10eb2d1c0219a72783656",
+    "Project_A102.xlsx": "c1e278c0ea748ffebb9726dfaf6eeb0746fbe53d04d054883bce5a0cdf0edfa1",
+    "Report_Final_v3.pdf": "d6edeab874c0b2fdab15e50e68f436d0f9078b9646da2301631e59f8643eac61",
+    "Resume.pdf": "c136db5feb394bee6ff17074ab8ed9d2a1357b6b5d47220a8f4a6f486d7538f7",
+    "Screenshot_01.png": "a9ae5991f1831d39579fb4e7ce80e7c35bca827fc1e86a7b5e29c99d9afa6efd",
+    "Screenshot_02.png": "f9f1060d99bea66176ad0df447cfb148c277b7e4f65937907aaf3f8c0c9c5799",
+    "Travel_Plan.pdf": "cbdf78418347b983b27dec1fcc20eee1e4a8f85a994dd21399862bc45060ca15",
+    "个人简历.docx": "f07b2c0896f0e9f4296400165a24044129237f28fe9f2e42f2a025a5aed62121",
+    "会议纪要.docx": "ddd2b3b23503dbda14277149ae5c5cb97b41ba0a4880b7719fef017ff10f8e87",
+    "发票明细.xlsx": "b8384dd056864c76efe89afd45f88bcff01b28a2e456aae9741aa519afbbefce",
+    "周会.md": "074d712e50ed02eb3ec47bad5645387f75287d80d8d0d2658db858847430910c",
+    "实验报告.docx": "471d3e524c99649b487db39ed1e580a9bac1957745a3f6f31e5d1a2b2133d084",
+    "截图_参考.png": "dd58b766c7dca00cb340561690ed8f2b98606c60956100d006fc9321bb405551",
+    "截图_周三.png": "3aa7864ab91f1d6034d78cfa1d8aba6bfc257b10462437eaa4da2f89ef937208",
+    "截图_周五.png": "a571e825808fe8307211bd16c5727ddfb3eea559c183ac272dfb4427c423da47",
+    "截图_报价.png": "d253e1c0661ade91dd2eb0cf04a2a36f79eb049becefa87fe9a801b7497430cc",
+    "截图_灵感.png": "0040a9bd6224e39272606f2c40c864df85177a00ce8f4c038ee1021337a2c36e",
+    "求职信.txt": "8fc1bbe5eccf53e9599232a09a72e66b7b9a7179a1b3c6da210d665a414505a9",
+    "画图.lnk": "d106ff5b9ba386740c78bd7093353b61674ec11d2775bccaaf1f76630f3e0194",
+    "相册": null,
+    "笔记 02.txt": "f1eed58527eb06beb5c12d153f1b8ca4dcad015b896dbb054a968873f4737f26",
+    "简历": null,
+    "简历\\Resume.pdf": "524f9331cdeb04dc5ace57f11493f976cd609cb8272e4d4a650849275761d73f",
+    "简历设计.md": "49ebd4bcb5ed099a7e474fb3256f44b71d55e7f06327f8ba23c88d05c2d15af6",
+    "行程安排.docx": "a159bd520f01df028d2f8a311183382e5a0e0c240e1b2181b53d4f07fb75ce73",
+    "记事本.lnk": "d106ff5b9ba386740c78bd7093353b61674ec11d2775bccaaf1f76630f3e0194",
+    "设计说明.md": "2991c6573d5e36d49cae6dc7e1a70ce49f89828438871a88b4b260ae7ac6c028",
+    "课堂笔记.md": "500d9e079fe202fdfce0edcd055d0d1393baef0ade97d61af88112f955ecdacf",
+    "阅读清单": null,
+    "随手记.txt": "3e9b5bb87da9cf3e2296676eceaf31d33beade6e85a406f10d75125dfbe8df0e",
+    "面试复盘.md": "7bc771e5687c43f2f2783cc9a78aedd88177335ebb3169bb323ca5cca2895fb7",
+    "预算表.xlsx": "053e3bb6913503b48af39e8f317f49e916e2fe5c748811a9507b91da03e167d8"
+  },
+  "retained": [
+    "03-17.md",
+    "随手记.txt"
+  ],
+  "initialIcons": [
+    {
+      "name": "03-17.md",
+      "kind": "file",
+      "x": 302,
+      "y": 371
+    },
+    {
+      "name": "A102_March.csv",
+      "kind": "file",
+      "x": 1537,
+      "y": 986
+    },
+    {
+      "name": "A102_封面.docx",
+      "kind": "file",
+      "x": 17,
+      "y": 863
+    },
+    {
+      "name": "Agenda.txt",
+      "kind": "file",
+      "x": 207,
+      "y": 125
+    },
+    {
+      "name": "Assignment.txt",
+      "kind": "file",
+      "x": 1347,
+      "y": 740
+    },
+    {
+      "name": "CV_English.pdf",
+      "kind": "file",
+      "x": 682,
+      "y": 371
+    },
+    {
+      "name": "Interview_Notes.docx",
+      "kind": "file",
+      "x": 967,
+      "y": 617
+    },
+    {
+      "name": "Invoice.pdf",
+      "kind": "file",
+      "x": 587,
+      "y": 248
+    },
+    {
+      "name": "Lecture_Notes.pdf",
+      "kind": "file",
+      "x": 967,
+      "y": 2
+    },
+    {
+      "name": "Meeting_Notes.docx",
+      "kind": "file",
+      "x": 777,
+      "y": 125
+    },
+    {
+      "name": "Project_A102.xlsx",
+      "kind": "file",
+      "x": 17,
+      "y": 740
+    },
+    {
+      "name": "Report_Final_v3.pdf",
+      "kind": "file",
+      "x": 587,
+      "y": 740
+    },
+    {
+      "name": "Resume.pdf",
+      "kind": "file",
+      "x": 1062,
+      "y": 371
+    },
+    {
+      "name": "Screenshot_01.png",
+      "kind": "file",
+      "x": 207,
+      "y": 863
+    },
+    {
+      "name": "Screenshot_02.png",
+      "kind": "file",
+      "x": 492,
+      "y": 371
+    },
+    {
+      "name": "Travel_Plan.pdf",
+      "kind": "file",
+      "x": 1537,
+      "y": 494
+    },
+    {
+      "name": "个人简历.docx",
+      "kind": "file",
+      "x": 682,
+      "y": 740
+    },
+    {
+      "name": "会议纪要.docx",
+      "kind": "file",
+      "x": 872,
+      "y": 740
+    },
+    {
+      "name": "发票明细.xlsx",
+      "kind": "file",
+      "x": 682,
+      "y": 863
+    },
+    {
+      "name": "周会.md",
+      "kind": "file",
+      "x": 112,
+      "y": 125
+    },
+    {
+      "name": "实验报告.docx",
+      "kind": "file",
+      "x": 777,
+      "y": 371
+    },
+    {
+      "name": "截图_参考.png",
+      "kind": "file",
+      "x": 1252,
+      "y": 740
+    },
+    {
+      "name": "截图_周三.png",
+      "kind": "file",
+      "x": 1537,
+      "y": 125
+    },
+    {
+      "name": "截图_周五.png",
+      "kind": "file",
+      "x": 112,
+      "y": 740
+    },
+    {
+      "name": "截图_报价.png",
+      "kind": "file",
+      "x": 967,
+      "y": 740
+    },
+    {
+      "name": "截图_灵感.png",
+      "kind": "file",
+      "x": 302,
+      "y": 986
+    },
+    {
+      "name": "求职信.txt",
+      "kind": "file",
+      "x": 397,
+      "y": 371
+    },
+    {
+      "name": "画图.lnk",
+      "kind": "app",
+      "x": 17,
+      "y": 248
+    },
+    {
+      "name": "相册",
+      "kind": "folder",
+      "x": 1537,
+      "y": 248
+    },
+    {
+      "name": "笔记 02.txt",
+      "kind": "file",
+      "x": 112,
+      "y": 494
+    },
+    {
+      "name": "简历",
+      "kind": "folder",
+      "x": 397,
+      "y": 494
+    },
+    {
+      "name": "简历设计.md",
+      "kind": "file",
+      "x": 872,
+      "y": 125
+    },
+    {
+      "name": "行程安排.docx",
+      "kind": "file",
+      "x": 302,
+      "y": 617
+    },
+    {
+      "name": "记事本.lnk",
+      "kind": "app",
+      "x": 17,
+      "y": 125
+    },
+    {
+      "name": "设计说明.md",
+      "kind": "file",
+      "x": 682,
+      "y": 617
+    },
+    {
+      "name": "课堂笔记.md",
+      "kind": "file",
+      "x": 492,
+      "y": 617
+    },
+    {
+      "name": "阅读清单",
+      "kind": "folder",
+      "x": 777,
+      "y": 863
+    },
+    {
+      "name": "随手记.txt",
+      "kind": "file",
+      "x": 1157,
+      "y": 986
+    },
+    {
+      "name": "面试复盘.md",
+      "kind": "file",
+      "x": 492,
+      "y": 2
+    },
+    {
+      "name": "预算表.xlsx",
+      "kind": "file",
+      "x": 302,
+      "y": 248
+    },
+    {
+      "name": "回收站",
+      "kind": "bin",
+      "x": 17,
+      "y": 2
+    }
+  ],
+  "tidyIcons": [
+    {
+      "name": "03-17.md",
+      "kind": "file",
+      "x": 112,
+      "y": 125
+    },
+    {
+      "name": "A102",
+      "kind": "folder",
+      "x": 17,
+      "y": 494
+    },
+    {
+      "name": "会议记录",
+      "kind": "folder",
+      "x": 17,
+      "y": 617
+    },
+    {
+      "name": "发票报销",
+      "kind": "folder",
+      "x": 17,
+      "y": 986
+    },
+    {
+      "name": "截图",
+      "kind": "folder",
+      "x": 17,
+      "y": 371
+    },
+    {
+      "name": "旅行计划",
+      "kind": "folder",
+      "x": 112,
+      "y": 2
+    },
+    {
+      "name": "画图.lnk",
+      "kind": "app",
+      "x": 17,
+      "y": 248
+    },
+    {
+      "name": "相册",
+      "kind": "folder",
+      "x": 112,
+      "y": 617
+    },
+    {
+      "name": "简历",
+      "kind": "folder",
+      "x": 112,
+      "y": 248
+    },
+    {
+      "name": "记事本.lnk",
+      "kind": "app",
+      "x": 17,
+      "y": 125
+    },
+    {
+      "name": "课程作业",
+      "kind": "folder",
+      "x": 17,
+      "y": 740
+    },
+    {
+      "name": "阅读清单",
+      "kind": "folder",
+      "x": 112,
+      "y": 371
+    },
+    {
+      "name": "随手记.txt",
+      "kind": "file",
+      "x": 112,
+      "y": 494
+    },
+    {
+      "name": "面试准备",
+      "kind": "folder",
+      "x": 17,
+      "y": 863
+    },
+    {
+      "name": "回收站",
+      "kind": "bin",
+      "x": 17,
+      "y": 2
+    }
+  ],
+  "restoredIcons": [
+    {
+      "name": "03-17.md",
+      "kind": "file",
+      "x": 302,
+      "y": 371
+    },
+    {
+      "name": "A102_March.csv",
+      "kind": "file",
+      "x": 1537,
+      "y": 986
+    },
+    {
+      "name": "A102_封面.docx",
+      "kind": "file",
+      "x": 17,
+      "y": 863
+    },
+    {
+      "name": "Agenda.txt",
+      "kind": "file",
+      "x": 207,
+      "y": 125
+    },
+    {
+      "name": "Assignment.txt",
+      "kind": "file",
+      "x": 1347,
+      "y": 740
+    },
+    {
+      "name": "CV_English.pdf",
+      "kind": "file",
+      "x": 682,
+      "y": 371
+    },
+    {
+      "name": "Interview_Notes.docx",
+      "kind": "file",
+      "x": 967,
+      "y": 617
+    },
+    {
+      "name": "Invoice.pdf",
+      "kind": "file",
+      "x": 587,
+      "y": 248
+    },
+    {
+      "name": "Lecture_Notes.pdf",
+      "kind": "file",
+      "x": 967,
+      "y": 2
+    },
+    {
+      "name": "Meeting_Notes.docx",
+      "kind": "file",
+      "x": 777,
+      "y": 125
+    },
+    {
+      "name": "Project_A102.xlsx",
+      "kind": "file",
+      "x": 17,
+      "y": 740
+    },
+    {
+      "name": "Report_Final_v3.pdf",
+      "kind": "file",
+      "x": 587,
+      "y": 740
+    },
+    {
+      "name": "Resume.pdf",
+      "kind": "file",
+      "x": 1062,
+      "y": 371
+    },
+    {
+      "name": "Screenshot_01.png",
+      "kind": "file",
+      "x": 207,
+      "y": 863
+    },
+    {
+      "name": "Screenshot_02.png",
+      "kind": "file",
+      "x": 492,
+      "y": 371
+    },
+    {
+      "name": "Travel_Plan.pdf",
+      "kind": "file",
+      "x": 1537,
+      "y": 494
+    },
+    {
+      "name": "个人简历.docx",
+      "kind": "file",
+      "x": 682,
+      "y": 740
+    },
+    {
+      "name": "会议纪要.docx",
+      "kind": "file",
+      "x": 872,
+      "y": 740
+    },
+    {
+      "name": "发票明细.xlsx",
+      "kind": "file",
+      "x": 682,
+      "y": 863
+    },
+    {
+      "name": "周会.md",
+      "kind": "file",
+      "x": 112,
+      "y": 125
+    },
+    {
+      "name": "实验报告.docx",
+      "kind": "file",
+      "x": 777,
+      "y": 371
+    },
+    {
+      "name": "截图_参考.png",
+      "kind": "file",
+      "x": 1252,
+      "y": 740
+    },
+    {
+      "name": "截图_周三.png",
+      "kind": "file",
+      "x": 1537,
+      "y": 125
+    },
+    {
+      "name": "截图_周五.png",
+      "kind": "file",
+      "x": 112,
+      "y": 740
+    },
+    {
+      "name": "截图_报价.png",
+      "kind": "file",
+      "x": 967,
+      "y": 740
+    },
+    {
+      "name": "截图_灵感.png",
+      "kind": "file",
+      "x": 302,
+      "y": 986
+    },
+    {
+      "name": "求职信.txt",
+      "kind": "file",
+      "x": 397,
+      "y": 371
+    },
+    {
+      "name": "画图.lnk",
+      "kind": "app",
+      "x": 17,
+      "y": 248
+    },
+    {
+      "name": "相册",
+      "kind": "folder",
+      "x": 1537,
+      "y": 248
+    },
+    {
+      "name": "笔记 02.txt",
+      "kind": "file",
+      "x": 112,
+      "y": 494
+    },
+    {
+      "name": "简历",
+      "kind": "folder",
+      "x": 397,
+      "y": 494
+    },
+    {
+      "name": "简历设计.md",
+      "kind": "file",
+      "x": 872,
+      "y": 125
+    },
+    {
+      "name": "行程安排.docx",
+      "kind": "file",
+      "x": 302,
+      "y": 617
+    },
+    {
+      "name": "记事本.lnk",
+      "kind": "app",
+      "x": 17,
+      "y": 125
+    },
+    {
+      "name": "设计说明.md",
+      "kind": "file",
+      "x": 682,
+      "y": 617
+    },
+    {
+      "name": "课堂笔记.md",
+      "kind": "file",
+      "x": 492,
+      "y": 617
+    },
+    {
+      "name": "阅读清单",
+      "kind": "folder",
+      "x": 777,
+      "y": 863
+    },
+    {
+      "name": "随手记.txt",
+      "kind": "file",
+      "x": 1157,
+      "y": 986
+    },
+    {
+      "name": "面试复盘.md",
+      "kind": "file",
+      "x": 492,
+      "y": 2
+    },
+    {
+      "name": "预算表.xlsx",
+      "kind": "file",
+      "x": 302,
+      "y": 248
+    },
+    {
+      "name": "回收站",
+      "kind": "bin",
+      "x": 17,
+      "y": 2
+    }
+  ]
+}

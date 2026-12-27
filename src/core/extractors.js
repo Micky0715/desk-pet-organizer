@@ -72,11 +72,30 @@ function xmlUnescape(s) {
     .replace(/&amp;/g, '&');
 }
 
+// Bound the expanded part, including ZIPs that claim a smaller length.
+async function readXml(entry) {
+  const chunks=[];
+  const limit=12*1024*1024;
+  let bytes=0;
+  if (entry._data?.uncompressedSize>limit) throw Error('Office 内容超出本机读取上限');
+  await new Promise((resolve,reject)=>{
+    const stream=entry.nodeStream('nodebuffer');
+    stream.on('data',part=>{
+      bytes+=part.length;
+      if (bytes>limit) {
+        stream.pause();
+        reject(Error('Office 内容超出本机读取上限'));
+      } else chunks.push(part);
+    }).once('error',reject).once('end',resolve);
+  });
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 async function readDocx(file, level) {
   const zip = await JSZip.loadAsync(await fsp.readFile(file.path));
   const doc = zip.file('word/document.xml');
   if (!doc) return { ok: false, error: '不是有效的 DOCX', method: 'docx', label: '正文' };
-  const xml = await doc.async('string');
+  const xml = await readXml(doc);
   const paragraphs = xml.split(/<\/w:p>/);
   const out = [];
   let len = 0;
@@ -108,7 +127,7 @@ async function readXlsx(file, level) {
   const shared = [];
   const ss = zip.file('xl/sharedStrings.xml');
   if (ss) {
-    const xml = await ss.async('string');
+    const xml = await readXml(ss);
     for (const si of xml.split(/<\/si>/)) {
       if (!si.includes('<si')) continue;
       const texts = [...si.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)].map((m) => xmlUnescape(m[1]));
@@ -123,7 +142,7 @@ async function readXlsx(file, level) {
   const lines = [];
   let truncated = sheetFiles.length > lim.xlsxSheets;
   for (const sf of sheetFiles.slice(0, lim.xlsxSheets)) {
-    const xml = await zip.file(sf).async('string');
+    const xml = await readXml(zip.file(sf));
     const rows = xml.split(/<\/row>/).filter((r) => r.includes('<row'));
     if (rows.length > lim.xlsxRows) truncated = true;
     for (const row of rows.slice(0, lim.xlsxRows)) {
@@ -155,7 +174,7 @@ async function readXlsx(file, level) {
 let pdfjsLib = null;
 function getPdfjs() {
   if (!pdfjsLib) {
-    pdfjsLib = require('pdfjs-dist/build/pdf.js');
+    pdfjsLib = import('pdfjs-dist/legacy/build/pdf.mjs');
   }
   return pdfjsLib;
 }
@@ -165,18 +184,21 @@ function pdfAssetDir(sub) {
 }
 
 async function readPdfText(file, level) {
-  const pdfjs = getPdfjs();
+  const pdfjs = await getPdfjs();
   const data = new Uint8Array(await fsp.readFile(file.path));
-  const doc = await pdfjs.getDocument({
+  const task = pdfjs.getDocument({
     data,
     cMapUrl: pdfAssetDir('cmaps'),
     cMapPacked: true,
     standardFontDataUrl: pdfAssetDir('standard_fonts'),
+    wasmUrl: pdfAssetDir('wasm'),
+    useWorkerFetch:false,
     isEvalSupported: false,
     useSystemFonts: false,
     verbosity: 0,
-  }).promise;
+  });
   try {
+    const doc=await task.promise;
     const pages = Math.min(doc.numPages, LIMITS[level].pdfPages);
     const parts = [];
     for (let i = 1; i <= pages; i++) {
@@ -191,7 +213,7 @@ async function readPdfText(file, level) {
     }
     return { text: parts.join('\n'), numPages: doc.numPages, pagesRead: pages };
   } finally {
-    await doc.destroy();
+    await task.destroy();
   }
 }
 
@@ -256,16 +278,28 @@ function createExtractor(deps = {}) {
   }
 
   async function read(file, level = 'brief') {
-    const key = `${file.path}|${file.mtimeMs}|${level}`;
-    if (cache.has(key)) return cache.get(key);
-    let res;
-    try {
-      res = await readUncached(file, level);
-    } catch (err) {
-      res = { ok: false, unreadable: true, error: `读取失败：${err.message || err}`, method: 'error' };
+    const key=[file.path,file.dev,file.ino,file.size,file.ctimeMs,file.mtimeMs,level].join('|');
+    if (cache.has(key)) {
+      const existing=cache.get(key);
+      cache.delete(key);
+      cache.set(key,existing);
+      return existing;
     }
-    cache.set(key, res);
-    return res;
+    const job=readUncached(file,level).then(r=>{
+      if (r.text?.length>65536) return {...r,text:r.text.slice(0,65536),truncated:true};
+      return r;
+    }).catch(error=>{
+      if (error?.code==='PDF_RENDER_TIMEOUT'||error?.code==='PDF_RENDER_EXIT') {
+        // An unavailable renderer says nothing about the file itself.
+        if(cache.get(key)===job)cache.delete(key);
+        return {ok:false,unreadable:true,method:'pdf-ocr',
+          error:error.code==='PDF_RENDER_TIMEOUT'?'扫描件渲染超时，请稍后重试':'扫描件渲染中断，请稍后重试'};
+      }
+      return {ok:false,unreadable:true,error:'文件损坏、已锁定或内容超出读取限制',method:'error'};
+    });
+    cache.set(key,job);
+    if (cache.size>96) cache.delete(cache.keys().next().value);
+    return job;
   }
 
   return { read, canRead };

@@ -1,0 +1,237 @@
+'use strict';
+const path=require('node:path');
+const {BrowserWindow,screen,ipcMain,nativeTheme}=require('electron');
+const {CarryOperation,project}=require('./carry-events');
+const {planTrip}=require('../renderer/pet/journey');
+const {isQuiet}=require('./quiet');
+
+const REAL='REAL_DESKTOP_ANIMATION',SIM='SIMULATED_DESKTOP_ANIMATION',LOCAL='FALLBACK_ANIMATION';
+let shellApi;
+// Do not inspect titles, screenshots or the contents of any external window.
+// A foreground change ends a screen-wide performance even mid-flight.
+function desktopInFront(){
+  if(process.platform!=='win32')return false;
+  try{
+    if(!shellApi){
+      const user=require('koffi').load('user32.dll');
+      shellApi={active:user.func('void * __stdcall GetForegroundWindow()'),
+        name:user.func('int __stdcall GetClassNameW(void *, void *, int)')};
+    }
+    const name=Buffer.alloc(256);
+    const n=shellApi.name(shellApi.active(),name,name.length/2);
+    return n>0&&['WorkerW','Progman'].includes(name.toString('utf16le',0,n*2));
+  }catch{return false;}
+}
+
+const environment={
+  screens:()=>screen,simulated:false,
+  foreground:(pet,panel)=>{
+    const f=BrowserWindow.getFocusedWindow();
+    return f?f===pet||f===panel:desktopInFront();
+  },
+  // Test and recording harnesses install observers in the main process.
+  // No progress publisher or replay interface is exposed via renderer IPC.
+  event:()=>{},record:()=>{},
+};
+const live=w=>!!w&&!w.isDestroyed()&&!w.webContents.isDestroyed()&&!w.webContents.isCrashed();
+const send=(w,key,value)=>{try{if(live(w))w.webContents.send(key,value);}catch{}};
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+function place(routes,pet,world){
+  const stage=world.screens();
+  const mapped=routes.map(r=>({...r,sourcePosition:project(r.sourcePosition,stage),targetPosition:project(r.targetPosition,stage)}));
+  const id=mapped[0]?.sourcePosition?.display;
+  if(id==null||mapped.some(r=>r.sourcePosition?.display!==id||r.targetPosition?.display!==id))return null;
+  const bounds=stage.getAllDisplays().find(d=>d.id===id)?.workArea;
+  if(!bounds||bounds.width<420||bounds.height<300)return null;
+  const relative=({x,y})=>({x:x-bounds.x,y:y-bounds.y});
+  const home=world.home||relative({x:pet.x+Math.round(pet.width/2),y:pet.y+pet.height-8});
+  if(home.x<70||home.y<147||home.x>bounds.width-70||home.y>bounds.height+2)return null;
+  return {bounds,home,routes:mapped.map(r=>({...r,sourcePosition:relative(r.sourcePosition),targetPosition:relative(r.targetPosition)}))};
+}
+
+class CarrySurface {
+  constructor({pet,panel,costume,options,visible,read,changed=()=>{}},world=environment){
+    Object.assign(this,{pet,panel,costume,options,visible,read,changed,world});
+    this.onStop=(e,id)=>{
+      if(this.session?.op.id===id&&[this.overlay?.webContents,this.pet()?.webContents].includes(e.sender))this.cancel();
+    };
+    this.onReady=(e,id)=>{
+      const s=this.session;
+      if(!s||s.op.id!==id||s.started||!live(this.overlay)||e.sender!==this.overlay.webContents)return;
+      try{
+        if(!this.enabled()||!this.allowed()){this.cancel();return;}
+        s.started=true;
+        this.overlay.showInactive();
+        this.start(s);
+      }catch{this.cancel();}
+    };
+    ipcMain.on('trip:stop',this.onStop);
+    ipcMain.on('trip:ready',this.onReady);
+  }
+  enabled(){
+    const opt=this.options();
+    return this.visible()&&live(this.pet())&&opt.carry!==false&&!opt.quiet&&!opt.reduced&&!isQuiet()&&
+      !(nativeTheme.prefersReducedMotion&&!this.world.simulated);
+  }
+  allowed(){return this.world.foreground(this.pet(),this.panel());}
+  get busy(){return !!this.session;}
+  begin({undo=false,before}={}){
+    this.cancel();
+    if(!this.enabled())return;
+    const op=new CarryOperation({undo,notify:this.world.event});
+    const s=this.session={op};
+    if(before?.layout?.before)s.before=this.lookup(before);
+    this.changed(true);
+  }
+  progress(p,meta){
+    try{this.session?.op.progress(p,meta);}catch{this.cancel();}
+  }
+  async lookup(batch){
+    if(!batch.layout?.before)return null;
+    try{
+      return await Promise.race([
+        Promise.resolve(this.read(batch.scanDir)).catch(()=>null),delay(850).then(()=>null)
+      ]);
+    }catch{return null;}
+  }
+  finish(data) {
+    const s=this.session;
+    if(!s)return;
+    // File transactions are already durable. Never await the display here.
+    this.prepare(s,data).catch(()=>{if(this.session===s)this.cancel();});
+  }
+  async prepare(s,data){
+    const {batch,items,failed,warning}=data;
+    if(!batch||!items?.length||!this.enabled()){
+      if(batch)s.op.finish(data);
+      this.cancel();return;
+    }
+    const options=this.options();
+    let folderView,fileView;
+    if(batch.layout?.before&&!failed&&!warning&&!options.simple){
+      if(s.op.undo){
+        folderView=await s.before;
+        fileView=await this.lookup(batch);
+      }else{
+        fileView=await s.before||batch.layout.before;
+        folderView=await this.lookup(batch);
+        // Newly created folders may not be visible in the first Shell read.
+        if(folderView&&items.some(item=>!s.op.metadata(batch,item,fileView,folderView).targetPosition)){
+          await delay(155);
+          if(this.session!==s)return;
+          folderView=await this.lookup(batch);
+        }
+      }
+    }
+    if(s!==this.session)return;
+    const result=s.op.finish({...data,folderView,fileView});
+    if(!result?.routes.length||!this.enabled())return this.cancel();
+    const view=!options.simple&&this.allowed()&&place(result.routes,this.pet().getBounds(),this.world);
+    const mode=view?(this.world.simulated?SIM:REAL):LOCAL;
+    const routes=view?view.routes:result.routes.map(r=>({...r,sourcePosition:null,targetPosition:null}));
+    const config={near:!view,area:view?.bounds,home:view?.home,simple:!!options.simple,fast:!!options.fast};
+    const trip=planTrip(routes,config);
+    if(!trip.duration)return this.cancel();
+    const message=s.message={mode,id:s.op.id,routes,config,duration:trip.duration,
+      completed:result.completedCount,total:result.totalCount,undo:s.op.undo};
+    if(!view){this.start(s);return;}
+    s.monitor={batch,items,bounds:view.bounds};
+    const w=this.overlay=new BrowserWindow({
+      ...view.bounds,frame:false,show:false,transparent:true,resizable:false,movable:false,
+      minimizable:false,maximizable:false,fullscreenable:false,focusable:false,
+      hasShadow:false,skipTaskbar:true,alwaysOnTop:false,backgroundColor:'#00000000',
+      webPreferences:{preload:path.join(__dirname,'trip-preload.js'),sandbox:true,contextIsolation:true,
+        nodeIntegration:false,backgroundThrottling:false,offscreen:!!this.world.offscreen}
+    });
+    w.setIgnoreMouseEvents(true);
+    w.webContents.setWindowOpenHandler(()=>({action:'deny'}));
+    w.webContents.on('will-navigate',e=>e.preventDefault());
+    const gone=()=>{
+      if(this.session!==s||this.overlay!==w)return;
+      if(s.started)this.cancel();
+      else this.startNearby(s,w);
+    };
+    this.timer=setTimeout(gone,this.world.launchTimeout??3200);
+    w.once('closed',gone);
+    w.webContents.once('render-process-gone',gone);
+    w.once('unresponsive',gone);
+    try{await w.loadFile(path.join(__dirname,'../renderer/trip/index.html'));}
+    catch{gone();return;}
+    if(s!==this.session||this.overlay!==w||!live(w))return;
+    w.setBounds(view.bounds);
+    send(w,'trip:init',{...message,costume:this.costume()});
+  }
+  // A busy Windows desktop can take seconds to allocate a renderer. Keep
+  // the completed transaction and reuse its receipts for ONE local trip.
+  // Once the large trip has actually started, a crash only cancels it.
+  startNearby(s,w){
+    if(s!==this.session||s.started||w!==this.overlay)return;
+    try{
+      if(!this.enabled())return this.cancel();
+      this.overlay=null;s.started=true;
+      if(!w.isDestroyed())w.destroy();
+      const config={near:true,simple:true,fast:s.message.config.fast};
+      const routes=s.message.routes.map(r=>({...r,sourcePosition:null,targetPosition:null}));
+      const {duration}=planTrip(routes,config);
+      if(!duration)return this.cancel();
+      s.message={...s.message,mode:LOCAL,config,routes,duration};
+      this.start(s);
+    }catch{this.cancel();}
+  }
+  async recalibrate(s){
+    const {batch,items,bounds}=s.monitor;
+    const view=await this.lookup(batch);
+    if(this.session!==s||!view||!live(this.overlay))return;
+    for(const r of s.message.routes){
+      const item=items[Number(r.taskId.slice(1))-1];
+      if(!item)continue;
+      const meta=s.op.metadata(batch,item,view,view);
+      const target=project(meta.targetPosition,this.world.screens());
+      if(!target)return this.cancel();
+      const next={x:target.x-bounds.x,y:target.y-bounds.y};
+      if(next.x<0||next.y<0||next.x>=bounds.width||next.y>=bounds.height)return this.cancel();
+      if(r.targetPosition.x===next.x&&r.targetPosition.y===next.y)continue;
+      r.targetPosition=next;
+      send(this.overlay,'trip:adjust',{id:s.op.id,taskId:r.taskId,target:next});
+    }
+  }
+  start(s){
+    this.world.record(s.message);
+    send(this.pet(),'pet:trip',s.message);
+    if(this.overlay)send(this.overlay,'trip:go',s.op.id);
+    if(this.overlay){
+      let pending=false;
+      this.recheck=setInterval(()=>{
+        if(pending||s!==this.session)return;
+        pending=true;
+        this.recalibrate(s).catch(()=>{}).finally(()=>{pending=false;});
+      },900);
+    }
+    this.guard=setInterval(()=>{
+      try{
+        if(!this.enabled()||this.overlay&&!this.allowed())this.cancel();
+      }catch{this.cancel();}
+    },170);
+    clearTimeout(this.timer);
+    this.timer=setTimeout(()=>this.cancel(),s.message.duration+500);
+  }
+  cancel(){
+    const current=this.session;
+    const w=this.overlay;
+    this.session=this.overlay=null;
+    clearTimeout(this.timer);clearInterval(this.guard);clearInterval(this.recheck);
+    if(!current)return;
+    current.op.cancel();
+    send(this.pet(),'pet:trip',null);
+    try{if(w&&!w.isDestroyed())w.destroy();}catch{}
+    this.changed(false);
+  }
+  dispose(){
+    this.cancel();
+    ipcMain.removeListener('trip:stop',this.onStop);
+    ipcMain.removeListener('trip:ready',this.onReady);
+  }
+}
+
+module.exports={CarrySurface,environment,place,REAL,SIM,LOCAL};

@@ -1,0 +1,49 @@
+name: Windows checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Compile the x64 Shell helper
+        run: npm run build:layout -- --force
+      - name: Unit and recovery tests
+        run: npm test
+      - name: Classification regression on synthetic collections
+        run: npm run eval
+      - name: Local README, media and license checks
+        run: npm run docs:check
+      - name: Check the recorded demo and media hashes
+        run: npm run demo:validate
+      - name: Build a portable executable without publishing
+        run: npm run dist
+      - name: Start the packaged executable on isolated data
+        run: npm run test:portable
+      - name: Check interrupted copies and conflict recovery with packaged code
+        run: npm run test:recovery:ui -- --packed
+      - name: Verify offline photo creation and restart with packaged code
+        run: npm run test:photos -- --packed
+      - name: Check photo buddies, editable photos and both modes after restart
+        run: npm run test:buddy -- --packed
+      - name: Check fills, erasing and history in the packaged drawing board
+        run: npm run test:appearance -- --packed --quiet
+      - name: Check delivery and cancellation in the simulated desktop
+        run: npm run test:carry -- --packed

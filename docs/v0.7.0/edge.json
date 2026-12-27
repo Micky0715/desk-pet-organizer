@@ -1,0 +1,100 @@
+[
+  {
+    "id": 121,
+    "test": "transparent",
+    "format": "png",
+    "source": [
+      763,
+      764
+    ],
+    "orientation": 1,
+    "width": 763,
+    "height": 764,
+    "provider": "transparent",
+    "visible": 0.3851049522071185,
+    "warnings": [],
+    "ms": 101
+  },
+  {
+    "id": 122,
+    "test": "portrait",
+    "format": "jpeg",
+    "source": [
+      3024,
+      4032
+    ],
+    "orientation": 1,
+    "width": 768,
+    "height": 1024,
+    "provider": "u2netp",
+    "visible": 0.5643488566080729,
+    "warnings": [],
+    "ms": 2312
+  },
+  {
+    "id": 123,
+    "test": "exif",
+    "format": "jpeg",
+    "source": [
+      4032,
+      3024
+    ],
+    "orientation": 6,
+    "width": 768,
+    "height": 1024,
+    "provider": "u2netp",
+    "visible": 0.2913653055826823,
+    "warnings": [],
+    "ms": 1452
+  },
+  {
+    "id": 124,
+    "test": "park",
+    "format": "jpeg",
+    "source": [
+      1500,
+      1000
+    ],
+    "orientation": 1,
+    "width": 1024,
+    "height": 683,
+    "provider": "u2netp",
+    "visible": 0.35615363058199123,
+    "warnings": [],
+    "ms": 888
+  },
+  {
+    "id": 125,
+    "test": "no-pet",
+    "format": "jpeg",
+    "source": [
+      10109,
+      4542
+    ],
+    "orientation": 1,
+    "width": 1024,
+    "height": 460,
+    "provider": "u2netp",
+    "visible": 0.43205672554347824,
+    "warnings": [],
+    "ms": 2035
+  },
+  {
+    "id": 126,
+    "test": "low-quality derivation of #39",
+    "format": "jpeg",
+    "source": [
+      73,
+      55
+    ],
+    "orientation": 1,
+    "width": 73,
+    "height": 55,
+    "provider": "u2netp",
+    "visible": 0.007721046077210461,
+    "warnings": [
+      "前景偏小，请对照原图检查是否只留下了局部"
+    ],
+    "ms": 655
+  }
+]

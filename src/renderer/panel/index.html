@@ -8,7 +8,10 @@
 <link rel="stylesheet" href="panel.css">
 <link rel="stylesheet" href="layout.css">
 <link rel="stylesheet" href="topics.css">
+<link rel="stylesheet" href="learning.css">
 <link rel="stylesheet" href="../creator/creator.css">
+<link rel="stylesheet" href="../creator/buddy.css">
+<link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
   <aside id="side">
@@ -44,6 +47,7 @@
         <div id="subtitle" class="faint"></div>
       </div>
       <div class="spacer"></div>
+      <button id="skipTrip" class="small ghost" title="只跳过动画，文件操作会继续" hidden>跳过动画</button>
       <span id="runState" class="muted"></span>
       <button id="runBtn" class="primary">整理桌面</button>
     </header>
@@ -71,18 +75,33 @@
       <h2 id="restoreTitle">恢复到整理前？</h2>
       <p id="restoreSummary"></p>
       <p id="restoreFiles" class="muted">恢复本批文件的原路径和原文件名。已改动、被占用或原处有同名文件的会跳过。待确认项留在原处，已保存的规则保留。</p>
-      <p id="restoreLayout" class="muted" hidden></p>
-      <div class="row"><div class="spacer"></div><button id="restoreCancel" autofocus>取消</button><button class="primary" id="restoreYes">确认恢复</button></div>
+      <section id="restoreLayout" hidden>
+        <label id="restoreChoice"><input type="checkbox" id="restoreFull" aria-describedby="restoreExplain"><b>恢复整理前的完整图标布局</b></label>
+        <div id="restoreExplain"></div>
+        <div id="restoreCheck" role="status" hidden></div>
+      </section>
+      <div class="row restore-actions"><div class="spacer"></div><button id="restoreCancel" autofocus>取消</button><button class="primary" id="restoreYes">确认恢复</button></div>
     </dialog>
     <section id="view" aria-live="off"></section>
   </main>
   <dialog id="appearanceDialog" aria-labelledby="editorTitle"></dialog>
+  <dialog id="learningDialog" aria-labelledby="learningTitle"></dialog>
   <script src="../shared/ui.js"></script>
+  <script src="../pet/buddy.js"></script>
+  <script src="../pet/actor.js"></script>
+  <script src="../pet/journey.js"></script>
   <script src="../creator/cutout.js"></script>
+  <script src="../creator/fill.js"></script>
+  <script src="../creator/mask.js"></script>
+  <script src="../creator/head.js"></script>
+  <script src="../creator/face-repair.js"></script>
+  <script src="../creator/buddy-editor.js"></script>
+  <script src="../creator/photo-editor.js"></script>
   <script src="../creator/creator.js"></script>
   <script src="layout.js"></script>
   <script src="topics.js"></script>
   <script src="preview.js"></script>
+  <script src="learning.js"></script>
   <script src="panel.js"></script>
 </body>
 </html>

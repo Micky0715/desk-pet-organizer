@@ -1,7 +1,7 @@
 'use strict';
 // All rows come from the main process. The only returned choices are IDs from
 // that preview. A directory switch or rule edit retires the whole selection.
-window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir, go, run }) => {
+window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir, go, run, restore }) => {
   const { esc, size, rel, basename, toast } = window.ui;
   const $ = id => document.getElementById(id);
   const view = $('view');
@@ -10,7 +10,7 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
   const sample = () => getState().activeWorkspace === 'sample';
   const dialog = $('moveDialog');
   let generation = 0, plan = null, loading = false, error = '', filter = 'move', query = '', page = 0;
-  let chosen = new Set(), submission, remembered;
+  let chosen = new Set(), marked=new Set(), submission, remembered;
   let archiveMode='central', ocr=false, editor=null, reviewing=false;
   const byTopic=()=>archiveMode==='topics' && !sample();
   const topicUI=window.topicUI;
@@ -31,6 +31,7 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
     plan = null;
     error = query = '';
     chosen.clear();
+    marked.clear();
     page = 0;
     if (dialog.open) dialog.close();
     $('moveSummary').replaceChildren();
@@ -62,6 +63,28 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
         (source ? '更换整理文件夹' : '更改归档位置') + '">更改</button></div>') + '</div>';
   }
 
+  function recent(w) {
+    const b=w.latest;
+    if (!b) return '';
+    const undoable=b.count || b.layout?.undoable || b.layout?.retry;
+    let info;
+    if (b.undo) {
+      const outstanding=b.undo.skipped || b.count;
+      info=outstanding?outstanding+' 项未恢复':b.layout?.only?'':('已恢复 '+b.undo.restored+' 个文件');
+    } else if (b.layout?.only) info='';
+    else {
+      info=b.count+' 个已归档';
+      if (b.summary?.interrupted) info+=' · 整理中断';
+      if (b.failures?.length) info+=' · '+b.failures.length+' 项需核对';
+    }
+    if (b.layout?.warning || b.layout?.retry) info+=(info?' · ':'')+
+      (b.layout.retry && Number.isInteger(b.layout.verified)?'图标已核对 '+b.layout.verified+' / '+b.layout.total:'图标需核对');
+    else if (b.layout?.only) info=b.layout.phase==='restored'?'已恢复布局':'已调整布局';
+    return '<div class="recent-summary"><span>上次 · '+esc(window.ui.time(b.createdAt))+' · '+esc(info)+'</span>'+
+      '<button class="small ghost" data-home="history">查看记录</button>'+
+      (undoable?'<button class="small" data-home="restore">'+(b.layout?.retry && !b.count?'重试图标恢复':'恢复原样')+'</button>':'')+'</div>';
+  }
+
   function optionBar(w, topics, busy) {
     const type = topics ? '识别图片文字' : '按类型补充分类';
     const hint = topics ? '在本机读取图片和扫描件，耗时较长。' :
@@ -72,7 +95,7 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
       '<button class="small ghost" id="moreOptions" data-home="options" aria-expanded="' + optionsOpen +
       '" aria-controls="archiveOptions layoutOptions"><svg viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 17h2m4 0h10"/><circle cx="12" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>整理选项</button>' +
       '<button class="small ghost" data-home="reload"><svg viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 1 7"/></svg>' +
-      (busy ? '取消预览' : '重新预览') + '</button></div>' +
+      (busy ? '取消预览' : plan ? '重新预览' : '开始预览') + '</button></div>' +
       '<div class="locations">' + locationRow(true) + locationRow(false) + '</div>' +
       '<div class="preview-options" id="archiveOptions" ' + (optionsOpen ? '' : 'hidden') + '>' +
       '<div class="option-row"><label><input type="checkbox" ' + checkbox + '> ' + type + '</label>' +
@@ -80,7 +103,7 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
         w.rules.filter(r => r.enabled).length + ' 条规则 ›</button>' : '') + '</div>' +
       '<div class="preview-tip">' + hint + ' 只整理当前层，跳过文件夹、快捷方式和系统项。</div></div>' +
       '<div id="layoutOptions">' + layouts.card(plan?.layout, w.layoutMode, expanded, optionsOpen) + '</div>' +
-      '<div id="previewBody"></div>';
+      recent(w)+'<div id="previewBody"></div>';
   }
 
   function render() {
@@ -88,6 +111,7 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
     $('title').textContent = sample() ? '样例体验' : '整理预览';
     const busy = getState().running;
     const topics = byTopic();
+    if (!sample() && plan) $('subtitle').textContent=plan.rows.length+' 个散文件 · 只读预览';
     view.innerHTML = sample() ?
       '<div class="locations">' + locationRow(true) + locationRow(false) + '</div>' +
       '<div class="card sample-intro"><h2>用 9 个样例文件试一次整理</h2>' +
@@ -148,6 +172,7 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
       plan.ask = r.rows.filter(x => x.action === 'ask');
       chosen = new Set(plan.move.filter(x => !x.external &&
         (remembered?.workspace !== id || remembered.files.has(x.name))).map(x => x.id));
+      marked.clear();
       filter = plan.move.length ? 'move' : plan.ask.length ? 'ask' : 'skipped';
     }
     await refresh();
@@ -159,18 +184,19 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
   });
 
   function table() {
-    const groups = [['move','可归档'],['ask','待确认'],['skipped','跳过']];
+    plan.kept=plan.move.filter(x=>!chosen.has(x.id));
+    const groups = [['move','建议归档'],['ask','待确认'],['kept','保留原位'],['skipped','已跳过']];
     $('previewBody').innerHTML = '<div class="preview-head">' +
       groups.map(([key, title]) => '<button data-filter="' + key + '" class="' + (filter === key ? 'on' : '') +
         '" aria-pressed="' + (filter === key) + '">' + title + ' <b>' + plan[key].length + '</b></button>').join('') +
-      '<input id="query" type="search" placeholder="筛选文件名" aria-label="筛选文件名" value="' + esc(query) + '"></div>' +
+      '<input id="query" type="search" placeholder="搜索文件或去向" aria-label="搜索文件或去向" value="' + esc(query) + '"></div>' +
       '<div class="card preview-list" id="fileRows"></div>';
     rows();
   }
 
   function filtered() {
     const text = query.trim().toLowerCase();
-    return plan[filter].filter(x => !text || x.name.toLowerCase().includes(text));
+    return plan[filter].filter(x => !text || [x.name,x.reason,x.dest].some(v=>v?.toLowerCase().includes(text)));
   }
 
   function selection() {
@@ -178,6 +204,21 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
     button.disabled = !chosen.size && !plan.ask.length;
     button.textContent = chosen.size ? '整理选中 ' + chosen.size + ' 个' :
       (plan.ask.length ? '去确认 ' + plan.ask.length + ' 个' : '未选择文件');
+    plan.kept=plan.move.filter(x=>!chosen.has(x.id));
+    const n=view.querySelector('[data-filter=kept] b');
+    if (n) n.textContent=plan.kept.length;
+    const edit=$('retarget');
+    if (edit) {
+      const count=filter==='ask'?marked.size:chosen.size;
+      edit.disabled=!count;
+      edit.textContent='改去向'+(count?' · '+count:'');
+    }
+    if (filter==='ask' && $('allPending')) {
+      const matches=filtered(),checked=matches.filter(x=>marked.has(x.id)).length;
+      $('allPending').checked=checked===matches.length && checked>0;
+      $('allPending').indeterminate=checked>0 && checked<matches.length;
+      $('allPending').disabled=!matches.length;
+    }
     if (filter !== 'move' || !$('allFiles')) return;
     const matches = filtered();
     const checked = matches.filter(x => chosen.has(x.id)).length;
@@ -190,17 +231,18 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
   }
 
   function rows() {
-    const movable = filter === 'move';
+    const movable = filter === 'move'||filter==='kept';
     const list = filtered();
     const maxPage = Math.max(0, Math.ceil(list.length / pageSize) - 1);
     page = Math.min(page, maxPage);
-    const heading = movable
+    const change='<button class="small" id="retarget" data-home="retarget" disabled>改去向</button>';
+    const heading = filter==='kept'?'已取消勾选。重新选中即可加入本次整理。':movable
       ? '<label><input type="checkbox" id="allFiles"> ' + (query ? '全选筛选结果' : '全选') + '</label>' +
         (query ? '<button class="small" data-home="only">仅选筛选结果</button>' : '') + '<span id="selection"></span>'
-      : filter === 'ask' ? '这些文件留在原处，整理后可逐一选择去向。' : '这些项目不会被移动。';
+      : filter === 'ask' ? '<div class="ask-head"><label><input id="allPending" type="checkbox">全选</label>可指定去向，未指定的留在原处。'+change+'</div>' : '这些项目不会被移动。';
     const body = list.slice(page * pageSize, (page + 1) * pageSize).map(x => {
       const check = movable ? '<input type="checkbox" data-file="' + x.id + '" aria-label="' + esc(x.name) +
-        '" ' + (chosen.has(x.id) ? 'checked' : '') + '>' : '';
+        '" ' + (chosen.has(x.id) ? 'checked' : '') + '>' : filter==='ask'?'<input type="checkbox" data-pending-id="'+x.id+'" aria-label="选择 '+esc(x.name)+'" '+(marked.has(x.id)?'checked':'')+'>':'';
       const tag = movable && x.external ? '<span class="tag warn">归档目录外</span>' :
         movable && x.renamed ? '<span class="tag warn">同名改名</span>' : '';
       // Keep the actual name visible when the operation will rename a file.
@@ -222,7 +264,7 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
       '>上一页</button>' + (page + 1) + ' / ' + (maxPage + 1) + '<button class="small" data-home="next" ' +
       (page === maxPage ? 'disabled' : '') + '>下一页</button></div>' : '';
     const labels = movable ? '<div class="list-heading column-head"><div>' + heading +
-      '</div><span>归档到</span><span>依据</span></div>' : '<div class="list-heading">' + heading + '</div>';
+      '</div><span>归档到</span><span class="reason-head">依据'+(filter==='move'?change:'')+'</span></div>' : '<div class="list-heading">' + heading + '</div>';
     $('fileRows').innerHTML = labels +
       (body || '<div class="preview-msg">' + empty + '</div>') + paging;
     selection();
@@ -243,6 +285,15 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
       return refresh();
     }
     if (el.id === 'byType') return configure({ byType: el.checked });
+    if (el.id==='allPending') {
+      for (const row of filtered()) el.checked?marked.add(row.id):marked.delete(row.id);
+      return rows();
+    }
+    if (el.dataset.pendingId!=null) {
+      const id=Number(el.dataset.pendingId);
+      el.checked?marked.add(id):marked.delete(id);
+      return selection();
+    }
     if (el.id === 'allFiles') {
       filtered().forEach(x => el.checked ? chosen.add(x.id) : chosen.delete(x.id));
       rememberSelection();
@@ -251,9 +302,39 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
       const id = Number(el.dataset.file);
       if (el.checked) chosen.add(id); else chosen.delete(id);
       rememberSelection();
+      if (filter==='kept') return rows();
       selection();
     }
   });
+
+  async function retarget() {
+    const pending=filter==='ask';
+    const ids=[...(pending?marked:chosen)];
+    if (!plan||!ids.length||reviewing) return;
+    const old=plan;
+    const workspace=getState().activeWorkspace;
+    reviewing=view.inert=button.disabled=true;
+    try {
+      const r=await api.invoke('scan:retarget',{workspace,previewId:old.id,ids});
+      if (old!==plan || workspace!==getState().activeWorkspace) return;
+      if (!r.ok) {
+        if (!r.canceled) toast(r.error,5000);
+        return;
+      }
+      plan={...old,...r,move:r.rows.filter(row=>row.action==='move'),ask:r.rows.filter(row=>row.action==='ask')};
+      for (const id of ids) chosen.add(id);
+      marked.clear();
+      rememberSelection();
+      filter='move';
+      query='';
+      page=0;
+      table();
+      toast('已更新 '+ids.length+' 个去向，确认移动后才会生效');
+    } finally {
+      reviewing=view.inert=false;
+      if (plan && !byTopic()) selection();
+    }
+  }
 
   view.addEventListener('click', async e => {
     const btn = e.target.closest('button');
@@ -271,6 +352,8 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
       return table();
     }
     switch (btn.dataset.home) {
+      case 'restore': return restore();
+      case 'retarget': return retarget();
       case 'options':
         optionsOpen = !optionsOpen;
         $('moreOptions').setAttribute('aria-expanded', optionsOpen);
@@ -402,7 +485,7 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
       '</div><div class="loc-label">归档到</div><div class="loc-path">' + esc(plan.targetRoot) + '</div>' +
       '<div class="destination-summary">' + summary + '</div>' +
       (outside > 0 ? '<p class="outside">已选文件中有 ' + outside + ' 个不在当前筛选结果中，也会一起移动。</p>' : '') +
-      (external.length ? '<p class="outside">其中 ' + external.length + ' 个文件将按规则移到其他位置：<br>' +
+      (external.length ? '<p class="outside">其中 ' + external.length + ' 个文件将移到归档根目录之外<br>' +
           external.map(esc).join('<br>') + '</p>' : '') +
       '<p class="muted">只移动勾选的文件，' + (plan.ask.length ? plan.ask.length + ' 个待确认项和' : '') +
       '未勾选项的文件路径不变。可从整理记录恢复。</p>';

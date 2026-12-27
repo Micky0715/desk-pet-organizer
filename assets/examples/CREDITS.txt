@@ -1,0 +1,5 @@
+New Kitten by Austin Kirk. https://www.flickr.com/photos/aukirk/8235891647
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+Source photograph from Open Images validation. TidyPet resizes, masks and composites this image in the offline demonstration. No endorsement is implied.
+
+The welcome example uses derived kitten-head.png, kitten-cutout.png and kitten-style.json from the same photograph, credited and licensed as above. Cropping, segmentation, colour sampling, resizing and a thin border were applied locally by scripts/buddy-showcase.js.

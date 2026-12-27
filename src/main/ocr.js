@@ -36,7 +36,12 @@ function createOcr(dataDir) {
       const cachePath = path.join(dataDir, 'tessdata-cache');
       fs.mkdirSync(cachePath, { recursive: true });
       const workerPath = unpacked(path.join(path.dirname(require.resolve('tesseract.js/package.json')), 'src', 'worker-script', 'node', 'index.js'));
-      workerPromise = createWorker(LANGS, 1, { langPath, cachePath, gzip: true, workerPath }).catch((err) => {
+      workerPromise = createWorker(LANGS, 1, {
+        langPath, cachePath, gzip: true, workerPath,
+        // Tesseract.js 7 rejects the job and otherwise throws again from its
+        // message handler. The rejected job below resets the worker for retry.
+        errorHandler: () => {},
+      }).catch((err) => {
         workerPromise = null;
         throw err;
       });
@@ -47,9 +52,12 @@ function createOcr(dataDir) {
   function scheduleIdleShutdown() {
     clearTimeout(idleTimer);
     idleTimer = setTimeout(() => terminate(), 90 * 1000);
+    idleTimer.unref?.();
   }
 
   async function terminate() {
+    clearTimeout(idleTimer);
+    idleTimer=null;
     const w = workerPromise;
     workerPromise = null;
     if (w) {
@@ -64,10 +72,17 @@ function createOcr(dataDir) {
   /** @returns {Promise<{text: string, confidence: number}>} */
   function recognize(image) {
     const job = queue.then(async () => {
-      const worker = await getWorker();
-      const { data } = await worker.recognize(image);
-      scheduleIdleShutdown();
-      return { text: data.text || '', confidence: data.confidence || 0 };
+      clearTimeout(idleTimer);
+      try {
+        const worker = await getWorker();
+        const { data } = await worker.recognize(image);
+        return { text: data.text || '', confidence: data.confidence || 0 };
+      } catch (error) {
+        await terminate();
+        throw error;
+      } finally {
+        if (workerPromise) scheduleIdleShutdown();
+      }
     });
     queue = job.catch(() => {});
     return job;

@@ -53,7 +53,8 @@ window.topicUI = (() => {
     function fileLabel(row, attr, checked, note) {
       return '<label class="file-row topic-file"><input type="checkbox" '+attr+'="'+row.id+'" '+
         (checked?'checked':'')+'><span class="file-source">'+esc(row.name)+'<small>'+esc(size(row.size))+
-        '</small></span><span class="file-reason">'+esc(note||row.reason)+'</span></label>';
+        '</small></span><span class="file-reason">'+(row.quality && !note?'<b class="quality">'+esc(row.quality)+'</b>':'')+
+        esc(note||row.reason)+'</span></label>';
     }
 
     function render() {

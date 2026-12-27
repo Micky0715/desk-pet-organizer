@@ -1,16 +1,38 @@
 {
   "name": "desk-pet-organizer",
   "productName": "TidyPet 桌宠整理助手",
-  "version": "0.5.0",
-  "description": "A hand-drawn desktop pet that tidies your Windows desktop: clear files are filed automatically, unclear ones are asked about, and every batch can be undone.",
+  "version": "0.8.0",
+  "description": "Turn your own pet photo or drawing into a Windows companion that helps sort and restore files locally.",
   "main": "src/main/main.js",
   "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
   "author": "TidyPet contributors",
   "scripts": {
     "build:layout": "node scripts/build-layout.js",
     "prestart": "npm run build:layout",
     "start": "electron .",
     "test": "node --test test/*.test.js",
+    "test:behavior": "node --test test/behavior.test.js test/awareness.test.js",
+    "test:preferences": "node --test test/preferences.test.js test/classifier.test.js test/retarget.test.js",
+    "test:recovery": "node --test test/recovery.test.js test/core.test.js",
+    "test:recovery:ui": "node scripts/recovery-e2e.js",
+    "test:story": "node scripts/story-e2e.js",
+    "test:scan": "electron scripts/scan-e2e.js",
+    "test:viewports": "node scripts/viewport-e2e.js",
+    "test:all": "node scripts/test-all.js",
+    "test:portable": "node scripts/smoke-portable.js",
+    "eval": "node eval/run-eval.js",
+    "demo": "node scripts/demo/run-demo.js",
+    "demo:photo": "node scripts/demo/run-demo.js --photo",
+    "demo:carry": "node scripts/demo/run-demo.js --carry",
+    "demo:windows": "powershell.exe -NoProfile -File scripts/demo/windows-live-demo.ps1",
+    "demo:review": "node scripts/demo/visual-review.js",
+    "demo:validate": "node scripts/demo/validate-demo.js",
+    "demo:record": "node scripts/demo/run-demo.js --record-only",
+    "demo:export": "node scripts/demo/export.js",
+    "benchmark": "node scripts/benchmark.js",
     "test:sample": "electron scripts/sample-e2e.js",
     "test:scope": "electron scripts/scope-e2e.js",
     "test:pet": "electron scripts/pet-e2e.js",
@@ -19,26 +41,66 @@
     "test:layout": "node scripts/layout-e2e.js",
     "predist": "npm run build:layout",
     "make-assets": "electron scripts/make-assets.js",
-    "dist": "electron-builder --win portable --x64"
+    "brand": "node scripts/brand.js",
+    "docs:check": "node scripts/check-docs.js",
+    "docs:preview": "electron scripts/readme-preview.js",
+    "dist": "node scripts/build-portable.js",
+    "benchmark:extra": "node scripts/performance-extra.js",
+    "benchmark:compare": "node scripts/performance-extra.js --case=compare",
+    "test:edge-photos": "electron scripts/edge-photo-e2e.js",
+    "test:buddy": "node scripts/buddy-e2e.js",
+    "test:buddy-frames": "node scripts/check-buddy-frames.js",
+    "demo:buddy": "node scripts/buddy-showcase.js",
+    "eval:head": "node eval/pet-head/verify.js",
+    "test:photos": "node scripts/photo-e2e.js",
+    "test:carry": "electron scripts/carry-e2e.js",
+    "test:vision": "node --test test/vision.test.js test/vision-service.test.js test/segmentation-metrics.test.js test/creator.test.js test/pet-head.test.js test/buddy.test.js test/photo-project.test.js test/fill.test.js test/face-repair.test.js",
+    "eval:photos": "node eval/pet-cutout/run-eval.js u2netp"
   },
   "build": {
     "appId": "io.github.tidypet",
     "productName": "TidyPet",
     "directories": {
-      "output": "dist"
+      "output": "dist/v0.8.0"
     },
     "extraResources": [
-      { "from": "native/bin/desktop-icons.exe", "to": "desktop-icons.exe" }
+      {
+        "from": "dist/notices/third-party-licenses.txt",
+        "to": "third-party-licenses.txt"
+      },
+      {
+        "from": "native/bin/desktop-icons.exe",
+        "to": "desktop-icons.exe"
+      },
+      {
+        "from": "models",
+        "to": "models",
+        "filter": [
+          "u2netp/**",
+          "pet-head/**",
+          "runtime/**"
+        ]
+      }
     ],
     "files": [
       "src/**/*",
       "assets/**/*",
       "sample/**/*",
       "package.json",
-      "!node_modules/canvas/**"
+      "!node_modules/@tesseract.js-data/*/4.0.0/**",
+      "!node_modules/tesseract.js/dist/**",
+      "!node_modules/tesseract.js-core/*.wasm.js",
+      "!node_modules/pdfjs-dist/**/*.min.mjs",
+      "!node_modules/pdfjs-dist/**/pdf.sandbox.mjs",
+      "!node_modules/pdfjs-dist/{types,web,legacy/web}/**",
+      "!node_modules/pdfjs-dist/**/*.map",
+      "!node_modules/onnxruntime-node/bin/napi-v6/{darwin,linux,win32/arm64}/**",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/x64/{DirectML.dll,dxcompiler.dll}",
+      "!node_modules/onnxruntime-node/{lib,script}/**"
     ],
     "asarUnpack": [
       "node_modules/koffi/**",
+      "node_modules/@napi-rs/**",
       "node_modules/@koromix/**",
       "node_modules/regenerator-runtime/**",
       "node_modules/wasm-feature-detect/**",
@@ -47,7 +109,8 @@
       "node_modules/tesseract.js/**",
       "node_modules/tesseract.js-core/**",
       "node_modules/@tesseract.js-data/**",
-      "sample/**"
+      "sample/**",
+      "node_modules/onnxruntime-node/bin/**"
     ],
     "win": {
       "icon": "assets/icon.png",
@@ -61,15 +124,29 @@
     "npmRebuild": false
   },
   "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "@ffmpeg-installer/win32-x64": "4.1.0",
+    "@ffprobe-installer/win32-x64": "5.1.0",
     "electron": "^45.4.1",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^26.18.0",
+    "github-markdown-css": "5.9.0",
+    "js-yaml": "4.3.2",
+    "marked": "18.4.4"
   },
   "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
     "@tesseract.js-data/chi_sim": "^1.0.0",
     "@tesseract.js-data/eng": "^1.0.0",
     "jszip": "^3.10.2",
     "koffi": "3.5.1",
-    "pdfjs-dist": "^3.11.174",
+    "onnxruntime-node": "1.31.1",
+    "pdfjs-dist": "6.5.438",
     "tesseract.js": "^7.0.0"
+  },
+  "overrides": {
+    "cross-spawn@7": "7.1.1",
+    "minimatch@>=7 <11.0.8": "11.0.22",
+    "semver@7": "7.8.6",
+    "tar@7": "8.2.0"
   }
 }

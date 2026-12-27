@@ -1,0 +1,1638 @@
+{
+  "status": "INVALID",
+  "source": "First 30-minute run before the watch-root fix. Final isolated directory assertion failed (EPERM). Not a healthy idle baseline.",
+  "launch": 1798141207833,
+  "duration": 1800.001,
+  "cpu": 4.978605715219048,
+  "series": [
+    {
+      "s": 0,
+      "cpu": 8.301,
+      "main": 228.383,
+      "renderers": 92.547,
+      "total": 462.953,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 10.006,
+      "cpu": 0.365,
+      "main": 229.84,
+      "renderers": 92.031,
+      "total": 463.27,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 20.018,
+      "cpu": 0.513,
+      "main": 233.914,
+      "renderers": 92.09,
+      "total": 467.551,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 30.027,
+      "cpu": 0.366,
+      "main": 219.5,
+      "renderers": 89.973,
+      "total": 450.836,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 40.041,
+      "cpu": 0.348,
+      "main": 219.836,
+      "renderers": 89.973,
+      "total": 451.117,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 50.052,
+      "cpu": 0.856,
+      "main": 232.188,
+      "renderers": 88.57,
+      "total": 462.082,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 60.062,
+      "cpu": 0.429,
+      "main": 213.93,
+      "renderers": 88.547,
+      "total": 443.785,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 70.064,
+      "cpu": 0.266,
+      "main": 220.102,
+      "renderers": 88.551,
+      "total": 449.961,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 80.066,
+      "cpu": 0.279,
+      "main": 222.141,
+      "renderers": 88.559,
+      "total": 451.988,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 90.077,
+      "cpu": 0.345,
+      "main": 134.109,
+      "renderers": 88.855,
+      "total": 364.238,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 100.09,
+      "cpu": 0.258,
+      "main": 139.402,
+      "renderers": 88.855,
+      "total": 369.539,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 110.102,
+      "cpu": 0.379,
+      "main": 130.07,
+      "renderers": 88.98,
+      "total": 360.473,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 120.11,
+      "cpu": 0.675,
+      "main": 154.371,
+      "renderers": 88.969,
+      "total": 384.742,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 130.121,
+      "cpu": 0.291,
+      "main": 128.043,
+      "renderers": 83,
+      "total": 351.211,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 140.13,
+      "cpu": 0.271,
+      "main": 129.109,
+      "renderers": 83,
+      "total": 352.27,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 150.138,
+      "cpu": 0.377,
+      "main": 145.898,
+      "renderers": 83.691,
+      "total": 369.906,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 160.144,
+      "cpu": 0.394,
+      "main": 127.16,
+      "renderers": 83.445,
+      "total": 350.773,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 170.144,
+      "cpu": 0.391,
+      "main": 126.938,
+      "renderers": 83.445,
+      "total": 350.543,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 180.159,
+      "cpu": 0.444,
+      "main": 143.309,
+      "renderers": 84.277,
+      "total": 368.07,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 190.163,
+      "cpu": 0.383,
+      "main": 127.805,
+      "renderers": 83.887,
+      "total": 351.902,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 200.168,
+      "cpu": 0.304,
+      "main": 128.859,
+      "renderers": 83.887,
+      "total": 352.957,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 210.168,
+      "cpu": 0.411,
+      "main": 142.059,
+      "renderers": 84.238,
+      "total": 366.973,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 220.175,
+      "cpu": 0.397,
+      "main": 127.414,
+      "renderers": 84.281,
+      "total": 352.113,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 230.193,
+      "cpu": 0.435,
+      "main": 137.109,
+      "renderers": 84.289,
+      "total": 361.828,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 240.193,
+      "cpu": 0.316,
+      "main": 138.191,
+      "renderers": 84.289,
+      "total": 362.906,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 250.204,
+      "cpu": 0.487,
+      "main": 139.52,
+      "renderers": 84.973,
+      "total": 365.305,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 260.207,
+      "cpu": 0.344,
+      "main": 126.988,
+      "renderers": 84.582,
+      "total": 352.117,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 270.216,
+      "cpu": 0.316,
+      "main": 126.766,
+      "renderers": 84.582,
+      "total": 351.891,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 280.216,
+      "cpu": 3.647,
+      "main": 129.207,
+      "renderers": 84.582,
+      "total": 354.332,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 290.216,
+      "cpu": 6.252,
+      "main": 131.828,
+      "renderers": 84.887,
+      "total": 357.129,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 300.216,
+      "cpu": 6.074,
+      "main": 133.953,
+      "renderers": 84.887,
+      "total": 359.246,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 310.216,
+      "cpu": 6.096,
+      "main": 128.359,
+      "renderers": 84.852,
+      "total": 353.547,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 320.216,
+      "cpu": 6.508,
+      "main": 133.324,
+      "renderers": 85.16,
+      "total": 358.953,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 330.216,
+      "cpu": 6.127,
+      "main": 128.352,
+      "renderers": 85.008,
+      "total": 353.695,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 340.216,
+      "cpu": 6.129,
+      "main": 130.5,
+      "renderers": 85.008,
+      "total": 355.852,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 350.216,
+      "cpu": 6.195,
+      "main": 132.652,
+      "renderers": 85.012,
+      "total": 358,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 360.216,
+      "cpu": 6.27,
+      "main": 135.781,
+      "renderers": 85.359,
+      "total": 361.484,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 370.216,
+      "cpu": 6.182,
+      "main": 130.008,
+      "renderers": 85.359,
+      "total": 355.691,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 380.216,
+      "cpu": 6.241,
+      "main": 129.801,
+      "renderers": 85.113,
+      "total": 355.242,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 390.216,
+      "cpu": 6.213,
+      "main": 134.289,
+      "renderers": 85.832,
+      "total": 360.559,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 400.216,
+      "cpu": 6.272,
+      "main": 129.793,
+      "renderers": 86.387,
+      "total": 356.859,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 410.216,
+      "cpu": 6.158,
+      "main": 132.18,
+      "renderers": 86.152,
+      "total": 358.859,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 420.216,
+      "cpu": 6.05,
+      "main": 134.293,
+      "renderers": 86.152,
+      "total": 360.965,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 430.216,
+      "cpu": 6.274,
+      "main": 136.219,
+      "renderers": 86.43,
+      "total": 363.051,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 440.216,
+      "cpu": 6.135,
+      "main": 130.395,
+      "renderers": 86.434,
+      "total": 357.223,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 450.217,
+      "cpu": 6.115,
+      "main": 132.59,
+      "renderers": 86.434,
+      "total": 359.418,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 460.217,
+      "cpu": 6.299,
+      "main": 133.008,
+      "renderers": 86.688,
+      "total": 360.23,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 470.217,
+      "cpu": 6.509,
+      "main": 131.09,
+      "renderers": 86.801,
+      "total": 358.406,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 480.217,
+      "cpu": 6.154,
+      "main": 134.039,
+      "renderers": 86.648,
+      "total": 361.078,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 490.217,
+      "cpu": 6.143,
+      "main": 136.207,
+      "renderers": 86.648,
+      "total": 363.238,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 500.217,
+      "cpu": 6.224,
+      "main": 130.402,
+      "renderers": 87.316,
+      "total": 358.258,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 510.217,
+      "cpu": 6.118,
+      "main": 133.508,
+      "renderers": 86.828,
+      "total": 360.809,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 520.217,
+      "cpu": 6.208,
+      "main": 136.055,
+      "renderers": 87.527,
+      "total": 364.102,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 530.217,
+      "cpu": 6.134,
+      "main": 130.277,
+      "renderers": 87.527,
+      "total": 358.316,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 540.217,
+      "cpu": 6.149,
+      "main": 131.141,
+      "renderers": 87.375,
+      "total": 359.039,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 550.217,
+      "cpu": 6.232,
+      "main": 133.117,
+      "renderers": 87.957,
+      "total": 361.668,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 560.217,
+      "cpu": 6.173,
+      "main": 134.844,
+      "renderers": 87.957,
+      "total": 363.395,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 570.217,
+      "cpu": 6.29,
+      "main": 139.801,
+      "renderers": 88.277,
+      "total": 368.813,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 580.217,
+      "cpu": 6.314,
+      "main": 133.32,
+      "renderers": 88.234,
+      "total": 362.082,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 590.217,
+      "cpu": 6.106,
+      "main": 136.336,
+      "renderers": 88.082,
+      "total": 364.824,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 600.217,
+      "cpu": 6.124,
+      "main": 138.469,
+      "renderers": 88.082,
+      "total": 366.957,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 610.217,
+      "cpu": 6.078,
+      "main": 138.469,
+      "renderers": 87.855,
+      "total": 366.723,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 620.217,
+      "cpu": 5.936,
+      "main": 134.668,
+      "renderers": 88.332,
+      "total": 363.188,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 630.338,
+      "cpu": 2.719,
+      "main": 140.336,
+      "renderers": 89.305,
+      "total": 370.105,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 640.337,
+      "cpu": 2.752,
+      "main": 133.41,
+      "renderers": 88.914,
+      "total": 362.516,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 650.337,
+      "cpu": 5.947,
+      "main": 136.402,
+      "renderers": 88.68,
+      "total": 365.273,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 660.337,
+      "cpu": 6.156,
+      "main": 134.219,
+      "renderers": 89.008,
+      "total": 363.559,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 670.337,
+      "cpu": 6.411,
+      "main": 134.887,
+      "renderers": 88.934,
+      "total": 364.016,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 680.337,
+      "cpu": 5.897,
+      "main": 137.668,
+      "renderers": 88.934,
+      "total": 366.797,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 690.337,
+      "cpu": 5.873,
+      "main": 139.816,
+      "renderers": 88.934,
+      "total": 368.938,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 700.337,
+      "cpu": 6.333,
+      "main": 133.793,
+      "renderers": 89.363,
+      "total": 363.352,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 710.337,
+      "cpu": 5.685,
+      "main": 135.973,
+      "renderers": 89.363,
+      "total": 365.523,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 720.337,
+      "cpu": 6.414,
+      "main": 132.934,
+      "renderers": 89.824,
+      "total": 363.078,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 730.337,
+      "cpu": 6.112,
+      "main": 134.457,
+      "renderers": 89.668,
+      "total": 364.305,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 740.337,
+      "cpu": 6.121,
+      "main": 136.379,
+      "renderers": 90.332,
+      "total": 367.055,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 750.337,
+      "cpu": 6.091,
+      "main": 139.387,
+      "renderers": 90.09,
+      "total": 369.664,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 760.337,
+      "cpu": 6.127,
+      "main": 133.574,
+      "renderers": 90.09,
+      "total": 363.852,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 770.337,
+      "cpu": 6.324,
+      "main": 135.344,
+      "renderers": 90.887,
+      "total": 366.691,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 780.337,
+      "cpu": 6.105,
+      "main": 137.449,
+      "renderers": 90.508,
+      "total": 368.145,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 790.337,
+      "cpu": 6.148,
+      "main": 133.008,
+      "renderers": 90.508,
+      "total": 363.703,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 800.337,
+      "cpu": 6.11,
+      "main": 134.727,
+      "renderers": 90.508,
+      "total": 365.422,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 810.337,
+      "cpu": 6.58,
+      "main": 139.309,
+      "renderers": 90.934,
+      "total": 370.563,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 820.337,
+      "cpu": 6.114,
+      "main": 133.496,
+      "renderers": 90.781,
+      "total": 364.465,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 830.337,
+      "cpu": 6.13,
+      "main": 135.863,
+      "renderers": 90.66,
+      "total": 366.715,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 840.337,
+      "cpu": 6.206,
+      "main": 138.859,
+      "renderers": 91.293,
+      "total": 370.348,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 850.337,
+      "cpu": 6.046,
+      "main": 133.063,
+      "renderers": 91.293,
+      "total": 364.543,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 860.337,
+      "cpu": 6.287,
+      "main": 134.996,
+      "renderers": 92.16,
+      "total": 367.617,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 870.337,
+      "cpu": 6.088,
+      "main": 137.164,
+      "renderers": 91.789,
+      "total": 369.141,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 880.337,
+      "cpu": 6.065,
+      "main": 140.258,
+      "renderers": 91.789,
+      "total": 372.242,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 890.337,
+      "cpu": 6.46,
+      "main": 136.938,
+      "renderers": 91.883,
+      "total": 369.023,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 900.337,
+      "cpu": 6.154,
+      "main": 138.66,
+      "renderers": 92.02,
+      "total": 370.867,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 910.337,
+      "cpu": 6.156,
+      "main": 133.051,
+      "renderers": 92.688,
+      "total": 366.082,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 920.336,
+      "cpu": 6.142,
+      "main": 135.629,
+      "renderers": 92.449,
+      "total": 368.273,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 930.337,
+      "cpu": 6.076,
+      "main": 137.777,
+      "renderers": 92.449,
+      "total": 370.414,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 940.527,
+      "cpu": 6.001,
+      "main": 140.133,
+      "renderers": 92.789,
+      "total": 373.25,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 950.802,
+      "cpu": 2.628,
+      "main": 140.238,
+      "renderers": 92.82,
+      "total": 373.262,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 960.802,
+      "cpu": 3.854,
+      "main": 141.988,
+      "renderers": 92.824,
+      "total": 375.016,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 970.802,
+      "cpu": 6.136,
+      "main": 148.227,
+      "renderers": 93.227,
+      "total": 381.766,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 980.801,
+      "cpu": 6.078,
+      "main": 142,
+      "renderers": 93.395,
+      "total": 375.598,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 990.802,
+      "cpu": 6.04,
+      "main": 144.172,
+      "renderers": 93.406,
+      "total": 377.77,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1000.802,
+      "cpu": 6.111,
+      "main": 140.273,
+      "renderers": 93.406,
+      "total": 373.887,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1010.802,
+      "cpu": 6.277,
+      "main": 141.801,
+      "renderers": 94.008,
+      "total": 376.059,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1020.802,
+      "cpu": 6.131,
+      "main": 144.41,
+      "renderers": 94.012,
+      "total": 378.707,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1030.802,
+      "cpu": 6.123,
+      "main": 140.391,
+      "renderers": 92.957,
+      "total": 373.645,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1040.802,
+      "cpu": 6.268,
+      "main": 139.922,
+      "renderers": 92.98,
+      "total": 372.879,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1050.802,
+      "cpu": 6.19,
+      "main": 141.457,
+      "renderers": 92.98,
+      "total": 374.395,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1060.802,
+      "cpu": 6.189,
+      "main": 144.465,
+      "renderers": 92.98,
+      "total": 377.422,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1070.802,
+      "cpu": 6.378,
+      "main": 139.957,
+      "renderers": 93.141,
+      "total": 373.082,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1080.802,
+      "cpu": 6.246,
+      "main": 142.98,
+      "renderers": 93.465,
+      "total": 376.422,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1090.802,
+      "cpu": 6.171,
+      "main": 145.148,
+      "renderers": 93.465,
+      "total": 378.578,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1100.802,
+      "cpu": 6.044,
+      "main": 140.191,
+      "renderers": 93.465,
+      "total": 373.633,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1110.802,
+      "cpu": 6.231,
+      "main": 142.184,
+      "renderers": 94.164,
+      "total": 376.453,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1120.802,
+      "cpu": 6.082,
+      "main": 144.5,
+      "renderers": 93.922,
+      "total": 378.383,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1130.872,
+      "cpu": 3.826,
+      "main": 140.184,
+      "renderers": 93.16,
+      "total": 363.883,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1140.871,
+      "cpu": 2.343,
+      "main": 145.168,
+      "renderers": 93.785,
+      "total": 369.52,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1150.871,
+      "cpu": 6.222,
+      "main": 142.387,
+      "renderers": 89.438,
+      "total": 362.375,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1160.871,
+      "cpu": 6.311,
+      "main": 143.734,
+      "renderers": 90.445,
+      "total": 365.008,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1170.871,
+      "cpu": 6.15,
+      "main": 145.859,
+      "renderers": 90.059,
+      "total": 366.469,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1180.871,
+      "cpu": 6.147,
+      "main": 140.902,
+      "renderers": 90.059,
+      "total": 361.5,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1190.871,
+      "cpu": 6.182,
+      "main": 140.691,
+      "renderers": 89.609,
+      "total": 360.836,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1200.871,
+      "cpu": 6.036,
+      "main": 145.207,
+      "renderers": 90.285,
+      "total": 366.137,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1210.871,
+      "cpu": 3.952,
+      "main": 140.25,
+      "renderers": 90.285,
+      "total": 361.18,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1220.871,
+      "cpu": 2.337,
+      "main": 140.031,
+      "renderers": 90.469,
+      "total": 361.293,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1230.871,
+      "cpu": 6.404,
+      "main": 140.922,
+      "renderers": 90.445,
+      "total": 362.008,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1240.871,
+      "cpu": 6.156,
+      "main": 143.93,
+      "renderers": 90.289,
+      "total": 364.75,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1250.871,
+      "cpu": 6.238,
+      "main": 145.863,
+      "renderers": 90.539,
+      "total": 366.941,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1260.87,
+      "cpu": 6.177,
+      "main": 140.051,
+      "renderers": 90.539,
+      "total": 361.121,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1270.871,
+      "cpu": 6.157,
+      "main": 143.074,
+      "renderers": 90.539,
+      "total": 364.152,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1280.882,
+      "cpu": 5.308,
+      "main": 140.02,
+      "renderers": 90.707,
+      "total": 361.402,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1290.882,
+      "cpu": 2.993,
+      "main": 147.563,
+      "renderers": 90.555,
+      "total": 368.66,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1300.882,
+      "cpu": 3.709,
+      "main": 140.051,
+      "renderers": 90.555,
+      "total": 361.148,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1310.882,
+      "cpu": 6.101,
+      "main": 142.211,
+      "renderers": 90.059,
+      "total": 362.801,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1320.882,
+      "cpu": 6.07,
+      "main": 144.145,
+      "renderers": 90.613,
+      "total": 365.289,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1330.882,
+      "cpu": 6.092,
+      "main": 140.051,
+      "renderers": 90.613,
+      "total": 361.203,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1340.882,
+      "cpu": 6.308,
+      "main": 141.18,
+      "renderers": 91.363,
+      "total": 363.465,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1350.882,
+      "cpu": 6.105,
+      "main": 143.305,
+      "renderers": 90.977,
+      "total": 364.926,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1360.882,
+      "cpu": 6.082,
+      "main": 146.391,
+      "renderers": 90.977,
+      "total": 368.191,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1370.882,
+      "cpu": 5.959,
+      "main": 146.223,
+      "renderers": 91.336,
+      "total": 368.504,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1380.882,
+      "cpu": 6.044,
+      "main": 140.371,
+      "renderers": 91.094,
+      "total": 362.168,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1390.882,
+      "cpu": 6.188,
+      "main": 143.152,
+      "renderers": 91.098,
+      "total": 364.969,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1400.882,
+      "cpu": 6.24,
+      "main": 141.234,
+      "renderers": 91.078,
+      "total": 363.016,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1410.882,
+      "cpu": 6.228,
+      "main": 145.102,
+      "renderers": 91.188,
+      "total": 367.113,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1420.882,
+      "cpu": 6.235,
+      "main": 145.129,
+      "renderers": 91.285,
+      "total": 367.125,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1430.882,
+      "cpu": 6.135,
+      "main": 140.172,
+      "renderers": 91.289,
+      "total": 362.164,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1440.882,
+      "cpu": 6.119,
+      "main": 139.734,
+      "renderers": 92.016,
+      "total": 362.84,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1450.882,
+      "cpu": 3.996,
+      "main": 140.832,
+      "renderers": 91.625,
+      "total": 363.277,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1460.893,
+      "cpu": 1.288,
+      "main": 141,
+      "renderers": 91.625,
+      "total": 363.453,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1470.892,
+      "cpu": 5.832,
+      "main": 140.172,
+      "renderers": 91.328,
+      "total": 362.328,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1480.892,
+      "cpu": 5.84,
+      "main": 145.348,
+      "renderers": 91.844,
+      "total": 368.098,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1490.892,
+      "cpu": 6.077,
+      "main": 147.328,
+      "renderers": 92.277,
+      "total": 370.668,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1500.892,
+      "cpu": 6.074,
+      "main": 141.961,
+      "renderers": 92.199,
+      "total": 365.203,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1510.892,
+      "cpu": 6.226,
+      "main": 145.438,
+      "renderers": 92.078,
+      "total": 368.41,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1520.892,
+      "cpu": 5.57,
+      "main": 140.219,
+      "renderers": 91.922,
+      "total": 362.914,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1530.893,
+      "cpu": 5.901,
+      "main": 143.227,
+      "renderers": 91.641,
+      "total": 365.645,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1540.892,
+      "cpu": 5.46,
+      "main": 141.738,
+      "renderers": 92.184,
+      "total": 364.695,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1550.892,
+      "cpu": 4.944,
+      "main": 143.906,
+      "renderers": 92.184,
+      "total": 366.863,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1560.892,
+      "cpu": 5.368,
+      "main": 143.672,
+      "renderers": 92.625,
+      "total": 367.227,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1570.894,
+      "cpu": 5.303,
+      "main": 146.773,
+      "renderers": 92.375,
+      "total": 369.93,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1580.893,
+      "cpu": 5.276,
+      "main": 140.82,
+      "renderers": 92.375,
+      "total": 363.969,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1590.893,
+      "cpu": 5.88,
+      "main": 142.336,
+      "renderers": 92.379,
+      "total": 365.504,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1600.893,
+      "cpu": 5.622,
+      "main": 140.195,
+      "renderers": 92.398,
+      "total": 363.367,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1610.893,
+      "cpu": 6.057,
+      "main": 141.934,
+      "renderers": 92.402,
+      "total": 365.109,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1620.893,
+      "cpu": 6.083,
+      "main": 144.941,
+      "renderers": 92.402,
+      "total": 368.125,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1630.893,
+      "cpu": 5.516,
+      "main": 146.008,
+      "renderers": 92.637,
+      "total": 369.426,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1640.893,
+      "cpu": 5.994,
+      "main": 140.211,
+      "renderers": 92.637,
+      "total": 363.621,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1650.893,
+      "cpu": 6.072,
+      "main": 142.359,
+      "renderers": 92.637,
+      "total": 365.77,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1660.893,
+      "cpu": 6.479,
+      "main": 142.336,
+      "renderers": 92.602,
+      "total": 365.727,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1670.893,
+      "cpu": 6.142,
+      "main": 140.203,
+      "renderers": 92.598,
+      "total": 363.574,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1680.893,
+      "cpu": 6.119,
+      "main": 141.988,
+      "renderers": 92.598,
+      "total": 365.359,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1690.893,
+      "cpu": 6.133,
+      "main": 142.41,
+      "renderers": 92.289,
+      "total": 365.473,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1700.893,
+      "cpu": 6.183,
+      "main": 140.262,
+      "renderers": 92.848,
+      "total": 363.891,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1710.893,
+      "cpu": 6.102,
+      "main": 141.375,
+      "renderers": 92.848,
+      "total": 364.996,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1720.893,
+      "cpu": 6.47,
+      "main": 142.68,
+      "renderers": 92.832,
+      "total": 366.301,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1730.893,
+      "cpu": 4.085,
+      "main": 142.66,
+      "renderers": 92.824,
+      "total": 366.254,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1741.186,
+      "cpu": 1.279,
+      "main": 149.844,
+      "renderers": 92.824,
+      "total": 373.441,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1751.186,
+      "cpu": 5.178,
+      "main": 142.023,
+      "renderers": 92.824,
+      "total": 365.621,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1761.186,
+      "cpu": 5.959,
+      "main": 142.234,
+      "renderers": 93.309,
+      "total": 366.465,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1771.186,
+      "cpu": 5.71,
+      "main": 145.254,
+      "renderers": 93.07,
+      "total": 369.094,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1781.186,
+      "cpu": 5.837,
+      "main": 140.266,
+      "renderers": 93.07,
+      "total": 364.105,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1791.186,
+      "cpu": 6.197,
+      "main": 140.492,
+      "renderers": 93.281,
+      "total": 364.555,
+      "processes": 4,
+      "windows": 1
+    },
+    {
+      "s": 1800.001,
+      "cpu": 5.976,
+      "main": 140.449,
+      "renderers": 93.285,
+      "total": 364.504,
+      "processes": 4,
+      "windows": 1
+    }
+  ]
+}

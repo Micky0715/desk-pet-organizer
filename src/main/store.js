@@ -55,12 +55,16 @@ class Store {
     let desktop = workspace(d.desktop, prior);
     if (prior.scanDir && !samePath(prior.scanDir, d.desktop)) {
       // Retain old custom sources (and a redirected desktop's outstanding tasks).
-      if (prior.customScanDir || prior.pending?.length) {
+      if (prior.customScanDir || prior.pending?.length || prior.preferences || prior.dictionary) {
         const id = 'folder-' + randomUUID();
         folders[id] = workspace(prior.scanDir, prior);
         if (prior.customScanDir) lastReal = id;
       }
       desktop = workspace(d.desktop, prior.customScanDir ? {} : { ...prior, pending: [], setupDone: false });
+      // A redirected desktop is a new preference/observation boundary.
+      delete desktop.preferences;
+      delete desktop.dictionary;
+      delete desktop.reminders;
       if (!prior.customScanDir && samePath(prior.targetRoot, defaultRoot(prior.scanDir))) {
         desktop.targetRoot = defaultRoot(d.desktop);
       }

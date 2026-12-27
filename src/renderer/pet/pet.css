@@ -100,17 +100,6 @@ html, body {
   -webkit-user-drag: none;
   filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .12));
 }
-#shadow {
-  position: absolute;
-  left: 22%;
-  right: 22%;
-  bottom: -4px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, .16);
-  z-index: -1;
-  transform-origin: center;
-}
 #badge {
   position: absolute;
   right: 6px;
@@ -130,64 +119,22 @@ html, body {
   animation: pop .2s ease-out;
 }
 
-/* idle: breathing */
-#stage[data-state="idle"] #pet { animation: breathe 3.2s ease-in-out infinite; }
-#stage[data-state="idle"] #shadow { animation: shadowBreathe 3.2s ease-in-out infinite; }
-@keyframes breathe {
-  0%, 100% { transform: scale(1, 1); }
-  50% { transform: scale(1.035, .965); }
-}
-@keyframes shadowBreathe { 50% { transform: scaleX(1.06); } }
 
-/* working: hopping */
-#stage[data-state="working"] #pet { animation: hop .55s cubic-bezier(.3, .7, .4, 1) infinite; }
-#stage[data-state="working"] #shadow { animation: shadowHop .55s cubic-bezier(.3, .7, .4, 1) infinite; }
-@keyframes hop {
-  0%, 100% { transform: translateY(0) scale(1.06, .94); }
-  15% { transform: translateY(0) scale(.96, 1.04); }
-  50% { transform: translateY(-16px) scale(1, 1); }
-  85% { transform: translateY(0) scale(1.04, .96); }
+#actor{
+  position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
+  width:220px; height:212px; pointer-events:none;
 }
-@keyframes shadowHop { 50% { transform: scaleX(.75); opacity: .6; } }
+#stage[data-rig] #pet{opacity:0;pointer-events:none}
+#bubble {
+  z-index:2;box-sizing:border-box;max-height:80px;cursor:pointer;
+  border:1.5px solid #baac9b;box-shadow:0 3px 10px #33221420;
+  text-align:center;line-height:1.4;text-wrap:balance;word-break:normal;overflow-wrap:anywhere;
+}
+#bubble::after{display:none}
+#suggestion:not([hidden]){display:flex;justify-content:center;gap:8px;margin-top:5px}
+#suggestion button{border:0;border-radius:8px;padding:4px 10px;background:#f4ede2;color:#5c5043;font:inherit;font-size:12px;cursor:pointer}
+#suggestion #check {background:#28664f;color:white}
+#stage[data-state=error] #bubble{border-color:#b65742}
+#stage[data-behavior=SUCCESS] #bubble{border-color:#589e7b}
 
-/* confirm: head tilt, waiting for the user */
-#stage[data-state="confirm"] #pet { animation: tilt 1.6s ease-in-out infinite; }
-@keyframes tilt {
-  0%, 100% { transform: rotate(0); }
-  20% { transform: rotate(-6deg); }
-  40% { transform: rotate(5deg); }
-  60% { transform: rotate(0); }
-}
-
-/* done: happy jump + sparkles */
-#stage[data-state="done"] #pet { animation: joy 1s ease-out 2, breathe 3.2s ease-in-out 2s infinite; }
-@keyframes joy {
-  0% { transform: translateY(0) scale(1.08, .92); }
-  30% { transform: translateY(-26px) scale(.95, 1.06) rotate(-4deg); }
-  55% { transform: translateY(0) scale(1.08, .92); }
-  70% { transform: translateY(-10px) rotate(3deg); }
-  100% { transform: translateY(0) scale(1); }
-}
-#sparkles i {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  background: #ffd25a;
-  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-  opacity: 0;
-}
-#stage[data-state="done"] #sparkles i { animation: spark 1.1s ease-out 2; }
-#sparkles i:nth-child(1) { left: 8%; top: 30%; animation-delay: 0s; }
-#sparkles i:nth-child(2) { left: 82%; top: 22%; animation-delay: .15s; background: #7cc6ff; }
-#sparkles i:nth-child(3) { left: 50%; top: 0; animation-delay: .3s; }
-#sparkles i:nth-child(4) { left: 20%; top: 6%; animation-delay: .45s; background: #ff9db0; }
-#sparkles i:nth-child(5) { left: 74%; top: 52%; animation-delay: .2s; background: #9be08c; }
-@keyframes spark {
-  0% { opacity: 0; transform: scale(.2) translateY(6px); }
-  30% { opacity: 1; transform: scale(1.3) translateY(-4px); }
-  100% { opacity: 0; transform: scale(.6) translateY(-18px) rotate(90deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #pet, #shadow, #sparkles i { animation: none !important; }
-}
+[data-still=true] #bubble,[data-still=true] #badge{animation:none;transition:none}

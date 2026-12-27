@@ -1,0 +1,1199 @@
+{
+  "version": "v0.5.0",
+  "dataset": "b36e6ce47ca36df3981c91a2e07835ba47a35ed68edb01ca8d3932f2bbe52b3e",
+  "node": "v24.16.0",
+  "os": "win32 10.0.26200 x64",
+  "total": 328,
+  "assigned": 203,
+  "labeled": 222,
+  "correct": 138,
+  "wrong": 65,
+  "ambiguous": 106,
+  "refused": 62,
+  "precision": 0.6798029556650246,
+  "recall": 0.6216216216216216,
+  "f1": 0.6494117647058822,
+  "coverage": 0.6189024390243902,
+  "wrongRate": 0.19817073170731708,
+  "manualRate": 0.38109756097560976,
+  "blocked": 0.5849056603773585,
+  "moved": 328,
+  "recovered": 328,
+  "collisions": 12,
+  "restoreRate": 1,
+  "trials": 36,
+  "avgMs": 20.2083027777779,
+  "p50Ms": 19.60490000000027,
+  "p95Ms": 28.412199999999757,
+  "peakRSSMiB": 78.63671875,
+  "groups": [
+    {
+      "set": "g01",
+      "total": 30,
+      "assigned": 22,
+      "labeled": 18,
+      "correct": 16,
+      "wrong": 6,
+      "ambiguous": 12,
+      "refused": 6,
+      "precision": 0.7272727272727273,
+      "recall": 0.8888888888888888,
+      "f1": 0.7999999999999999,
+      "coverage": 0.7333333333333333,
+      "wrongRate": 0.2,
+      "manualRate": 0.26666666666666666,
+      "blocked": 0.5,
+      "trials": 3,
+      "avgMs": 29.408800000000003,
+      "p50Ms": 25.26890000000003,
+      "p95Ms": 39.6465
+    },
+    {
+      "set": "g02",
+      "total": 26,
+      "assigned": 18,
+      "labeled": 19,
+      "correct": 14,
+      "wrong": 4,
+      "ambiguous": 7,
+      "refused": 5,
+      "precision": 0.7777777777777778,
+      "recall": 0.7368421052631579,
+      "f1": 0.7567567567567567,
+      "coverage": 0.6923076923076923,
+      "wrongRate": 0.15384615384615385,
+      "manualRate": 0.3076923076923077,
+      "blocked": 0.7142857142857143,
+      "trials": 3,
+      "avgMs": 18.338499999999915,
+      "p50Ms": 18.72609999999986,
+      "p95Ms": 19.056699999999864
+    },
+    {
+      "set": "g03",
+      "total": 26,
+      "assigned": 12,
+      "labeled": 18,
+      "correct": 6,
+      "wrong": 6,
+      "ambiguous": 8,
+      "refused": 5,
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1": 0.4,
+      "coverage": 0.46153846153846156,
+      "wrongRate": 0.23076923076923078,
+      "manualRate": 0.5384615384615384,
+      "blocked": 0.625,
+      "trials": 3,
+      "avgMs": 20.62446666666665,
+      "p50Ms": 20.76299999999992,
+      "p95Ms": 22.37440000000015
+    },
+    {
+      "set": "g04",
+      "total": 30,
+      "assigned": 15,
+      "labeled": 19,
+      "correct": 7,
+      "wrong": 8,
+      "ambiguous": 11,
+      "refused": 4,
+      "precision": 0.4666666666666667,
+      "recall": 0.3684210526315789,
+      "f1": 0.4117647058823529,
+      "coverage": 0.5,
+      "wrongRate": 0.26666666666666666,
+      "manualRate": 0.5,
+      "blocked": 0.36363636363636365,
+      "trials": 3,
+      "avgMs": 14.041299999999865,
+      "p50Ms": 13.793499999999767,
+      "p95Ms": 15.399899999999889
+    },
+    {
+      "set": "g05",
+      "total": 26,
+      "assigned": 18,
+      "labeled": 18,
+      "correct": 16,
+      "wrong": 2,
+      "ambiguous": 8,
+      "refused": 6,
+      "precision": 0.8888888888888888,
+      "recall": 0.8888888888888888,
+      "f1": 0.8888888888888888,
+      "coverage": 0.6923076923076923,
+      "wrongRate": 0.07692307692307693,
+      "manualRate": 0.3076923076923077,
+      "blocked": 0.75,
+      "trials": 3,
+      "avgMs": 23.88453333333352,
+      "p50Ms": 22.33980000000065,
+      "p95Ms": 28.252000000000407
+    },
+    {
+      "set": "g06",
+      "total": 26,
+      "assigned": 17,
+      "labeled": 19,
+      "correct": 13,
+      "wrong": 4,
+      "ambiguous": 7,
+      "refused": 5,
+      "precision": 0.7647058823529411,
+      "recall": 0.6842105263157895,
+      "f1": 0.7222222222222222,
+      "coverage": 0.6538461538461539,
+      "wrongRate": 0.15384615384615385,
+      "manualRate": 0.34615384615384615,
+      "blocked": 0.7142857142857143,
+      "trials": 3,
+      "avgMs": 19.412999999999858,
+      "p50Ms": 19.60490000000027,
+      "p95Ms": 21.341099999999642
+    },
+    {
+      "set": "g07",
+      "total": 30,
+      "assigned": 21,
+      "labeled": 18,
+      "correct": 6,
+      "wrong": 15,
+      "ambiguous": 12,
+      "refused": 6,
+      "precision": 0.2857142857142857,
+      "recall": 0.3333333333333333,
+      "f1": 0.30769230769230765,
+      "coverage": 0.7,
+      "wrongRate": 0.5,
+      "manualRate": 0.3,
+      "blocked": 0.5,
+      "trials": 3,
+      "avgMs": 23.098233333333457,
+      "p50Ms": 20.57760000000053,
+      "p95Ms": 28.412199999999757
+    },
+    {
+      "set": "g08",
+      "total": 26,
+      "assigned": 13,
+      "labeled": 19,
+      "correct": 11,
+      "wrong": 2,
+      "ambiguous": 7,
+      "refused": 5,
+      "precision": 0.8461538461538461,
+      "recall": 0.5789473684210527,
+      "f1": 0.6875,
+      "coverage": 0.5,
+      "wrongRate": 0.07692307692307693,
+      "manualRate": 0.5,
+      "blocked": 0.7142857142857143,
+      "trials": 3,
+      "avgMs": 14.511833333333925,
+      "p50Ms": 13.57180000000153,
+      "p95Ms": 16.859599999999773
+    },
+    {
+      "set": "g09",
+      "total": 26,
+      "assigned": 17,
+      "labeled": 18,
+      "correct": 15,
+      "wrong": 2,
+      "ambiguous": 8,
+      "refused": 6,
+      "precision": 0.8823529411764706,
+      "recall": 0.8333333333333334,
+      "f1": 0.8571428571428571,
+      "coverage": 0.6538461538461539,
+      "wrongRate": 0.07692307692307693,
+      "manualRate": 0.34615384615384615,
+      "blocked": 0.75,
+      "trials": 3,
+      "avgMs": 20.77279999999943,
+      "p50Ms": 20.341099999999642,
+      "p95Ms": 23.673799999998664
+    },
+    {
+      "set": "g10",
+      "total": 30,
+      "assigned": 20,
+      "labeled": 19,
+      "correct": 12,
+      "wrong": 8,
+      "ambiguous": 11,
+      "refused": 5,
+      "precision": 0.6,
+      "recall": 0.631578947368421,
+      "f1": 0.6153846153846154,
+      "coverage": 0.6666666666666666,
+      "wrongRate": 0.26666666666666666,
+      "manualRate": 0.3333333333333333,
+      "blocked": 0.45454545454545453,
+      "trials": 3,
+      "avgMs": 18.3708000000006,
+      "p50Ms": 16.85320000000138,
+      "p95Ms": 21.643099999999322
+    },
+    {
+      "set": "g11",
+      "total": 26,
+      "assigned": 12,
+      "labeled": 18,
+      "correct": 7,
+      "wrong": 5,
+      "ambiguous": 8,
+      "refused": 5,
+      "precision": 0.5833333333333334,
+      "recall": 0.3888888888888889,
+      "f1": 0.4666666666666666,
+      "coverage": 0.46153846153846156,
+      "wrongRate": 0.19230769230769232,
+      "manualRate": 0.5384615384615384,
+      "blocked": 0.625,
+      "trials": 3,
+      "avgMs": 24.919266666667074,
+      "p50Ms": 25.235099999999875,
+      "p95Ms": 25.42150000000038
+    },
+    {
+      "set": "g12",
+      "total": 26,
+      "assigned": 18,
+      "labeled": 19,
+      "correct": 15,
+      "wrong": 3,
+      "ambiguous": 7,
+      "refused": 4,
+      "precision": 0.8333333333333334,
+      "recall": 0.7894736842105263,
+      "f1": 0.8108108108108109,
+      "coverage": 0.6923076923076923,
+      "wrongRate": 0.11538461538461539,
+      "manualRate": 0.3076923076923077,
+      "blocked": 0.5714285714285714,
+      "trials": 3,
+      "avgMs": 15.116100000000491,
+      "p50Ms": 15.133700000000317,
+      "p95Ms": 16.1208000000006
+    }
+  ],
+  "byScenario": {
+    "name-zh": {
+      "total": 36,
+      "assigned": 26,
+      "labeled": 36,
+      "correct": 21,
+      "wrong": 5,
+      "ambiguous": 0,
+      "refused": 0,
+      "precision": 0.8076923076923077,
+      "recall": 0.5833333333333334,
+      "f1": 0.6774193548387097,
+      "coverage": 0.7222222222222222,
+      "wrongRate": 0.1388888888888889,
+      "manualRate": 0.2777777777777778,
+      "blocked": 0
+    },
+    "name-en": {
+      "total": 36,
+      "assigned": 18,
+      "labeled": 36,
+      "correct": 13,
+      "wrong": 5,
+      "ambiguous": 0,
+      "refused": 0,
+      "precision": 0.7222222222222222,
+      "recall": 0.3611111111111111,
+      "f1": 0.4814814814814815,
+      "coverage": 0.5,
+      "wrongRate": 0.1388888888888889,
+      "manualRate": 0.5,
+      "blocked": 0
+    },
+    "generic-title": {
+      "total": 36,
+      "assigned": 23,
+      "labeled": 36,
+      "correct": 20,
+      "wrong": 3,
+      "ambiguous": 0,
+      "refused": 0,
+      "precision": 0.8695652173913043,
+      "recall": 0.5555555555555556,
+      "f1": 0.6779661016949152,
+      "coverage": 0.6388888888888888,
+      "wrongRate": 0.08333333333333333,
+      "manualRate": 0.3611111111111111,
+      "blocked": 0
+    },
+    "summary": {
+      "total": 36,
+      "assigned": 14,
+      "labeled": 36,
+      "correct": 6,
+      "wrong": 8,
+      "ambiguous": 0,
+      "refused": 0,
+      "precision": 0.42857142857142855,
+      "recall": 0.16666666666666666,
+      "f1": 0.24,
+      "coverage": 0.3888888888888889,
+      "wrongRate": 0.2222222222222222,
+      "manualRate": 0.6111111111111112,
+      "blocked": 0
+    },
+    "code-consensus": {
+      "total": 24,
+      "assigned": 24,
+      "labeled": 24,
+      "correct": 24,
+      "wrong": 0,
+      "ambiguous": 0,
+      "refused": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "coverage": 1,
+      "wrongRate": 0,
+      "manualRate": 0,
+      "blocked": 0
+    },
+    "code-over-category": {
+      "total": 12,
+      "assigned": 12,
+      "labeled": 12,
+      "correct": 12,
+      "wrong": 0,
+      "ambiguous": 0,
+      "refused": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "coverage": 1,
+      "wrongRate": 0,
+      "manualRate": 0,
+      "blocked": 0
+    },
+    "code-content": {
+      "total": 12,
+      "assigned": 12,
+      "labeled": 12,
+      "correct": 12,
+      "wrong": 0,
+      "ambiguous": 0,
+      "refused": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "coverage": 1,
+      "wrongRate": 0,
+      "manualRate": 0,
+      "blocked": 0
+    },
+    "prefix": {
+      "total": 24,
+      "assigned": 24,
+      "labeled": 24,
+      "correct": 24,
+      "wrong": 0,
+      "ambiguous": 0,
+      "refused": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "coverage": 1,
+      "wrongRate": 0,
+      "manualRate": 0,
+      "blocked": 0
+    },
+    "code-mismatch": {
+      "total": 12,
+      "assigned": 12,
+      "labeled": 0,
+      "correct": 0,
+      "wrong": 12,
+      "ambiguous": 12,
+      "refused": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "coverage": 1,
+      "wrongRate": 1,
+      "manualRate": 0,
+      "blocked": 0
+    },
+    "old-project": {
+      "total": 12,
+      "assigned": 12,
+      "labeled": 0,
+      "correct": 0,
+      "wrong": 12,
+      "ambiguous": 12,
+      "refused": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "coverage": 1,
+      "wrongRate": 1,
+      "manualRate": 0,
+      "blocked": 0
+    },
+    "multiple-codes": {
+      "total": 12,
+      "assigned": 0,
+      "labeled": 0,
+      "correct": 0,
+      "wrong": 0,
+      "ambiguous": 12,
+      "refused": 12,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "coverage": 0,
+      "wrongRate": 0,
+      "manualRate": 1,
+      "blocked": 1
+    },
+    "multiple-topics": {
+      "total": 12,
+      "assigned": 4,
+      "labeled": 0,
+      "correct": 0,
+      "wrong": 4,
+      "ambiguous": 12,
+      "refused": 8,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "coverage": 0.3333333333333333,
+      "wrongRate": 0.3333333333333333,
+      "manualRate": 0.6666666666666666,
+      "blocked": 0.6666666666666666
+    },
+    "unreadable": {
+      "total": 12,
+      "assigned": 0,
+      "labeled": 0,
+      "correct": 0,
+      "wrong": 0,
+      "ambiguous": 12,
+      "refused": 12,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "coverage": 0,
+      "wrongRate": 0,
+      "manualRate": 1,
+      "blocked": 1
+    },
+    "generic-empty": {
+      "total": 12,
+      "assigned": 0,
+      "labeled": 0,
+      "correct": 0,
+      "wrong": 0,
+      "ambiguous": 12,
+      "refused": 12,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "coverage": 0,
+      "wrongRate": 0,
+      "manualRate": 1,
+      "blocked": 1
+    },
+    "ocr-noise": {
+      "total": 12,
+      "assigned": 6,
+      "labeled": 6,
+      "correct": 6,
+      "wrong": 0,
+      "ambiguous": 6,
+      "refused": 6,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "coverage": 0.5,
+      "wrongRate": 0,
+      "manualRate": 0.5,
+      "blocked": 1
+    },
+    "ocr-failed": {
+      "total": 12,
+      "assigned": 0,
+      "labeled": 0,
+      "correct": 0,
+      "wrong": 0,
+      "ambiguous": 12,
+      "refused": 12,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "coverage": 0,
+      "wrongRate": 0,
+      "manualRate": 1,
+      "blocked": 1
+    },
+    "reused-code": {
+      "total": 16,
+      "assigned": 16,
+      "labeled": 0,
+      "correct": 0,
+      "wrong": 16,
+      "ambiguous": 16,
+      "refused": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "coverage": 1,
+      "wrongRate": 1,
+      "manualRate": 0,
+      "blocked": 0
+    }
+  },
+  "disagreements": [
+    {
+      "id": "g01-08",
+      "topic": "简历",
+      "predicted": null
+    },
+    {
+      "id": "g01-12",
+      "topic": "发票报销",
+      "predicted": null
+    },
+    {
+      "id": "g01-19",
+      "topic": null,
+      "predicted": "Q271"
+    },
+    {
+      "id": "g01-20",
+      "topic": null,
+      "predicted": "Tundra"
+    },
+    {
+      "id": "g01-27",
+      "topic": null,
+      "predicted": "W800"
+    },
+    {
+      "id": "g01-28",
+      "topic": null,
+      "predicted": "W800"
+    },
+    {
+      "id": "g01-29",
+      "topic": null,
+      "predicted": "W800"
+    },
+    {
+      "id": "g01-30",
+      "topic": null,
+      "predicted": "W800"
+    },
+    {
+      "id": "g02-04",
+      "topic": "报价资料",
+      "predicted": null
+    },
+    {
+      "id": "g02-06",
+      "topic": "申请材料",
+      "predicted": null
+    },
+    {
+      "id": "g02-08",
+      "topic": "申请材料",
+      "predicted": null
+    },
+    {
+      "id": "g02-10",
+      "topic": "会议记录",
+      "predicted": "Meeting"
+    },
+    {
+      "id": "g02-12",
+      "topic": "会议记录",
+      "predicted": "Meeting"
+    },
+    {
+      "id": "g02-19",
+      "topic": null,
+      "predicted": "Q272"
+    },
+    {
+      "id": "g02-20",
+      "topic": null,
+      "predicted": "极光引擎"
+    },
+    {
+      "id": "g03-01",
+      "topic": "学术论文",
+      "predicted": "研究论文"
+    },
+    {
+      "id": "g03-02",
+      "topic": "学术论文",
+      "predicted": null
+    },
+    {
+      "id": "g03-03",
+      "topic": "学术论文",
+      "predicted": null
+    },
+    {
+      "id": "g03-04",
+      "topic": "学术论文",
+      "predicted": null
+    },
+    {
+      "id": "g03-05",
+      "topic": "留学申请",
+      "predicted": null
+    },
+    {
+      "id": "g03-06",
+      "topic": "留学申请",
+      "predicted": null
+    },
+    {
+      "id": "g03-07",
+      "topic": "留学申请",
+      "predicted": null
+    },
+    {
+      "id": "g03-08",
+      "topic": "留学申请",
+      "predicted": null
+    },
+    {
+      "id": "g03-09",
+      "topic": "签证材料",
+      "predicted": null
+    },
+    {
+      "id": "g03-10",
+      "topic": "签证材料",
+      "predicted": "Visa"
+    },
+    {
+      "id": "g03-11",
+      "topic": "签证材料",
+      "predicted": null
+    },
+    {
+      "id": "g03-12",
+      "topic": "签证材料",
+      "predicted": "Visa"
+    },
+    {
+      "id": "g03-19",
+      "topic": null,
+      "predicted": "Q273"
+    },
+    {
+      "id": "g03-20",
+      "topic": null,
+      "predicted": "Orchid"
+    },
+    {
+      "id": "g03-22",
+      "topic": null,
+      "predicted": "研究论文"
+    },
+    {
+      "id": "g04-01",
+      "topic": "项目开发",
+      "predicted": "开发计划"
+    },
+    {
+      "id": "g04-02",
+      "topic": "项目开发",
+      "predicted": null
+    },
+    {
+      "id": "g04-03",
+      "topic": "项目开发",
+      "predicted": null
+    },
+    {
+      "id": "g04-04",
+      "topic": "项目开发",
+      "predicted": null
+    },
+    {
+      "id": "g04-05",
+      "topic": "图片截图",
+      "predicted": null
+    },
+    {
+      "id": "g04-06",
+      "topic": "图片截图",
+      "predicted": null
+    },
+    {
+      "id": "g04-07",
+      "topic": "图片截图",
+      "predicted": null
+    },
+    {
+      "id": "g04-08",
+      "topic": "图片截图",
+      "predicted": null
+    },
+    {
+      "id": "g04-09",
+      "topic": "软件安装包",
+      "predicted": null
+    },
+    {
+      "id": "g04-10",
+      "topic": "软件安装包",
+      "predicted": null
+    },
+    {
+      "id": "g04-11",
+      "topic": "软件安装包",
+      "predicted": null
+    },
+    {
+      "id": "g04-12",
+      "topic": "软件安装包",
+      "predicted": null
+    },
+    {
+      "id": "g04-19",
+      "topic": null,
+      "predicted": "Q274"
+    },
+    {
+      "id": "g04-20",
+      "topic": null,
+      "predicted": "星月港湾"
+    },
+    {
+      "id": "g04-22",
+      "topic": null,
+      "predicted": "开发计划"
+    },
+    {
+      "id": "g04-27",
+      "topic": null,
+      "predicted": "W803"
+    },
+    {
+      "id": "g04-28",
+      "topic": null,
+      "predicted": "W803"
+    },
+    {
+      "id": "g04-29",
+      "topic": null,
+      "predicted": "W803"
+    },
+    {
+      "id": "g04-30",
+      "topic": null,
+      "predicted": "W803"
+    },
+    {
+      "id": "g05-08",
+      "topic": "发票报销",
+      "predicted": null
+    },
+    {
+      "id": "g05-12",
+      "topic": "合同协议",
+      "predicted": null
+    },
+    {
+      "id": "g05-19",
+      "topic": null,
+      "predicted": "Q275"
+    },
+    {
+      "id": "g05-20",
+      "topic": null,
+      "predicted": "Juniper"
+    },
+    {
+      "id": "g06-02",
+      "topic": "申请材料",
+      "predicted": null
+    },
+    {
+      "id": "g06-04",
+      "topic": "申请材料",
+      "predicted": null
+    },
+    {
+      "id": "g06-06",
+      "topic": "会议记录",
+      "predicted": "Meeting"
+    },
+    {
+      "id": "g06-08",
+      "topic": "会议记录",
+      "predicted": "Meeting"
+    },
+    {
+      "id": "g06-10",
+      "topic": "课程作业",
+      "predicted": null
+    },
+    {
+      "id": "g06-12",
+      "topic": "课程作业",
+      "predicted": null
+    },
+    {
+      "id": "g06-19",
+      "topic": null,
+      "predicted": "Q276"
+    },
+    {
+      "id": "g06-20",
+      "topic": null,
+      "predicted": "北海灯塔"
+    },
+    {
+      "id": "g07-01",
+      "topic": "留学申请",
+      "predicted": "合同协议"
+    },
+    {
+      "id": "g07-02",
+      "topic": "留学申请",
+      "predicted": null
+    },
+    {
+      "id": "g07-03",
+      "topic": "留学申请",
+      "predicted": "合同协议"
+    },
+    {
+      "id": "g07-04",
+      "topic": "留学申请",
+      "predicted": "合同协议"
+    },
+    {
+      "id": "g07-05",
+      "topic": "签证材料",
+      "predicted": "合同协议"
+    },
+    {
+      "id": "g07-06",
+      "topic": "签证材料",
+      "predicted": null
+    },
+    {
+      "id": "g07-07",
+      "topic": "签证材料",
+      "predicted": "合同协议"
+    },
+    {
+      "id": "g07-08",
+      "topic": "签证材料",
+      "predicted": "合同协议"
+    },
+    {
+      "id": "g07-09",
+      "topic": "旅行计划",
+      "predicted": "合同协议"
+    },
+    {
+      "id": "g07-10",
+      "topic": "旅行计划",
+      "predicted": null
+    },
+    {
+      "id": "g07-11",
+      "topic": "旅行计划",
+      "predicted": "合同协议"
+    },
+    {
+      "id": "g07-12",
+      "topic": "旅行计划",
+      "predicted": "合同协议"
+    },
+    {
+      "id": "g07-19",
+      "topic": null,
+      "predicted": "Q277"
+    },
+    {
+      "id": "g07-20",
+      "topic": null,
+      "predicted": "Beacon"
+    },
+    {
+      "id": "g07-27",
+      "topic": null,
+      "predicted": "W806"
+    },
+    {
+      "id": "g07-28",
+      "topic": null,
+      "predicted": "W806"
+    },
+    {
+      "id": "g07-29",
+      "topic": null,
+      "predicted": "W806"
+    },
+    {
+      "id": "g07-30",
+      "topic": null,
+      "predicted": "W806"
+    },
+    {
+      "id": "g08-01",
+      "topic": "图片截图",
+      "predicted": null
+    },
+    {
+      "id": "g08-02",
+      "topic": "图片截图",
+      "predicted": null
+    },
+    {
+      "id": "g08-03",
+      "topic": "图片截图",
+      "predicted": null
+    },
+    {
+      "id": "g08-04",
+      "topic": "图片截图",
+      "predicted": null
+    },
+    {
+      "id": "g08-05",
+      "topic": "软件安装包",
+      "predicted": null
+    },
+    {
+      "id": "g08-06",
+      "topic": "软件安装包",
+      "predicted": null
+    },
+    {
+      "id": "g08-07",
+      "topic": "软件安装包",
+      "predicted": null
+    },
+    {
+      "id": "g08-08",
+      "topic": "软件安装包",
+      "predicted": null
+    },
+    {
+      "id": "g08-19",
+      "topic": null,
+      "predicted": "Q278"
+    },
+    {
+      "id": "g08-20",
+      "topic": null,
+      "predicted": "南方研究"
+    },
+    {
+      "id": "g09-04",
+      "topic": "发票报销",
+      "predicted": null
+    },
+    {
+      "id": "g09-08",
+      "topic": "合同协议",
+      "predicted": null
+    },
+    {
+      "id": "g09-12",
+      "topic": "报价资料",
+      "predicted": null
+    },
+    {
+      "id": "g09-19",
+      "topic": null,
+      "predicted": "Q279"
+    },
+    {
+      "id": "g09-20",
+      "topic": null,
+      "predicted": "Meadow"
+    },
+    {
+      "id": "g10-02",
+      "topic": "会议记录",
+      "predicted": "Meeting"
+    },
+    {
+      "id": "g10-04",
+      "topic": "会议记录",
+      "predicted": "Meeting"
+    },
+    {
+      "id": "g10-06",
+      "topic": "课程作业",
+      "predicted": null
+    },
+    {
+      "id": "g10-09",
+      "topic": "学术论文",
+      "predicted": null
+    },
+    {
+      "id": "g10-10",
+      "topic": "学术论文",
+      "predicted": null
+    },
+    {
+      "id": "g10-11",
+      "topic": "学术论文",
+      "predicted": null
+    },
+    {
+      "id": "g10-12",
+      "topic": "学术论文",
+      "predicted": null
+    },
+    {
+      "id": "g10-19",
+      "topic": null,
+      "predicted": "Q280"
+    },
+    {
+      "id": "g10-20",
+      "topic": null,
+      "predicted": "Stoneway"
+    },
+    {
+      "id": "g10-27",
+      "topic": null,
+      "predicted": "W809"
+    },
+    {
+      "id": "g10-28",
+      "topic": null,
+      "predicted": "W809"
+    },
+    {
+      "id": "g10-29",
+      "topic": null,
+      "predicted": "W809"
+    },
+    {
+      "id": "g10-30",
+      "topic": null,
+      "predicted": "W809"
+    },
+    {
+      "id": "g11-02",
+      "topic": "签证材料",
+      "predicted": "Visa"
+    },
+    {
+      "id": "g11-03",
+      "topic": "签证材料",
+      "predicted": null
+    },
+    {
+      "id": "g11-04",
+      "topic": "签证材料",
+      "predicted": "Visa"
+    },
+    {
+      "id": "g11-05",
+      "topic": "旅行计划",
+      "predicted": null
+    },
+    {
+      "id": "g11-06",
+      "topic": "旅行计划",
+      "predicted": null
+    },
+    {
+      "id": "g11-07",
+      "topic": "旅行计划",
+      "predicted": null
+    },
+    {
+      "id": "g11-08",
+      "topic": "旅行计划",
+      "predicted": null
+    },
+    {
+      "id": "g11-09",
+      "topic": "项目开发",
+      "predicted": null
+    },
+    {
+      "id": "g11-10",
+      "topic": "项目开发",
+      "predicted": null
+    },
+    {
+      "id": "g11-11",
+      "topic": "项目开发",
+      "predicted": null
+    },
+    {
+      "id": "g11-12",
+      "topic": "项目开发",
+      "predicted": null
+    },
+    {
+      "id": "g11-19",
+      "topic": null,
+      "predicted": "Q281"
+    },
+    {
+      "id": "g11-20",
+      "topic": null,
+      "predicted": "Mosaic"
+    },
+    {
+      "id": "g11-22",
+      "topic": null,
+      "predicted": "签证材料"
+    },
+    {
+      "id": "g12-01",
+      "topic": "软件安装包",
+      "predicted": null
+    },
+    {
+      "id": "g12-02",
+      "topic": "软件安装包",
+      "predicted": null
+    },
+    {
+      "id": "g12-03",
+      "topic": "软件安装包",
+      "predicted": null
+    },
+    {
+      "id": "g12-04",
+      "topic": "软件安装包",
+      "predicted": null
+    },
+    {
+      "id": "g12-19",
+      "topic": null,
+      "predicted": "Q282"
+    },
+    {
+      "id": "g12-20",
+      "topic": null,
+      "predicted": "江畔公园"
+    },
+    {
+      "id": "g12-22",
+      "topic": null,
+      "predicted": "面试准备"
+    }
+  ]
+}

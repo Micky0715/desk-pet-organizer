@@ -1,5 +1,5 @@
 'use strict';
-// Only fake the OS cursor (so the test does not take over the user's mouse).
+// Isolate Shell access and fake the OS cursor so the test never takes over the mouse.
 // Exercise Chromium pointer capture, real Electron window positions and IPC.
 const {app, BrowserWindow, screen, ipcMain} = require('electron');
 const fs = require('fs');
@@ -34,8 +34,7 @@ app.on('browser-window-created', (_, w) => {
     if (url.includes('/renderer/panel/')) panel = w;
   });
 });
-require(process.argv.includes('--packed') ?
-  '../dist/win-unpacked/resources/app.asar/src/main/main.js' : '../src/main/main.js');
+require('./isolated-main');
 (async()=>{
   await app.whenReady();
   const primary = screen.getPrimaryDisplay();

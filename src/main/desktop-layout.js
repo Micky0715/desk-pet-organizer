@@ -4,10 +4,16 @@ const path = require('node:path');
 const { setTimeout: wait } = require('node:timers/promises');
 const { exists } = require('../core/fsops');
 const { samePath } = require('../core/locations');
-const { MODES,iconId,compatible,arrange,restorePlan,diagram,projectFolders,samePoint,overlapCount } = require('../core/layout');
+const { MODES,iconId,compatible,arrange,diagram,projectFolders,samePoint,overlapCount } = require('../core/layout');
+
+const {sameView,rulesFor,compareLayout,describe}=require('./desktop-replay');
+
+function layoutComplete(l) {
+  return !!l?.before && l.phase==='restored' && !l.warning && l.verified===l.before.icons.length;
+}
 
 function topDirs(batch) {
-  return batch.createdDirs.filter(dir=>samePath(path.dirname(dir),batch.scanDir));
+  return (batch.createdDirs||[]).filter(dir=>samePath(path.dirname(dir),batch.scanDir));
 }
 function status(layout, phase, text, warning = false) {
   Object.assign(layout,{phase,text,warning});
@@ -15,12 +21,16 @@ function status(layout, phase, text, warning = false) {
 function summary(batch) {
   const l = batch?.layout;
   if (!l) return null;
-  const interrupted = batch.restoreStarted && l.before && !['restored','partial','restoring'].includes(l.phase);
+  const incomplete=l.before && l.phase==='restored' && !layoutComplete(l);
+  const phase=incomplete?'partial':l.phase;
+  const started=batch.restoreStarted || !!batch.undo;
+  const interrupted=started && l.before && !['restored','partial','restoring'].includes(phase);
   return {mode:l.mode, only:!!l.only, saved:!!l.before,overlap:l.before?overlapCount(l.before):0,
-    text:interrupted?'上次恢复未完成，请重试图标恢复':l.text, warning:!!(l.warning || interrupted),
-    phase:l.phase, changed:l.changed || 0, verified:l.verified,
-    total:l.before?.icons.length, retry:!!(batch.restoreStarted && l.before && l.phase!=='restored'),
-    undoable:!!(l.before && l.only && l.phase!=='restored')};
+    text:interrupted?'上次恢复未完成，请重试图标恢复':incomplete?
+      '上次只核对了 '+(l.verified??0)+' / '+l.before.icons.length+' 个原图标位置，可重试':l.text,
+    warning:!!(l.warning || interrupted || incomplete),phase,changed:l.changed||0,verified:l.verified,
+    total:l.before?.icons.length, retry:!!(started && l.before && !layoutComplete(l)),
+    recheck:!!(started && layoutComplete(l)),undoable:!!(l.before && l.only && !layoutComplete(l))};
 }
 function currentMap(v) { return new Map(v.icons.map(i=>[i.id,i])); }
 function matches(v,expected) {
@@ -57,7 +67,7 @@ class DesktopLayout {
       view = await this.readUntil(dir,v=>{
         const current=currentMap(v);
         return expected.every(id=>current.has(id));
-      });
+      },{identify:true});
       compatible(view,view);
       const present=currentMap(view);
       if (!expected.every(id=>present.has(id))) throw new Error('部分文件的图标尚未显示');
@@ -82,11 +92,11 @@ class DesktopLayout {
     return diagram(before,projected,mode);
   }
 
-  async readUntil(dir, ready) {
+  async readUntil(dir, ready, options) {
     let v;
     for (const ms of [0,130,230,390,600,850]) {
       if (ms) await this.wait(ms);
-      v = await this.shell.read(dir);
+      v = await this.shell.read(dir,options);
       if (ready(v)) break;
     }
     return v;
@@ -135,52 +145,80 @@ class DesktopLayout {
     await journal.save();
   }
 
-  async restore(journal,batch, newer) {
+  async inspectRestore(batch) {
+    const v=await this.shell.read(batch.scanDir,{identify:true});
+    return compareLayout(rulesFor(batch,true),v).audit;
+  }
+
+  // A single GetItemPosition result is not a settled desktop. New files,
+  // folder removals and delayed snap-to-grid can each trigger another layout.
+  async settled(batch,ready,previous) {
+    let last,view,stable=false,listed=false;
+    for (const [n,ms] of [0,140,240,390,600,850].entries()) {
+      if (ms) await this.wait(ms);
+      view=await this.shell.read(batch.scanDir,{identify:true});
+      compatible(batch.layout.before,view);
+      stable=sameView(last,view);
+      listed=ready(view);
+      // Let a position request reach Explorer before treating it as ignored.
+      if (stable && listed && n>=2 && (!previous || !sameView(previous,view) || n>=3)) break;
+      last=view;
+    }
+    return {view,stable,listed};
+  }
+
+  async restore(journal,batch,newer,{snapshot=false,again=false,fresh=[]}={}) {
     const l=batch.layout;
-    if (!l?.before || l.phase==='restored') return;
+    if (!l?.before || (layoutComplete(l) && !again)) return;
+    if (newer && layoutComplete(l)) throw new Error('请先撤回较新的桌面排列');
     try {
+      delete l.verified;
+      delete l.audit;
+      l.restoreScope=snapshot?'snapshot':'affected';
       if (newer) throw new Error('请先撤回较新的桌面排列，再重试本批图标恢复');
       status(l,'restoring','图标恢复还未核对，请重试',true);
       await journal.save();
-      // Never reposition an unrelated namesake when a file undo was skipped.
-      const returned=new Set(batch.items.filter(i=>i.status==='undone').map(i=>iconId(i.src)));
-      const outstanding=new Set(batch.items.filter(i=>i.status==='moved').map(i=>iconId(i.src)));
-      const ids = new Set([...l.affected,...returned].filter(id=>!outstanding.has(id)));
+
+      const rules=rulesFor(batch,snapshot);
       const removed=[];
       for (const dir of topDirs(batch)) if (!await exists(dir)) removed.push(iconId(dir));
-      const expected=l.before.icons.filter(i=>!outstanding.has(i.id));
       const ready=v=>{
         const seen=currentMap(v);
-        return [...returned].every(id=>seen.has(id)) && removed.every(id=>!seen.has(id));
+        return fresh.every(id=>seen.has(id)) && removed.every(id=>!seen.has(id));
       };
-      for (let attempt=0;attempt<2;attempt++) {
-        const now=await this.readUntil(batch.scanDir,ready);
-        const plan=restorePlan(l.before,now,ids);
-        if (plan.moves.length) {
-          try { await this.shell.position(now,plan.moves); }
-          catch (e) { if (e.stale && !attempt) continue; throw e; }
+      let state=await this.settled(batch,ready);
+      let check=compareLayout(rules,state.view);
+      let allowShared=overlapCount(l.before)>0;
+      // Re-plan on every pass. Never replay an old move list or old Shell token.
+      // A successful call may have applied just a prefix, or none of its targets.
+      for (let pass=0;pass<3 && state.stable && state.listed;pass++) {
+        const moves=check.plan.moves;
+        if (!moves.length) break;
+        const previous=state.view;
+        let stale=false, rejected=false;
+        try { await this.shell.position(previous,moves); }
+        catch (e) {
+          if (pass===2 || (!e.stale && !(allowShared && e.positionRejected))) throw e;
+          stale=!!e.stale;
+          rejected=!stale;
         }
-        const final=plan.moves.length ? await this.readUntil(batch.scanDir,v=>matches(v,plan.moves)===plan.moves.length) : now;
-        compatible(l.before,final);
-        const seen=currentMap(final);
-        l.verified=matches(final,expected);
-        const unverified=expected.filter(i=>ids.has(i.id) && !samePoint(i,seen.get(i.id))).length;
-        const missing=expected.filter(i=>ids.has(i.id) && !seen.has(i.id)).length;
-        const other=expected.length-l.verified-unverified;
-        const details=['已核对 '+l.verified+' / '+l.before.icons.length+' 个原图标位置'];
-        if (outstanding.size) details.push('部分文件尚未放回');
-        if (plan.blocked.length) details.push(plan.blocked.length+' 个原位被占用');
-        if (plan.blocked.length && overlapCount(l.before)) details.push('整理前存在重叠，未强行叠放');
-        if (missing) details.push(missing+' 个图标已找不到');
-        if (unverified>missing+plan.blocked.length) details.push('部分坐标未能恢复');
-        if (other) details.push(other+' 个未参与排列的图标已变化，保持现状');
-        const partial=!!(outstanding.size || unverified);
-        status(l,partial?'partial':'restored',details.join('，'),partial || !!other);
-        break;
+        state=await this.settled(batch,ready,stale?null:previous);
+        // Some views refuse an entire request containing shared targets. Try
+        // the distinct positions independently, retaining a partial result.
+        const unchanged=!stale && sameView(previous,state.view);
+        const fallback=allowShared && (rejected || unchanged);
+        if (fallback) allowShared=false;
+        check=compareLayout(rules,state.view,{allowShared});
+        if (!fallback && pass>0 && unchanged) break;
       }
+      const {audit}=check;
+      l.audit=audit;
+      l.verified=audit.verified;
+      const done=state.stable && state.listed && !rules.pending.size && audit.verified===audit.total;
+      status(l,done?'restored':'partial',describe(audit,l.before,state.stable,state.listed),!done);
     } catch (e) { status(l,'partial','图标位置尚未恢复。'+e.message,true); }
     await journal.save();
   }
 }
 
-module.exports = { DesktopLayout, layoutSummary:summary };
+module.exports = { DesktopLayout, layoutComplete, layoutSummary:summary };

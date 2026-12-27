@@ -1,0 +1,123 @@
+{
+  "name": "overlays",
+  "version": "0.7.0",
+  "launch": 1798310359961,
+  "stages": [
+    {
+      "label": "overlayCycles",
+      "ms": 37469.15,
+      "n": 204,
+      "cpu": 4.42,
+      "peakCPU": 12.29,
+      "rss": {
+        "n": 204,
+        "min": 321.35,
+        "median": 487.25,
+        "p95": 545.23,
+        "max": 576.09,
+        "mean": 467.17
+      },
+      "begin": 321.35,
+      "end": 412,
+      "peakWorker": 0,
+      "processes": 5,
+      "windows": 2,
+      "petFps": 10.78,
+      "frameMs": {
+        "n": 403,
+        "min": 0.67,
+        "median": 24.33,
+        "p95": 51.4,
+        "max": 2616.84,
+        "mean": 92.87
+      },
+      "details": {
+        "fps": {
+          "n": 10,
+          "min": 59.48,
+          "median": 60.1,
+          "p95": 60.26,
+          "max": 60.26,
+          "mean": 60
+        },
+        "overlayFrameMs": {
+          "n": 1545,
+          "min": 3.22,
+          "median": 16.65,
+          "p95": 19.59,
+          "max": 44.04,
+          "mean": 16.67
+        },
+        "startupMs": {
+          "n": 10,
+          "min": 306.7,
+          "median": 331.82,
+          "p95": 408.41,
+          "max": 408.41,
+          "mean": 344.5
+        },
+        "after": [
+          437.25,
+          464.33,
+          439.53,
+          400.06,
+          435.32,
+          447.12,
+          432.6,
+          444.72,
+          405.58,
+          412
+        ]
+      }
+    },
+    {
+      "label": "noOverlay",
+      "ms": 5502.65,
+      "n": 12,
+      "cpu": 0.64,
+      "peakCPU": 0.92,
+      "rss": {
+        "n": 12,
+        "min": 409.01,
+        "median": 413.78,
+        "p95": 418.77,
+        "max": 418.77,
+        "mean": 414.15
+      },
+      "begin": 412.19,
+      "end": 418.77,
+      "peakWorker": 0,
+      "processes": 4,
+      "windows": 1,
+      "petFps": 15.08,
+      "frameMs": {
+        "n": 82,
+        "min": 18.79,
+        "median": 49.35,
+        "p95": 136.6,
+        "max": 137.66,
+        "mean": 66.97
+      }
+    }
+  ],
+  "launchMs": 1387,
+  "machine": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "cores": 16,
+    "release": "10.0.26200",
+    "electron": "45.4.1",
+    "scale": 1.25,
+    "ram": 15.63
+  },
+  "before": {
+    "ipc": 8,
+    "windows": 1,
+    "monitor": 1
+  },
+  "after": {
+    "ipc": 8,
+    "windows": 1,
+    "monitor": 1
+  },
+  "finished": 1798310404361
+}

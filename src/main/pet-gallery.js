@@ -6,7 +6,7 @@ const { createHash } = require('node:crypto');
 
 // v0.4 and earlier used one file, pet.png. Keep it in place even after a
 // switch to the built-in pet. Only list artwork written by this application.
-const managed = /^pet(?:-(draw|photo)-[a-f0-9]{64})?\.png$/;
+const managed = /^pet(?:-(draw|photo|buddy)-(?:[a-f0-9]{16}-)?[a-f0-9]{64})?\.png$/;
 
 class PetGallery {
   constructor(dir, builtin) {
@@ -34,7 +34,7 @@ class PetGallery {
       const file = path.join(this.dir, id);
       const stat = fs.lstatSync(file, { throwIfNoEntry: false });
       if (!stat?.isFile()) continue;
-      const label = match[1] === 'draw' ? '手绘' : match[1] === 'photo' ? '照片' : '自定义形象';
+      const label = match[1] === 'draw' ? '手绘' : match[1] === 'photo' ? '全身贴纸' : match[1] === 'buddy' ? '大头萌宠' : '自定义形象';
       images.push({ id, label, pet: {kind: 'custom', file, updatedAt: Math.trunc(stat.mtimeMs)} });
     }
     return images.sort((a,b) => b.pet.updatedAt - a.pet.updatedAt);
@@ -51,7 +51,8 @@ class PetGallery {
     return {entries, current};
   }
 
-  select({kind, id, source, dataUrl}, validate) {
+  select({kind, id, source, dataUrl}, validate, projectPrefix='') {
+    if(projectPrefix!==''&&(typeof projectPrefix!=='string'||!/^[a-f0-9]{16}$/.test(projectPrefix)))throw Error('无效的照片编号');
     if (kind === 'builtin') return {kind, file: null, updatedAt: Date.now()};
     if (kind === 'saved') {
       // IDs must resolve via the local catalogue, never join a renderer path.
@@ -66,7 +67,8 @@ class PetGallery {
     const bytes = Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64');
     if (!validate(bytes)) throw new Error('无法保存这张图片，请重新选择');
     const hash = createHash('sha256').update(bytes).digest('hex');
-    const file = path.join(this.dir, 'pet-' + (source === 'photo' ? 'photo' : 'draw') + '-' + hash + '.png');
+    const type = ['photo','buddy'].includes(source) ? source : 'draw';
+    const file = path.join(this.dir, 'pet-' + type + '-' + (projectPrefix?projectPrefix+'-':'') + hash + '.png');
     fs.mkdirSync(this.dir, {recursive:true});
     try {
       // An identical export may already be in the library.

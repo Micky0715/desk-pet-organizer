@@ -194,12 +194,35 @@ function originalGridPermutation(before,now,current,ids) {
   return [...counts.values()].every(n=>n===0) ? moves : null;
 }
 
-// A swap or a cycle is valid. An unrelated/new icon occupying a destination
-// blocks that move and every move which depends on it. Never displace it.
-function restorePlan(before,now,ids) {
+// Full replay is an explicit choice in the undo dialog. It may restore a
+// previously shared cell, but only for the actual original co-owners. A new
+// icon, a replacement, or a skipped file can never join the original stack.
+function replayCells(before,now,current,ids) {
+  const original=new Map(before.icons.map(p=>[p.id,p]));
+  const protectedCells=new Set(now.icons.filter(p=>!ids.has(p.id) || !original.has(p.id)).map(keyOf));
+  const cells=new Map();
+  for (const p of before.icons) {
+    const key=keyOf(p);
+    if (!cells.has(key)) cells.set(key,[]);
+    cells.get(key).push(p);
+  }
+  const shared=new Set();
+  for(const [key,group] of cells) {
+    if (group.length>1 && !protectedCells.has(key) &&
+        group.every(p=>ids.has(p.id) && current.get(p.id)?.kind===p.kind)) shared.add(key);
+  }
+  return {original,protectedCells,shared};
+}
+
+// A swap or a cycle is valid. Never displace an unrelated occupant. In full
+// replay a blocked original can take the last vacated slot in its own chain,
+// so one new item need not prevent all the other originals from returning.
+function restorePlan(before,now,ids,{snapshot=false,allowShared=true}={}) {
   compatible(before,now);
   const current = new Map(now.icons.map(i=>[i.id,i]));
-  const permutation=originalGridPermutation(before,now,current,ids);
+  const replay=snapshot ? replayCells(before,now,current,ids) : null;
+  if (replay && !allowShared) replay.shared.clear();
+  const permutation=!snapshot && allowShared && originalGridPermutation(before,now,current,ids);
   if (permutation) return {moves:permutation,missing:[],blocked:[]};
   const moves = new Map();
   const missing = [], blocked = new Set(), duplicate = new Set();
@@ -209,13 +232,15 @@ function restorePlan(before,now,ids) {
     if (!ids.has(p.id)) continue;
     if (!current.has(p.id)) { missing.push(p.id); continue; }
     if (samePoint(p,current.get(p.id))) continue;
-    // A shared original cell can accept at most one icon. Prefer a shortcut
-    // if the cell is free, and let the blocker pass protect any current owner.
-    const previous=used.get(keyOf(p));
-    if (settled.has(keyOf(p)) || (previous && kindOrder[previous.kind]<=kindOrder[p.kind])) duplicate.add(p.id);
+    const key=keyOf(p);
+    const previous=used.get(key);
+    if (replay?.shared.has(key)) {
+      if (!previous) used.set(key,p);
+    } else if (replay?.protectedCells.has(key) || settled.has(key) ||
+        (previous && kindOrder[previous.kind]<=kindOrder[p.kind])) duplicate.add(p.id);
     else {
       if (previous) duplicate.add(previous.id);
-      used.set(keyOf(p),p);
+      used.set(key,p);
     }
     moves.set(p.id,{id:p.id,x:p.x,y:p.y});
   }
@@ -251,6 +276,11 @@ function restorePlan(before,now,ids) {
   for (const p of fixed) {
     for (const [id,target] of moves) {
       if (Math.abs(target.x-p.x)<thresholdX && Math.abs(target.y-p.y)<thresholdY) {
+        // This is an exact replay of the old pair, never a fallback slot or
+        // a different icon that happens to have landed at the same point.
+        if (replay && ids.has(p.id) && samePoint(p,replay.original.get(p.id)) &&
+            samePoint(target,replay.original.get(id)) &&
+            (samePoint(target,p) ? replay.shared.has(keyOf(p)) : !now.snap)) continue;
         moves.delete(id);
         blocked.add(id);
         fixed.push(current.get(id));

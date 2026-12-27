@@ -37,7 +37,7 @@ const tree=dir=>fs.readdirSync(dir,{recursive:true}).sort().map(n=>{
 const before=tree(desktop),beforeFolder=tree(folder);
 const fake=new FakeDesktop(desktop,view(Array.from({length:38},(_,i)=>
   at('shell-'+i,Math.floor(i*3/9),i*3%9,'app'))));
-const base=path.join(__dirname,process.argv.includes('--packed')?'../dist/win-unpacked/resources/app.asar/src/main':'../src/main');
+const base=path.join(__dirname,process.argv.includes('--packed')?require('./packed-path')+'/src/main':'../src/main');
 require(path.join(base,'desktop-shell')).DesktopShell=class {constructor(){return fake;}};
 dialog.showOpenDialog=async()=>({canceled:false,filePaths:[folder]});
 let panel;

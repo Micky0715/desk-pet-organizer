@@ -133,6 +133,7 @@ int run(bool writing) {
     out << "{\"desktop\":";
     writeString(out, desktop);
     out << ",\"automatic\":" << (automatic?"true":"false") << ",\"snap\":" << ((flags & FWF_SNAPTOGRID)?"true":"false")
+        << ",\"origin\":{\"x\":" << origin.x << ",\"y\":" << origin.y << "}"
         << ",\"dx\":" << spacing.x << ",\"dy\":" << spacing.y
         << ",\"size\":" << iconSize << ",\"mode\":" << mode << ",\"screens\":[";
     for (size_t i=0;i<screens.size();i++) {

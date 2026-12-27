@@ -10,15 +10,18 @@
   <div id="stage" data-state="idle">
     <div id="bubble" hidden>
       <span id="bubbleText"></span>
+      <div id="suggestion" hidden><button id="later">明天再说</button><button id="check">看看建议</button></div>
       <div id="progress" hidden><i></i></div>
     </div>
     <div id="petWrap">
-      <div id="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <img id="pet" alt="桌宠" draggable="false">
+      <canvas id="actor" aria-hidden="true"></canvas>
       <span id="badge" hidden>0</span>
-      <div id="shadow"></div>
     </div>
   </div>
+  <script src="buddy.js"></script>
+  <script src="actor.js"></script>
+  <script src="journey.js"></script>
   <script src="pet.js"></script>
 </body>
 </html>

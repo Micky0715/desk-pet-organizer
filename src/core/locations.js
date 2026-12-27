@@ -80,6 +80,30 @@ async function verifyDirectory(dir, identity) {
   }
 }
 
+// Pin the closest existing parent as well as the missing path components.
+// A folder that appears after preview can only be one this batch created.
+async function targetAnchor(dir) {
+  let cursor=path.resolve(dir);
+  const missing=[];
+  for (;;) {
+    const id=await directoryIdentity(cursor);
+    if (id) return {path:cursor,id,missing};
+    const parent=path.dirname(cursor);
+    if (parent===cursor) throw new Error('找不到目标所在磁盘');
+    missing.unshift(cursor);
+    cursor=parent;
+  }
+}
+
+async function verifyAnchor(anchor,created = {}) {
+  if (!anchor) return;
+  await verifyDirectory(anchor.path,anchor.id);
+  for (const dir of anchor.missing) {
+    const id=await directoryIdentity(dir);
+    if ((created[dir] || null)!==id) throw new Error('预览后归档目录已变化，请重新预览');
+  }
+}
+
 function fileIdentity(st) {
   return { size: st.size, mtimeMs: st.mtimeMs, ctimeMs: st.ctimeMs, dev: st.dev, ino: st.ino };
 }
@@ -98,5 +122,5 @@ async function verifyFile(file, scanDir) {
 
 module.exports = {
   samePath, contains, physicalDirectory, sourceDirectory, directoryIdentity, verifyDirectory,
-  destination, fileIdentity, verifyFile,
+  destination, fileIdentity, verifyFile, targetAnchor, verifyAnchor,
 };

@@ -1,0 +1,212 @@
+{
+  "model": {
+    "sha256": "7a5511b6b92c49182da55e8e8df69e13534f091eb825308e22527af940e67e81",
+    "bytes": 1360573
+  },
+  "photos": [
+    {
+      "key": "kitten",
+      "input": "705283ca2527863acb94737eb61d1f8a15130cbaad1ef9421d87dd86a7e77e10",
+      "w": 1024,
+      "h": 768,
+      "predicted": "cat",
+      "score": 0.8397444069697725,
+      "base": {
+        "x": 567,
+        "y": 0,
+        "w": 318,
+        "h": 315
+      },
+      "auto": {
+        "x": 567,
+        "y": 0,
+        "w": 318,
+        "h": 315
+      },
+      "selected": {
+        "x": 567,
+        "y": 0,
+        "w": 318,
+        "h": 315
+      },
+      "manualBox": false,
+      "selectedBody": "cat",
+      "neck": "scarf",
+      "tone": "#b7927a",
+      "markers": [
+        709,
+        197,
+        808,
+        187
+      ]
+    },
+    {
+      "key": "collie",
+      "input": "96eaef1701575a2401252452758bc9ffee142630dcadef1ad73aa2a0536b5f63",
+      "w": 673,
+      "h": 1024,
+      "predicted": "dog",
+      "score": 0.7900339408466434,
+      "base": {
+        "x": 81,
+        "y": 104,
+        "w": 580,
+        "h": 473
+      },
+      "auto": {
+        "x": 81,
+        "y": 104,
+        "w": 580,
+        "h": 473
+      },
+      "selected": {
+        "x": 81,
+        "y": 104,
+        "w": 580,
+        "h": 473
+      },
+      "manualBox": false,
+      "selectedBody": "dog",
+      "neck": "collar",
+      "tone": "#393647",
+      "markers": [
+        348,
+        314,
+        469,
+        349
+      ]
+    },
+    {
+      "key": "black-cat",
+      "input": "2f83937130ea26c97334e663b9a885e0fd168fb07b8e4477731027ba5006d8e1",
+      "w": 734,
+      "h": 1024,
+      "predicted": "cat",
+      "score": 0.8176203284880832,
+      "base": {
+        "x": 255,
+        "y": 6,
+        "w": 316,
+        "h": 342
+      },
+      "auto": {
+        "x": 255,
+        "y": 6,
+        "w": 316,
+        "h": 342
+      },
+      "selected": {
+        "x": 255,
+        "y": 6,
+        "w": 316,
+        "h": 342
+      },
+      "manualBox": false,
+      "selectedBody": "cat",
+      "neck": "bow",
+      "tone": "#36373c",
+      "markers": [
+        344,
+        228,
+        438,
+        224
+      ]
+    },
+    {
+      "key": "running",
+      "input": "52a4c55cf97b3a6044c167f531c310c5e717669cc6b380323aad5997417e949f",
+      "w": 819,
+      "h": 1024,
+      "predicted": "dog",
+      "score": 0.7614733329201742,
+      "base": {
+        "x": 203,
+        "y": 131,
+        "w": 411,
+        "h": 339
+      },
+      "auto": {
+        "x": 203,
+        "y": 131,
+        "w": 427,
+        "h": 339
+      },
+      "selected": {
+        "x": 203,
+        "y": 131,
+        "w": 427,
+        "h": 339
+      },
+      "manualBox": false,
+      "selectedBody": "dog",
+      "neck": "scarf",
+      "tone": "#937866",
+      "markers": [
+        373,
+        231,
+        474,
+        232
+      ]
+    },
+    {
+      "key": "muddy",
+      "input": "4fca6cb786240b2fbd3ab0da0a420c2dc702595849bc82c52a50ac1ca01a68db",
+      "w": 683,
+      "h": 1024,
+      "predicted": "dog",
+      "score": 0.7351204295312691,
+      "base": {
+        "x": 150,
+        "y": 9,
+        "w": 484,
+        "h": 422
+      },
+      "auto": {
+        "x": 150,
+        "y": 9,
+        "w": 484,
+        "h": 422
+      },
+      "selected": {
+        "x": 119,
+        "y": 18,
+        "w": 466,
+        "h": 414
+      },
+      "manualBox": true,
+      "selectedBody": "dog",
+      "neck": "bow",
+      "tone": "#9a908c"
+    },
+    {
+      "key": "rufus",
+      "input": "5c111c58a699de5971638e701f9d633e6420eececcca80aca3e72a5cb4acd235",
+      "w": 1024,
+      "h": 830,
+      "predicted": "other",
+      "score": 0.6570300082231791,
+      "base": {
+        "x": 335,
+        "y": 147,
+        "w": 618,
+        "h": 547
+      },
+      "auto": {
+        "x": 335,
+        "y": 78,
+        "w": 689,
+        "h": 616
+      },
+      "selected": {
+        "x": 420,
+        "y": 282,
+        "w": 504,
+        "h": 436
+      },
+      "manualBox": true,
+      "selectedBody": "cat",
+      "neck": "collar",
+      "tone": "#282529"
+    }
+  ]
+}

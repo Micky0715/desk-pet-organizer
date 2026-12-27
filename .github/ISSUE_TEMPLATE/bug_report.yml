@@ -1,0 +1,42 @@
+name: Bug report · 问题反馈
+description: Report a reproducible problem using synthetic files.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use sample data. Remove names, paths, documents, photos and logs. For a vulnerability, follow SECURITY.md.
+        只使用样例，移除真实路径、姓名、文档、照片和日志。安全漏洞请按 SECURITY.md 私下反馈。
+  - type: input
+    id: environment
+    attributes:
+      label: Version, Windows edition and display scale · 版本、系统和缩放
+      placeholder: v0.5.0, Windows 11 x64, 125%
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Area · 场景
+      options:
+        - Sample
+        - Desktop
+        - Chosen folder
+        - Pet or tray
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps using sample data · 用样例复现的步骤
+      description: Include the selected mode and any settings that matter.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Expected and actual results · 预期与实际结果
+      description: For interrupted moves, mention whether the source and destination exist. Preserve both.
+    validations:
+      required: true

@@ -1,0 +1,22 @@
+name: Feature request · 功能建议
+description: Tell us about a task you would like to do.
+title: "[Idea] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do? · 你想完成什么？
+      description: Use an invented example and omit personal paths or images.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How should TidyPet help? · 希望怎样操作？
+      description: Include the preview, decision and undo experience if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: What should stay untouched? · 哪些内容应该保持原样？

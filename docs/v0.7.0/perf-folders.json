@@ -1,0 +1,294 @@
+{
+  "name": "folders",
+  "version": "0.7.0",
+  "launch": 1798302900515,
+  "stages": [
+    {
+      "label": "preview100",
+      "ms": 125.02,
+      "n": 3,
+      "cpu": 8.62,
+      "peakCPU": 10.27,
+      "rss": {
+        "n": 3,
+        "min": 422.13,
+        "median": 429.75,
+        "p95": 430.38,
+        "max": 430.38,
+        "mean": 427.42
+      },
+      "begin": 422.13,
+      "end": 430.38,
+      "peakWorker": 0,
+      "processes": 4,
+      "windows": 1,
+      "petFps": 71.99,
+      "frameMs": {
+        "n": 8,
+        "min": 2.53,
+        "median": 16.5,
+        "p95": 26.58,
+        "max": 26.58,
+        "mean": 13.67
+      }
+    },
+    {
+      "label": "move100",
+      "ms": 4996.43,
+      "n": 17,
+      "cpu": 7.75,
+      "peakCPU": 8.11,
+      "rss": {
+        "n": 17,
+        "min": 430.38,
+        "median": 466.3,
+        "p95": 487.18,
+        "max": 487.18,
+        "mean": 463.71
+      },
+      "begin": 430.38,
+      "end": 487.18,
+      "peakWorker": 0,
+      "processes": 4,
+      "windows": 1,
+      "petFps": 60.04,
+      "frameMs": {
+        "n": 299,
+        "min": 5.2,
+        "median": 16.72,
+        "p95": 18.39,
+        "max": 28.39,
+        "mean": 16.66
+      },
+      "details": {
+        "files": 100,
+        "betweenReceipts": {
+          "n": 99,
+          "min": 42.6,
+          "median": 48.07,
+          "p95": 58.53,
+          "max": 66.47,
+          "mean": 49.21
+        },
+        "liveHold": true
+      }
+    },
+    {
+      "label": "undo100",
+      "ms": 2764.42,
+      "n": 10,
+      "cpu": 8,
+      "peakCPU": 8.59,
+      "rss": {
+        "n": 10,
+        "min": 484.61,
+        "median": 493.36,
+        "p95": 525.72,
+        "max": 525.72,
+        "mean": 496.4
+      },
+      "begin": 487.57,
+      "end": 525.72,
+      "peakWorker": 0,
+      "processes": 4,
+      "windows": 1,
+      "petFps": 58.24,
+      "frameMs": {
+        "n": 160,
+        "min": 11.55,
+        "median": 16.61,
+        "p95": 19.35,
+        "max": 49.27,
+        "mean": 17.09
+      },
+      "details": {
+        "files": 100,
+        "betweenReceipts": {
+          "n": 99,
+          "min": 22.74,
+          "median": 26.36,
+          "p95": 35.22,
+          "max": 39.1,
+          "mean": 27.23
+        }
+      }
+    },
+    {
+      "label": "preview1000",
+      "ms": 566.78,
+      "n": 6,
+      "cpu": 8.24,
+      "peakCPU": 8.94,
+      "rss": {
+        "n": 6,
+        "min": 481.71,
+        "median": 483.07,
+        "p95": 531.35,
+        "max": 531.35,
+        "mean": 492.2
+      },
+      "begin": 531.35,
+      "end": 485.79,
+      "peakWorker": 0,
+      "processes": 4,
+      "windows": 1,
+      "petFps": 28.23,
+      "frameMs": {
+        "n": 15,
+        "min": 0.58,
+        "median": 46.14,
+        "p95": 51.42,
+        "max": 51.42,
+        "mean": 37.28
+      }
+    },
+    {
+      "label": "move1000",
+      "ms": 112553.98,
+      "n": 347,
+      "cpu": 6.15,
+      "peakCPU": 8.49,
+      "rss": {
+        "n": 347,
+        "min": 443.94,
+        "median": 500.96,
+        "p95": 538.18,
+        "max": 553.95,
+        "mean": 501.71
+      },
+      "begin": 485.89,
+      "end": 523.58,
+      "peakWorker": 0,
+      "processes": 4,
+      "windows": 1,
+      "petFps": 32.75,
+      "frameMs": {
+        "n": 3685,
+        "min": 1.26,
+        "median": 23.75,
+        "p95": 51.93,
+        "max": 380.97,
+        "mean": 30.53
+      },
+      "details": {
+        "files": 1000,
+        "betweenReceipts": {
+          "n": 999,
+          "min": 47.64,
+          "median": 92.38,
+          "p95": 152.02,
+          "max": 3522.04,
+          "mean": 112.5
+        },
+        "liveHold": true
+      }
+    },
+    {
+      "label": "undo1000",
+      "ms": 66636.47,
+      "n": 208,
+      "cpu": 6.27,
+      "peakCPU": 7.61,
+      "rss": {
+        "n": 208,
+        "min": 457.45,
+        "median": 515.87,
+        "p95": 550.85,
+        "max": 557.08,
+        "mean": 516.46
+      },
+      "begin": 525,
+      "end": 544.3,
+      "peakWorker": 0,
+      "processes": 4,
+      "windows": 1,
+      "petFps": 39.63,
+      "frameMs": {
+        "n": 2640,
+        "min": 0.37,
+        "median": 19.58,
+        "p95": 50.59,
+        "max": 84.32,
+        "mean": 25.23
+      },
+      "details": {
+        "files": 1000,
+        "betweenReceipts": {
+          "n": 999,
+          "min": 52.63,
+          "median": 61.98,
+          "p95": 91.23,
+          "max": 154.92,
+          "mean": 66.54
+        }
+      }
+    }
+  ],
+  "launchMs": 1014,
+  "machine": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "cores": 16,
+    "release": "10.0.26200",
+    "electron": "45.4.1",
+    "scale": 1.25,
+    "ram": 15.63
+  },
+  "before": {
+    "ipc": 8,
+    "windows": 1,
+    "monitor": 1
+  },
+  "verified": 1000,
+  "trips": [
+    {
+      "duration": 4780,
+      "mode": "FALLBACK_ANIMATION",
+      "counts": [
+        1,
+        66,
+        33
+      ],
+      "n": 100,
+      "undo": false
+    },
+    {
+      "duration": 4780,
+      "mode": "FALLBACK_ANIMATION",
+      "counts": [
+        1,
+        66,
+        33
+      ],
+      "n": 100,
+      "undo": true
+    },
+    {
+      "duration": 4780,
+      "mode": "FALLBACK_ANIMATION",
+      "counts": [
+        1,
+        666,
+        333
+      ],
+      "n": 1000,
+      "undo": false
+    },
+    {
+      "duration": 4780,
+      "mode": "FALLBACK_ANIMATION",
+      "counts": [
+        1,
+        666,
+        333
+      ],
+      "n": 1000,
+      "undo": true
+    }
+  ],
+  "after": {
+    "ipc": 8,
+    "windows": 1,
+    "monitor": 1
+  },
+  "finished": 1798303091396
+}
