@@ -22,10 +22,10 @@ function fixtures() {
   const dir = make('profile'), desktop = make('redirected desktop');
   const first = make('A','待整理'), second = make('B','待整理');
   const defaults = { desktop, sampleRoot:path.join(dir,'样例'), realTargetRoot:path.join(root,'文档','桌宠整理') };
-  const load = (override = {}) => {
+  const load = (override = {}, protectedRoots = [dir]) => {
     const store = new Store(dir,{...defaults,...override}).load();
     const journals = Object.fromEntries(['real','sample'].map(id => [id,new Journal(path.join(dir,id+'.json')).load()]));
-    const scopes = new Scopes({store,journals,checkAttributes:false,protectedRoots:[dir],extractorFactory:()=>null});
+    const scopes = new Scopes({store,journals,checkAttributes:false,protectedRoots,extractorFactory:()=>null});
     scopes.reconcile();
     return scopes;
   };
@@ -129,7 +129,8 @@ test('folder rules, pending, histories, target and selection never flow into a s
   assert.notEqual(other,id);
   assert.equal(s.batches(other).length,0);
   assert.equal(s.scope(other).pending.length,0);
-  assert.equal(s.scope(other).targetRoot,defaultRoot(second));
+  // Folder selection stores the physical path, even when TEMP uses a DOS alias.
+  assert.equal(s.scope(other).targetRoot,defaultRoot(await fs.promises.realpath(second)));
   await assert.rejects(s.confirm({workspace:id,id:result.pending[0].id,targetDir:archive}),/切换/);
   await assert.rejects(s.undo(other,result.batch.id),/不属于/);
   await assert.rejects(s.undo(id,result.batch.id),/切换/);
@@ -205,6 +206,25 @@ test('unavailable folder, app data, parent traversal and moving into the source 
   assert.equal(p.rows.length,0);
   assert.match(p.skipped[0].reason,/原位置相同/);
   assert.equal(read(desktop,'doc.docx'),'doc.docx');
+});
+
+test('a protected root supplied by alias blocks physical sources, targets and manual moves', async () => {
+  const {dir,desktop,load,make}=fixtures();
+  const alias=path.join(make('aliases'),'profile');
+  fs.symlinkSync(dir,alias,'junction');
+  const s=load({},[alias]);
+  const nested=path.join(dir,'new archive');
+  await assert.rejects(s.pick(dir),/应用数据/);
+  await assert.rejects(s.configure('real',{targetRoot:nested}),/应用数据/);
+  write(desktop,'note.txt');
+  const p=await s.previewFiles('real');
+  assert.equal(p.rows.length,1);
+  await assert.rejects(s.retarget({workspace:'real',previewId:p.id,ids:[p.rows[0].id]},nested),/应用数据/);
+  assert.equal(fs.existsSync(nested),false);
+  assert.equal(read(desktop,'note.txt'),'note.txt');
+  const sibling=make('profile-backup');
+  await s.configure('real',{targetRoot:sibling});
+  assert.equal(s.scope('real').targetRoot,sibling);
 });
 
 test('junction redirected after preview cannot take files outside the selected destination', async () => {

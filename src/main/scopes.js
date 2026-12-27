@@ -1,7 +1,7 @@
 'use strict';
 
 const path = require('path');
-const { samePath, contains, sourceDirectory, physicalDirectory } = require('../core/locations');
+const { samePath, contains, sourceDirectory, physicalDirectory, isProtectedDirectory } = require('../core/locations');
 const { preparePlan, describePlan, retargetPlan, applyPlan, organize, confirmPending } = require('../core/organizer');
 const { normalizeRule, validateRule } = require('../core/rules');
 const { defaultRoot } = require('./store');
@@ -105,9 +105,10 @@ class Scopes {
     if (patch.targetRoot || patch.resetTarget) {
       const next = patch.resetTarget ? defaultRoot(ws.scanDir) : patch.targetRoot;
       const real = await physicalDirectory(next);
+      const blocked = await isProtectedDirectory(real, this.protectedRoots);
       this.available();
       this.requireActive(id);
-      if (this.protectedRoots.some(p => contains(p, real))) throw new Error('不能将应用数据或系统目录设为归档目录');
+      if (blocked) throw new Error('不能将应用数据或系统目录设为归档目录');
       // Previously suggested targets are tied to the old root.
       if (!samePath(ws.targetRoot, next)) ws.pending = [];
       ws.targetRoot = next;

@@ -34,12 +34,30 @@ async function physicalDirectory(dir) {
   }
 }
 
+// Windows can supply an 8.3 name or a junction for a protected root while
+// the chosen directory already has its long, physical name. Check both
+// spellings at each validation, including after a junction has changed.
+async function isProtectedDirectory(real, protectedRoots = []) {
+  for (const root of protectedRoots) {
+    if (contains(root, real)) return true;
+    let resolved;
+    try {
+      resolved = await fs.realpath(root);
+    } catch (err) {
+      if (err.code !== 'ENOENT') throw err;
+      resolved = await physicalDirectory(root);
+    }
+    if (contains(resolved, real)) return true;
+  }
+  return false;
+}
+
 async function sourceDirectory(dir, protectedRoots = []) {
   if (!dir || !path.isAbsolute(dir)) throw new Error('请选择要整理的文件夹');
   const real = await fs.realpath(dir);
   if (!(await fs.stat(real)).isDirectory()) throw new Error('请选择要整理的文件夹');
   if (samePath(real, path.parse(real).root)) throw new Error('请在磁盘中选择具体文件夹');
-  if (protectedRoots.some(root => contains(root, real))) throw new Error('不能整理应用数据或系统目录，请另选文件夹');
+  if (await isProtectedDirectory(real, protectedRoots)) throw new Error('不能整理应用数据或系统目录，请另选文件夹');
   return real;
 }
 
@@ -57,7 +75,7 @@ async function destination(workspace, target) {
   if (workspace.outputPath && !samePath(workspace.outputPath, root)) throw new Error('归档位置已变化，请重新预览');
   const inside = contains(targetRoot, target);
   if ((sample && !inside) || (inside && !contains(root, actual))) throw new Error('归档路径超出了指定目录');
-  if (protectedRoots.some(p => contains(p, actual))) throw new Error('不能归档到应用数据或系统目录');
+  if (await isProtectedDirectory(actual, protectedRoots)) throw new Error('不能归档到应用数据或系统目录');
   return actual;
 }
 
@@ -121,6 +139,6 @@ async function verifyFile(file, scanDir) {
 }
 
 module.exports = {
-  samePath, contains, physicalDirectory, sourceDirectory, directoryIdentity, verifyDirectory,
+  samePath, contains, physicalDirectory, isProtectedDirectory, sourceDirectory, directoryIdentity, verifyDirectory,
   destination, fileIdentity, verifyFile, targetAnchor, verifyAnchor,
 };
