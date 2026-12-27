@@ -24,7 +24,7 @@ const packed=process.argv.includes('--packed');
 const out=path.resolve(__dirname,'../dist/v0.8.0-checks',packed?'photo-packed':'photo-source');
 app.commandLine.appendSwitch('force-color-profile','srgb');
 app.commandLine.appendSwitch('force-device-scale-factor','1.25');
-const h=isolated({root,first:true});
+const h=isolated({root,first:true,animationTest:true});
 const config=()=>JSON.parse(fs.readFileSync(h.config,'utf8'));
 const hashAll=()=>Object.fromEntries(Object.keys(samples).map(k=>[k,digest(bytes(k))]));
 let c,pet;

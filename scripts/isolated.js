@@ -44,7 +44,22 @@ function driver(win) {
     snapshot:()=>js('window.api.invoke("app:snapshot")'),
     invoke:(key,opts)=>js('window.api.invoke('+JSON.stringify(key)+','+JSON.stringify(opts||{})+')')};
 }
-function isolated({root,initial,first=false,settings={},allowShow=false,forceVisible=true}={}) {
+// Motion assertions need a moving renderer even on a headless Windows
+// runner. Only emulate the media query on this test's hidden window.
+// The application's own reduced-motion option stays under test.
+async function enableTestMotion(view) {
+  const reduced=()=>view.js("matchMedia('(prefers-reduced-motion: reduce)').matches");
+  if(!await reduced())return;
+  assert.equal(view.win.isVisible(),false);
+  const session=view.win.webContents.debugger;
+  if(!session.isAttached())session.attach();
+  await session.sendCommand('Emulation.setEmulatedMedia',{
+    features:[{name:'prefers-reduced-motion',value:'no-preference'}],
+  });
+  await until(async()=>!await reduced(),'motion on the hidden test surface',5000);
+  console.log('[motion] Emulating no-preference on a reduced-motion test host');
+}
+function isolated({root,initial,first=false,settings={},allowShow=false,forceVisible=true,animationTest=false}={}) {
   root ||= fs.mkdtempSync(path.join(os.tmpdir(),'TidyIsolated-'));
   assert.equal(path.dirname(path.resolve(root)),path.resolve(os.tmpdir()));
   assert.match(path.basename(root),/^Tidy(?:Isolated|Story|Benchmark|Demo|Viewport)-[a-zA-Z0-9]+$/);
@@ -64,6 +79,13 @@ function isolated({root,initial,first=false,settings={},allowShow=false,forceVis
   const fake=new FakeDesktop(desktop,initial);
   require(path.join(base,'desktop-shell')).DesktopShell=class {constructor(){return fake;}};
   require(path.join(base,'quiet')).isQuiet=()=>false;
+  if(animationTest){
+    assert.equal(allowShow,false);
+    // The photo stories exercise the local trip, independent of which
+    // window has focus on the host. Carry tests supply their own foreground.
+    Object.assign(require(path.join(base,'carry-surface')).environment,
+      {simulated:true,foreground:()=>false});
+  }
   const errors=[];
   let watchReady=false;
   app.on('browser-window-created',(_,w)=>{
@@ -84,8 +106,12 @@ function isolated({root,initial,first=false,settings={},allowShow=false,forceVis
   const file=name=>path.join(root,name+'.json');
   const save=(name,value)=>fs.writeFileSync(file(name),JSON.stringify(value));
   const read=name=>JSON.parse(fs.readFileSync(file(name),'utf8'));
-  const windowFor=async name=>driver(await until(()=>BrowserWindow.getAllWindows().find(w=>
-    !w.isDestroyed() && !w.webContents.isLoading() && w.webContents.getURL().includes('/renderer/'+name+'/')),name));
+  const windowFor=async name=>{
+    const view=driver(await until(()=>BrowserWindow.getAllWindows().find(w=>
+      !w.isDestroyed() && !w.webContents.isLoading() && w.webContents.getURL().includes('/renderer/'+name+'/')),name));
+    if(animationTest)await enableTestMotion(view);
+    return view;
+  };
   const tree=()=>fs.readdirSync(desktop,{recursive:true}).sort().map(n=>{
     const p=path.join(desktop,n);
     return [n,fs.statSync(p).isFile()?fs.readFileSync(p,'base64'):null];

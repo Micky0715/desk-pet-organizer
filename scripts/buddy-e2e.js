@@ -24,7 +24,7 @@ const packed=process.argv.includes('--packed');
 const out=path.resolve(__dirname,'../dist/v0.8.0-checks',packed?'buddy-packed':'buddy-source');
 app.commandLine.appendSwitch('force-color-profile','srgb');
 app.commandLine.appendSwitch('force-device-scale-factor','1.25');
-const h=isolated({root,first:true});
+const h=isolated({root,first:true,animationTest:true});
 const config=()=>JSON.parse(fs.readFileSync(h.config,'utf8'));
 const hashAll=()=>Object.fromEntries(Object.keys(samples).map(k=>[k,digest(bytes(k))]));
 let c,pet;
@@ -176,7 +176,10 @@ async function create(){
  await shot('06-on-desk',pet);
  if(!await c.js('document.querySelectorAll("[data-file]:checked").length'))await c.click('#allFiles');
  await c.click('#runBtn');await c.visible('#moveYes');await c.click('#moveYes');await c.visible('#resultStats');
- await until(()=>pet.js('document.querySelector("#stage").dataset.motion==="CARRYING"'),'real result, simulated travel',12000);
+ await until(()=>pet.js(`(()=>{
+   const {motion,travel,hold,rig}=document.querySelector('#stage').dataset;
+   return motion==='CARRYING'&&travel==='FALLBACK_ANIMATION'&&hold==='file'&&rig==='PHOTO_PUPPET';
+ })()`),'photo buddy carrying a real receipt locally',12000);
  assert.equal((await c.snapshot()).workspaces.real.latest.count,3);
  await shot('07-carry',pet);
  h.save('state',{view:h.fake.current,rotated,initial,full,active:active.style,id:path.basename(config().pet.file)});

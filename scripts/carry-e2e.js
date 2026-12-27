@@ -6,7 +6,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const assert=require('node:assert/strict');
 const {isolated,driver,until,delay,coords}=require('./isolated');
 const {fresh}=require('./fresh-frame');
-const h=isolated({settings:{awareness:{enabled:false}}});
+const h=isolated({settings:{awareness:{enabled:false}},animationTest:true});
 const nativeWindow=process.argv.includes('--native-window');
 const out=path.join(__dirname,'../dist/v0.8.0-checks',(nativeWindow?'native-window':'carry')+(process.argv.includes('--packed')?'-packed':'-source'));
 // Inspect only the HWND belonging to this hidden test window. Never query
@@ -184,6 +184,7 @@ async function run(){
  await interrupt('pet renderer loss',async()=>{
    pet.win.webContents.forcefullyCrashRenderer();
    await until(()=>!pet.win.webContents.isCrashed()&&!pet.win.webContents.isLoading()&&h.errors.length>0,'pet reload',10000);
+   pet=await h.windowFor('pet');
    await until(async()=>(await getStage()).rig==='RIGGED_CHARACTER','pet rebuilt');
    assert.ok(['crashed','killed','abnormal-exit'].includes(h.errors.pop()));
  });
