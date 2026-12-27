@@ -6,7 +6,7 @@ const {PetBehaviorController,defaults:petDefaults,priorities}=require('../core/p
 const {isQuiet,presentationPause}=require('./quiet');
 const fullScreenPause=presentationPause();
 const {CarrySurface}=require('./carry-surface');
-const {createPetSurface}=require('./pet-surface');
+const {createPetSurface,configureWindowTransparency}=require('./pet-surface');
 const taskEvents=require('./task-events');
 const {DesktopObserver}=require('./desktop-observer');
 const {normalize:awarenessOptions}=require('../core/awareness');
@@ -33,6 +33,7 @@ app.setName('TidyPet');
 // during GPU process startup. The UI uses only 2D canvas and CSS.
 if (process.platform === 'win32') {
   app.disableHardwareAcceleration();
+  configureWindowTransparency(app.commandLine);
   // The first window waits for ready-to-show. The PDF viewer never becomes
   // visible. At idle process priority either could starve on a busy PC.
   app.commandLine.appendSwitch('disable-renderer-backgrounding');

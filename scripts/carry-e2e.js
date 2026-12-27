@@ -12,6 +12,19 @@ const out=path.join(__dirname,'../dist/v0.8.0-checks',(nativeWindow?'native-wind
 // Inspect only the HWND belonging to this hidden test window. Never query
 // another app, inject system input or access Explorer. A style check does
 // not replace a visible end-to-end mouse test on an isolated Windows host.
+function checkPetWindow(w) {
+ assert.equal(w.isVisible(),false,'No visible UI on the development desktop');
+ assert.equal(w.isFocusable(),false);
+ assert.ok(app.commandLine.getSwitchValue('disable-features').split(',').includes('RemoveRedirectionBitmap'));
+ const user=require('koffi').load('user32.dll');
+ const style=user.func('uint32_t __stdcall GetWindowLongW(uintptr_t, int32_t)');
+ const hwnd=w.getNativeWindowHandle().readBigUInt64LE();
+ const ex=style(hwnd,-20);
+ assert.ok(ex&0x08000000,'Pet must not take focus');
+ assert.equal(ex&0x00200000,0,'WS_EX_NOREDIRECTIONBITMAP prevents per-pixel clicks on Windows 11');
+ assert.equal(ex&0x20,0,'The pet body must remain interactive');
+ console.log('PASS hidden pet window supports per-pixel input, ex=0x'+ex.toString(16));
+}
 function checkNativeWindow(w) {
  assert.equal(process.platform,'win32');
  assert.equal(process.arch,'x64');
@@ -114,6 +127,7 @@ async function run(){
  await h.start();pet=await h.windowFor('pet');
  await until(async()=>(await getStage()).rig==='RIGGED_CHARACTER','actor');
  await shot(pet,'01-idle');
+ if(process.platform==='win32')checkPetWindow(pet.win);
  const id=await move({rapid:true});
  const d=await active();
  assert.ok(!d.win.isFocusable()&&!d.win.isAlwaysOnTop());
@@ -153,6 +167,7 @@ async function run(){
  const reverse=await active();await layerShot(reverse,'04-restore');
  assert.ok(records.at(-1).undo&&records.at(-1).routes[0].sourcePosition);
  await pet.invoke('pet:skip');await done();await verify();
+ if(process.platform==='win32')checkPetWindow(pet.win);
  console.log('PASS reverse trip, skipped visuals, file hashes and simulated icon positions recovered');
  const interrupt=async(reason,fn)=>{
    const batchId=await move();

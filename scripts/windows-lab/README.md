@@ -9,3 +9,18 @@ Use a fresh, disposable Windows VM with no personal files. The scripts are exclu
 5. Run `node scripts/windows-lab/compare.js baseline-manifest.json restored-manifest.json` on the transferred reports. It exits nonzero for *any* difference, including expected additions. Audit expected conflict cases individually. Paths and Shell names in raw evidence must stay private.
 
 Folder creation, captures and downloads belong to the disposable VM. The UI and file proofs remain independent. An unresolved or unstable observation is never an icon pass. The desktop layout test does not establish that mouse input works.
+
+## Comparing the four layouts
+
+For the irregular 42-icon test, run `scatter.ps1 -Disposable` **before** saving the baseline, only in the seeded guest. It requires one 1920×1080 display, a specific work area and a verified grid anchor. The Windows 10 and 11 test images use different row heights. The fixture reads the live pitch, checks protected cells and places the 35 test items. The real app has no dependency on this setup.
+
+Use a common prefix such as `run`. For each of `hold`, `pack`, `type` and `keep`, capture four runs. Each run starts at the same verified baseline. For example, the regular compact run uses `run-pack-normal-moved` and `run-pack-normal-back` as manifest labels.
+
+|Suffix|Action|
+|---|---|
+|`normal`|Manually send 笔记 02.txt to 阅读清单, keep 03-17.md in place and move the remaining selection. Then restore the batch.|
+|`restart`|Repeat the same selection, exit completely and reopen. Restore from history. Use the ending `-new-back` for the last manifest.|
+|`partial`|Redirect Resume.pdf and Invoice.pdf to the seeded folders with same-name files. Hold 正在使用.txt open without sharing until the commit ends. Release the handle before the manifest. Verify the failure in the UI, check the old and new documents and undo.|
+|`icons`|Use only the layout command and undo. In Keep mode verify that the command is disabled and capture only the unchanged `-back` manifest.|
+
+On the machine holding the private evidence, run `node scripts/windows-lab/matrix.js baseline-manifest.json <evidence-directory> run`. The check compares physical operations, preserved files and Shell positions. Keep the raw output out of public reports. Independently confirm the visible warnings, file count, disabled controls and process exit.
