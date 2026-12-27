@@ -45,6 +45,8 @@
     "docs:check": "node scripts/check-docs.js",
     "docs:preview": "electron scripts/readme-preview.js",
     "dist": "node scripts/build-portable.js",
+    "dist:zip": "node scripts/package-zip.js",
+    "dist:size": "node scripts/package-size.js",
     "benchmark:extra": "node scripts/performance-extra.js",
     "benchmark:compare": "node scripts/performance-extra.js --case=compare",
     "test:edge-photos": "electron scripts/edge-photo-e2e.js",
@@ -63,6 +65,14 @@
     "directories": {
       "output": "dist/v0.8.0"
     },
+    "electronLanguages": ["en-US", "en-GB", "zh-CN", "zh-TW"],
+    "extraFiles": [
+      {
+        "from": "dist/vc-runtime",
+        "to": ".",
+        "filter": ["*.dll"]
+      }
+    ],
     "extraResources": [
       {
         "from": "dist/notices/third-party-licenses.txt",
@@ -89,7 +99,12 @@
       "package.json",
       "!node_modules/@tesseract.js-data/*/4.0.0/**",
       "!node_modules/tesseract.js/dist/**",
+      "!node_modules/tesseract.js/{docs,scripts}/**",
+      "!node_modules/{onnxruntime-node,onnxruntime-common}/**/*.map",
       "!node_modules/tesseract.js-core/*.wasm.js",
+      "!node_modules/tesseract.js-core/tesseract-core*-lstm.{wasm,js}",
+      "!node_modules/zlibjs/bin/*.min.js",
+      "!node_modules/readable-stream/doc/**",
       "!node_modules/pdfjs-dist/**/*.min.mjs",
       "!node_modules/pdfjs-dist/**/pdf.sandbox.mjs",
       "!node_modules/pdfjs-dist/{types,web,legacy/web}/**",
@@ -119,6 +134,8 @@
       ]
     },
     "portable": {
+      "unpackDirName": true,
+      "splashImage": "dist/launch.bmp",
       "artifactName": "TidyPet-${version}-portable-x64.exe"
     },
     "npmRebuild": false

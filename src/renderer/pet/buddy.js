@@ -11,6 +11,23 @@
     const channel=(hex,i)=>parseInt(hex.slice(i,i+2),16);
     return '#'+[1,3,5].map(i=>Math.round(channel(a,i)*(1-t)+channel(b,i)*t).toString(16).padStart(2,'0')).join('');
   }
+  // Coordinates are in a 240-unit rig and +X is forward. The arms and
+  // payload share one grip. Changes to the gait never reshape a photo.
+  function gait(p,style={},hold){
+    const dog=style.body==='dog',cat=style.body==='cat',cart=hold==='cart';
+    const running=p.action==='RUNNING'||p.action==='CARRYING';
+    const rate=dog?1.09:cat?.96:1;
+    const phase=(p.phase||0)*rate;
+    const step=p.stride*sin(phase),beat=p.stride*cos(phase);
+    const joy=p.joy||0;
+    const wag=sin((p.clock||0)*.015-1.1);
+    const bounce=dog?1.14:cat?.77:1;
+    const lift=p.stride?Math.abs(step)*(running?10:4)*bounce*(p.heavy?.58:1):p.lift;
+    return {...p,step,beat,lift:cart?0:lift,
+      angle:cart?0:p.angle+p.dir*(dog?.035*joy*wag:.009*step),
+      tail:p.tail+(dog?.18*wag*(.45+joy+p.stride*.45):.064*beat),
+      dx:p.dx+(dog?2.5*wag*joy:0)};
+  }
   function frame(p,style={},hold){
     const {body='other',neck='scarf',pack=false}=style;
     const fur=/^#[a-f\d]{6}$/i.test(style.tone)?style.tone:'#e4b27d';
@@ -19,32 +36,35 @@
     const ratio=[65,70,75].includes(style.ratio)?style.ratio/100:.70;
     const b=style.bounds||{x:0,y:0,w:1,h:1};
     const bounds=b.w>.01&&b.h>.01?b:{x:0,y:0,w:1,h:1};
-    const width=body==='cat'?44:body==='dog'?48:51;
+    const width=body==='cat'?41:body==='dog'?50:49;
     const height=224*(1-ratio);
     const sit=1-.25*p.crouch+.09*p.stretch+.025*p.breath-.57*p.sleep;
-    const hip=-10+4*p.sleep;
+    const hip=-14+6*p.sleep+(body==='cat'?2:1)*p.crouch;
     // Keep a minimum chest depth. On settling, the shoulders rest over
     // the front paws and the chin cannot push them below the floor.
     const neckY=Math.min(-30,hip-(height-10)*sit);
-    const bob=1.9*p.beat-1.2*p.breath;
+    const bob=(body==='dog'?2.55:1.45)*p.beat-1.2*p.breath+1.6*p.reach;
     const look=3*p.gaze*p.dir+p.reach*13;
     const tilt=p.head*p.dir+.023*p.step+.025*p.breath+.027*p.swing;
-    const grip=hold==='cart'?{x:57,y:-59}:{x:10+23*p.reach,y:-38+6*p.reach};
+    const grip=hold==='cart'?{x:58,y:-59}:{
+      x:24+23*p.reach-1.7*p.beat,y:Math.max(neckY+23,-38)+4*p.reach+(p.heavy?2:0)-1.25*p.step
+    };
     return {body,neck,pack,fur,ink,light,dark,width,height,hip,neckY,look,bob,
       tilt,bounds,eyes:style.eyes,grip,hold,headHeight:224*ratio};
   }
 
   function tail(c,p,s){
     c.save();c.translate(-s.width+9,s.hip-16);
-    c.rotate(-.25-p.tail*.85+p.sleep*.45+.08*p.step);
+    c.rotate(-.10-p.tail*.49+p.sleep*.37+.062*p.step);
     if(s.body==='cat'){
-      const curve=[[4,1],[-39,4,-41,-21,-38,-44],[-35,-68,-50,-65,-52,-55]];
+      const tip=-53+6*sin((p.clock||0)*.005-.9)+3*p.beat;
+      const curve=[[4,1],[-39,4,-49,-21,-41,-45],[-36,-70,tip,-78,tip,-62]];
       line(c,curve,null,s.ink,25);line(c,curve,null,s.fur,17);
       line(c,[[-42,-31],[-35,-30]],null,s.dark,6);
       line(c,[[-45,-17],[-35,-21]],null,s.dark,5);
-      line(c,[[-52,-55],[-51,-62,-46,-61]],null,milk,15);
+      line(c,[[tip,-62],[tip,-68,tip+4,-69]],null,milk,15);
     }else if(s.body==='dog'){
-      const wag=8*sin(5*p.tail);
+      const wag=9*sin(4*p.tail+.15*p.joy);
       line(c,[[5,-3],[-33,7,-58,-25,-47,-42+wag],[-42,-50+wag,-33,-53+wag,-30,-36+wag],
         [-25,-15,0,-29,5,-12],[]],s.fur,s.ink,4);
       line(c,[[-46,-34+wag],[-47,-47+wag,-36,-51+wag,-33,-38+wag],[-39,-39+wag,-40,-33+wag],[]],milk,null);
@@ -56,7 +76,7 @@
   }
   function backpack(c,p,s){
     if(!s.pack)return;
-    c.save();c.translate(-s.width+4,Math.min(-30,s.neckY+20-s.bob*1.5));c.rotate(-.22+.11*p.step);
+    c.save();c.translate(-s.width+4,Math.min(-30,s.neckY+20-s.bob*1.5));c.rotate(-.22+.095*p.step-.068*p.beat);
     line(c,[[13,24],[-34,24,-37,19,-36,-7],[-36,-27,-23,-34,4,-28],[22,-23,17,16,13,24],[]],
       '#367b70',edge,4);
     line(c,[[-34,-10],[-22,-3,-2,-9]],null,'#b4ead7',4);
@@ -66,13 +86,18 @@
   function foot(c,p,s,d){
     const air=Math.max(0,p.beat*d);
     const swing=p.action==='DRAGGING'?p.swing*d:0;
-    const xx=(26-8*p.sleep)*d+17*p.step*d+11*swing;
-    const yy=-11-air*15+p.sleep*3+(p.action==='DRAGGING'?(11+4*swing)*clamp(p.lift/14):0);
+    const dog=s.body==='dog',cat=s.body==='cat';
+    const stride=(dog?25:cat?20:22)*p.step;
+    const xx=(26-8*p.sleep)*d+stride*d+11*swing;
+    // The planted foot counteracts both body lift and forward lean.
+    const support=p.stride?(1-clamp(air*2))*clamp(p.stride*3):0;
+    const yy=-(dog?12.7:11.7)-air*(dog?16:14)+p.sleep*3+
+      support*(p.lift*.76-xx*p.angle*p.dir)+(p.action==='DRAGGING'?(10+4*swing)*clamp(p.lift/14):0);
     c.save();
     line(c,[[d*20,s.hip-22],[xx,yy]],null,s.ink,22);
     line(c,[[d*20,s.hip-22],[xx,yy]],null,s.dark,15);
-    c.translate(xx,yy);c.rotate(.5*p.step*d+.33*swing);
-    oval(c,0,0,16.8,10.4,milk,s.ink,4.1);
+    c.translate(xx,yy);c.rotate(.41*p.step*d*(1-support)+.33*swing);
+    oval(c,0,0,dog?18.2:cat?14.6:16,dog?11.1:9.9,milk,s.ink,4.1);
     for(const x of [2,8])line(c,[[x,8],[x+1,5]],null,'#bb8b68',2);
     c.restore();
   }
@@ -85,9 +110,14 @@
     c.scale(w/46,h/64);
     const coat=c.createLinearGradient(0,-64,0,1);
     coat.addColorStop(0,s.dark);coat.addColorStop(.52,s.fur);coat.addColorStop(1,s.light);
-    line(c,[[-32,-64],[-50,-44,-51,-23,-39,-10],[-27,4,27,4,39,-10],
-      [50,-23,47,-46,32,-64],[9,-78,-9,-78,-32,-64],[]],coat,s.ink,4);
-    oval(c,3,-24,24,20,tint(milk,s.fur,.12));
+    const back=s.body==='cat'?[-54,-47,-52,-23,-39,-10]:[-49,-48,-52,-24,-39,-10];
+    line(c,[[-32,-64],back,[-27,4,27,4,39,-10],[50,-23,47,-46,32,-64],
+      [9,-78,-9,-78,-32,-64],[]],coat,s.ink,4);
+    const bib=tint(milk,s.fur,.14);
+    if(s.body==='dog'){
+      line(c,[[-25,-49],[0,-38,28,-51],[25,-30],[30,-22],[20,-23],[17,-5,5,-5],
+        [-13,-5,-19,-19],[-27,-16],[-24,-29],[-30,-29],[]],bib,null);
+    }else oval(c,3,-23,22,19,bib);
     if(s.body==='cat') {
       line(c,[[-42,-37],[-30,-33]],null,s.dark,5);
       line(c,[[-41,-26],[-34,-24]],null,s.dark,4);
@@ -98,7 +128,7 @@
   function trim(c,p,s){
     if(s.neck==='none'||p.sleep>.74)return;
     c.save();c.globalAlpha*=clamp((.74-p.sleep)/.36);
-    c.translate(s.look*.5,s.neckY+2);c.rotate(.025*p.step);
+    c.translate(s.look*.52,s.neckY+3+s.bob*.28);c.rotate(.018*p.step+s.tilt*.18);
     if(s.neck==='scarf'){
       c.save();c.translate(-29,2);c.rotate(.13*p.step+.22*p.stride);
       line(c,[[6,0],[-20,1,-25,24,-46,11],[-44,23],[-48,27],[-25,43,-4,24,6,11],[]],
@@ -188,13 +218,15 @@
   function head(c,p,s,image){
     if(!image)return;
     const b=s.bounds;
-    const extent=Math.min(s.headHeight/b.h,202/b.w);
-    const tiny=1-.008*p.crouch;
+    // Cap ear span while retaining the original aspect ratio. Keep wide
+    // heads close to the scarf, including when the pet is asleep.
+    const limit=s.body==='dog'?207:198;
+    const extent=Math.min(s.headHeight/b.h,limit/b.w);
     c.save();
-    c.translate(s.look,s.neckY+6+s.bob+Math.min(6,p.headY*.54));
+    c.translate(s.look,s.neckY+7+s.bob+Math.min(4,p.headY*.43));
     c.rotate(s.tilt);
     // Restore the original photo orientation, including off-centre markings.
-    c.scale(p.dir*tiny,tiny);
+    c.scale(p.dir,1);
     c.translate(-(b.x+b.w*.5)*extent,-(b.y+b.h)*extent);
     c.drawImage(image,0,0,extent,extent);
     expression(c,p,s,extent);
@@ -202,6 +234,12 @@
   }
   function body(c,p,s,image){
     torso(c,p,s);
+    // Feather the shadow onto the shoulders behind the chin.
+    c.save();c.translate(s.look*.47,s.neckY+s.bob*.5+5);c.scale(1,.34);
+    const shadow=c.createRadialGradient(0,0,1,0,0,42);
+    shadow.addColorStop(0,'rgba(48,22,12,.42)');shadow.addColorStop(1,'rgba(48,22,12,0)');
+    oval(c,0,0,42,42,shadow);
+    c.restore();
     head(c,p,s,image);
     trim(c,p,s);
   }
@@ -223,15 +261,20 @@
         x+=(34+14*sin(PI*p.wipe))*p.wipe;
         y-=p.wipe*85;
       }
-      if(s.hold==='file'){x=s.grip.x+d*30;y=s.grip.y+5;}
-      if(s.hold==='cart'&&d===1){x=s.grip.x;y=s.grip.y;}
+      const grasp=p.grasp??1;
+      if(s.hold==='file'){
+        x+=(s.grip.x+d*(p.heavy?26:23)-x)*grasp;
+        y+=(s.grip.y+3+d*1.8*p.step-y)*grasp;
+      }
+      if(s.hold==='cart'&&d===1){x+=(s.grip.x-x)*grasp;y+=(s.grip.y-y)*grasp;}
       const arm=[[sx,sy],[(sx+x)*.5+d*5,(sy+y)*.5+2,x,y]];
       line(c,arm,null,s.ink,24);
       line(c,arm,null,s.fur,17);
       oval(c,sx,sy,9,11,s.fur);
       c.save();c.translate(x,y);
       c.rotate(.09*d+.28*p.step-.24*p.waveBeat*p.wave);
-      oval(c,0,0,14,12,milk,s.ink,4);
+      const pad=s.body==='cat'?.88:s.body==='dog'?1.10:1;
+      c.scale(pad,pad);oval(c,0,0,14,12,milk,s.ink,4);
       if(d===1&&p.wave>.4){
         oval(c,0,3,5,4,'#ec9086');
         for(const t of [-1,0,1])oval(c,6*t,-4+Math.abs(t),2.25,2.25,'#f3a19a');
@@ -241,5 +284,5 @@
       c.restore();
     }
   }
-  return {frame,body,arms};
+  return {gait,frame,body,arms};
 });

@@ -36,6 +36,18 @@ window.trip.init(async data=>{
     canvas.width=Math.round(innerWidth*ratio);canvas.height=Math.round(innerHeight*ratio);
     canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';
     c.setTransform(ratio,0,0,ratio,0,0);
+    // Decoding happens alongside the pet. Use the drawn paper if Windows
+    // has no association or the image isn't ready before this trip starts.
+    const icons=[];
+    for(const route of data.routes){
+      const url=data.typeIcons?.[route.taskId];
+      if(!url?.startsWith('data:image/png;base64,'))continue;
+      const icon=new Image();
+      icon.src=url;
+      icons.push(icon.decode().catch(()=>{}));
+      route.icon=icon;
+      route.iconSize=data.iconSize;
+    }
     trip=TidyJourney.planTrip(data.routes,data.config);
     actor=data.costume;
     if(actor.source!=='builtin'){
@@ -43,6 +55,8 @@ window.trip.init(async data=>{
       actor.image.src=actor.url;
       await actor.image.decode();
     }
+    if(icons.length)await Promise.race([Promise.all(icons),new Promise(ready=>setTimeout(ready,100))]);
+    for(const r of data.routes)if(!r.icon?.complete||!r.icon.naturalWidth)delete r.icon;
     canvas.dataset.mode=data.mode;
     window.trip.ready(id);
   }catch(e){console.error('Trip initialization failed',e.name,e.message);stop();}

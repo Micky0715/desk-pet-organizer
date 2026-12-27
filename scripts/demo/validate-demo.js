@@ -5,7 +5,7 @@ const path=require('node:path');
 const {createHash}=require('node:crypto');
 const {media,readSession,cuts,validate}=require('./export');
 const {inputs}=require('./fixtures');
-const {planTrip}=require('../../src/renderer/pet/journey');
+const {verifyDuration}=require('./timing');
 const digest=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 function verifyReel(r){
   assert.equal(r.version,require('../../package.json').version);
@@ -39,7 +39,7 @@ function verifyReel(r){
     assert.equal(trip.mode,'SIMULATED_DESKTOP_ANIMATION');
     assert.equal(trip.undo,undo);
     assert.equal(trip.completed,r.archived);
-    assert.equal(planTrip(trip.routes,trip.config).duration,trip.duration);
+    verifyDuration(trip,r.motionRevision===undefined?1:r.motionRevision);
     assert.equal(r.events.filter(e=>e.eventType===(undo?'FILE_RESTORED':'FILE_MOVE_SUCCEEDED')).length,l.length);
     for(const [j,it] of l.entries()){
       assert.equal(it.completed,j+1);
@@ -48,7 +48,8 @@ function verifyReel(r){
       assert.ok(r.before[it.name]);
       assert.equal(r.after[it.name],undefined);
     }
-    for(const hold of ['cart','file'])assert.ok(r.live.some(f=>f.undo===undo&&f.hold===hold&&f.action==='CARRYING'));
+    const actions=new Set(r.live.filter(f=>f.undo===undo).map(f=>f.action+'-'+(f.hold||'')));
+    require('./timing').verifyCargo(trip,actions,r.motionRevision===undefined?1:r.motionRevision);
     for(const action of ['PICKING_UP','RUNNING','DROPPING','DELIVERED'])assert.ok(r.live.some(f=>f.action===action&&f.undo===undo));
   }
 }
@@ -101,8 +102,16 @@ function verify(){
  const record={version:r.version,desktop:'SIMULATED_DESKTOP_ANIMATION',seed:r.seed,media:summary,
     input:r.input,photo:r.photo.sha,head:r.actor.sha,cutout:r.cutout.sha,drawing:r.hand.sha,receipts:r.events.length,moved:r.moved.length,
     before:r.before,after:r.after,restored:r.recovered,retained:r.retained,initialIcons:r.initial,tidyIcons:r.tidy,restoredIcons:r.final};
- fs.writeFileSync(path.join(dir,'validated.json'),JSON.stringify(record,null,2)+'\n');
- fs.copyFileSync(path.join(dir,'validated.json'),recordFile);
+ if(r.motionRevision===undefined){
+   // An older take is only evidence for the matching archived assets.
+   assert.deepEqual(record,JSON.parse(fs.readFileSync(recordFile,'utf8')));
+   assert.deepEqual(record,JSON.parse(fs.readFileSync(path.join(dir,'validated.json'),'utf8')));
+   console.log('[demo] Verified the saved source-preview capture with its original timing.');
+ }else{
+   record.motionRevision=r.motionRevision;
+   fs.writeFileSync(path.join(dir,'validated.json'),JSON.stringify(record,null,2)+'\n');
+   fs.copyFileSync(path.join(dir,'validated.json'),recordFile);
+ }
  console.log('[demo] PASS decoded MP4 and GIFs, silent, new photo, drawing, consent, both trips, exact file digests and simulated layout');
 }
 if(require.main===module)verify();

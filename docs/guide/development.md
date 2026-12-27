@@ -4,7 +4,7 @@ Use Windows x64, Node.js 24, npm, Visual Studio 2022 Build Tools with **Desktop 
 
 Windows x64 开发环境需 Node.js 24、npm、Visual Studio 2022 生成工具中的「使用 C++ 的桌面开发」和 Windows 10 / 11 SDK。便携版已包含编译后的图标组件。启动普通应用会使用本机设置，试验请用下方隔离测试。
 
-## Try the source preview · 体验 v0.8.0
+## Run from source · 运行 v0.8.0 源码
 
 在仓库根目录运行以下命令。请先退出已启动的旧版本。进入面板的「更换形象」→「大头萌宠」，选择内置橘猫即可预览。想看文件搬运效果，请用独立样例目录。
 
@@ -31,6 +31,8 @@ npm.cmd run test:all
 npm.cmd run docs:check
 npm.cmd run demo:validate
 npm.cmd run dist
+npm.cmd run dist:zip
+npm.cmd run dist:size
 npm.cmd run test:portable -- --both
 npm.cmd run test:all -- --packed
 ```
@@ -39,9 +41,9 @@ Use `npm run benchmark -- --quick --buddy` for a short isolated run with the bun
 
 Electron fetches its binary on first use if it is missing. `npm run dist` also triggers that local dependency check after a fresh install. Run `npm start` for the normal app. The regular app and portable build share a profile. Quit the earlier version first. Use `npm run build:layout -- --force` for a clean MSVC compile.
 
-For a folder ZIP, package the entire `dist/v0.8.0/win-unpacked` directory after the binary checks. Keep `TidyPet.exe` with its resources. Extract the ZIP once before running the program. The local [verification report](../v0.8.0/final-report.md) records both Windows distributions.
+`dist:zip` uses the already built `dist/v0.8.0/win-unpacked` tree. It checks for unexpected files, verifies the size and SHA-256 of every ZIP entry and produces both sidecars plus `SHA256SUMS.txt`. Keep `TidyPet.exe` with its resources. See [the release checks](../v0.8.0/release/automated.md) and the [disposable Windows lab](../../scripts/windows-lab/README.md).
 
-如果经常启动，建议保留已解压的程序目录。制作目录版 ZIP 时要把 `win-unpacked` 下的全部文件、资源与授权声明一起打包。使用时先完整解压。
+`dist:zip` 会使用 `dist` 刚生成的同一份程序。它逐项校验 ZIP，生成两份校验文件和汇总清单。`dist:size` 按类别统计实际分发文件。构建需要 Visual Studio 的 x64 发布版运行库及其分发许可。安装包会包含必需的原生库。
 
 The full suite and executable checks each allocate a new temporary root. A successful run releases its own scratch files after validation. A failed run leaves its profile for diagnosis. Keep real user profiles outside these fixtures.
 

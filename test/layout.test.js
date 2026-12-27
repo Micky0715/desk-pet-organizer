@@ -81,6 +81,39 @@ test('overfull 20 x 9 grid preserves occupied edge cells, fills only observed ga
   }
 });
 
+test('1366 by 768 Explorer spill can exchange recorded owners but cannot extend the desktop',()=>{
+  const item=(id,n)=>({id,kind:'file',x:13+75*Math.floor(n/7),y:2+99*(n%7)});
+  const geometry={dx:75,dy:99,size:48,screens:[{id:'primary',left:0,top:0,right:1366,bottom:728}]};
+  const before=view(Array.from({length:159},(_,i)=>item('i'+i,i)),geometry);
+  const now=view(before.icons.map((p,i)=>item(p.id,(i+22)%159)),geometry);
+  const ids=new Set(before.icons.map(p=>p.id));
+  const plan=restorePlan(before,now,ids,{snapshot:true});
+  assert.equal(plan.permutation,true);
+  assert.equal(plan.moves.length,159);
+  assert.ok(plan.moves.every((m,i)=>samePoint(m,before.icons[i])));
+  for(const mode of ['hold','pack','type']){
+    assert.ok(arrange(before,now,mode).every(p=>p.x<1366));
+    const remaining=view(now.icons.slice(-9),geometry);
+    const placed=arrange(before,remaining,mode);
+    assert.ok(placed.every(p=>p.x<1366));
+    assert.equal(diagram(before,remaining,mode).screens[0].start.length,159);
+  }
+  const changed=structuredClone(now);
+  changed.icons[0]=item('later',22);
+  for(const p of [
+    restorePlan(before,now,ids,{snapshot:true,allowOverflow:false}),
+    restorePlan(before,changed,ids,{snapshot:true}),
+    restorePlan(before,now,new Set([...ids].slice(1)),{snapshot:true}),
+    restorePlan(before,view([...now.icons,item('new',159)],geometry),ids,{snapshot:true}),
+    restorePlan(before,view([...now.icons.slice(0,-1),item('i158',159)],geometry),ids,{snapshot:true})
+  ]){
+    assert.ok(!p.permutation);
+    assert.ok(p.moves.every(p=>p.x<1366+75));
+    assert.ok(p.blocked.length>0);
+  }
+  assert.throws(()=>arrange(before,view([item('out',9000)],geometry),'pack'),/工作区之外/);
+});
+
 test('183 icons wrapped onto 180 cells separate only as space becomes available',()=>{
   const initial=view([...Array.from({length:180},(_,n)=>at('p'+n,Math.floor(n/9),n%9)),
     at('first',0,0),at('second',0,0),at('app',0,1,'app')]);

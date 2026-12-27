@@ -16,6 +16,14 @@ document.getElementById('petHome').onclick = async () => {
   toast(result.ok ? '桌宠已回到主屏幕右下方' : result.error);
 };
 
+const quitApp=document.getElementById('quitApp');
+quitApp.onclick=async()=>{
+  if(changing||snap?.running)return toast('正在处理文件，完成后再退出');
+  if(!canLeaveRules())return;
+  const result=await api.invoke('app:quit');
+  if(!result.ok)toast(result.error);
+};
+
 let snap = null;
 let tab = 'home';
 let changing = false;
@@ -85,6 +93,7 @@ async function refresh() {
   }
   snap = next;
   document.getElementById('version').textContent='v'+snap.version;
+  quitApp.disabled=snap.running;
   showPetImage({url:snap.petUrl});
   const active = snap.activeWorkspace;
   const isFolder = active.startsWith('folder-');
@@ -274,6 +283,9 @@ async function checkCurrentLayout(payload) {
 function showRestore(batchId, count, layout, topics=false) {
   const desktop=snap.activeWorkspace==='real' && !!layout?.saved;
   request = { workspace:snap.activeWorkspace,batchId,iconsOnly:desktop && !count };
+  const minimize=document.getElementById('restoreMinimize');
+  minimize.parentElement.hidden=snap.activeWorkspace!=='real'||!count;
+  minimize.checked=false;
   document.getElementById('restoreTitle').textContent = count ? '恢复到整理前？' : '恢复桌面图标位置？';
   document.getElementById('restoreSummary').textContent = count
     ? ws().scanDir + ' · 将尝试放回 ' + count + ' 个文件。' +
@@ -300,6 +312,7 @@ restoreYes.onclick = async () => {
   restoreYes.disabled = document.getElementById('restoreCancel').disabled = true;
   restoreYes.textContent = '恢复并核对中…';
   const payload = {...request,layoutScope:restoreFull.checked?'snapshot':'affected'};
+  if(document.getElementById('restoreMinimize').checked)payload.minimizePanel=true;
   restoreFull.disabled=true;
   try {
     const r = await api.invoke('history:undo', payload);

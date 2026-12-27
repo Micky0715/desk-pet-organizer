@@ -101,7 +101,7 @@ function paint() {
   context.clearRect(0,0,220,212);
   if(tripData&&!still){
     const {trip,start,id}=tripData;
-    // Keep the grip in the original window so the user can interrupt the trip.
+    // The panel and tray can skip a trip. Leave the empty home area click-through.
     stage.dataset.celebrating='false';
     if(!trip){stage.dataset.motion='OVERLAY';return;}
     const a=TidyJourney.drawJourney(context,trip,clock-start,{source:costume.source,style:costume.style,size:costume.size,image:pet,anchor:costume.anchor});
@@ -117,7 +117,7 @@ function paint() {
   const size=costume.source==='buddy'?150*(costume.size||92)/100:150;
   TidyActor.drawActor(context,{x:110,y:204,size,source:costume.source,
     image:pet,pose:p,style:costume.style,anchor:costume.anchor,hold:hasReceipt?'file':null,
-    drawProp:hasReceipt?(c,g)=>TidyJourney.paper(c,g,'document',size*.95/222,.05+.06*Math.sin(time*.014)):undefined});
+    drawProp:hasReceipt?(c,g)=>TidyJourney.paper(c,g,'document',size*TidyJourney.propScale(costume.source)/222,.05+.06*Math.sin(time*.014)):undefined});
   stage.dataset.hold=hasReceipt?'file':'';
   stage.dataset.rig=TidyActor.rigType(costume.source);
   stage.dataset.still=String(still);

@@ -35,8 +35,12 @@ jobs:
         run: npm run demo:validate
       - name: Build a portable executable without publishing
         run: npm run dist
-      - name: Start the packaged executable on isolated data
-        run: npm run test:portable
+      - name: Audit distribution contents and verify every ZIP entry
+        run: npm run dist:zip
+      - name: Start both packaged executables on isolated data
+        run: npm run test:portable -- --both
+      - name: Verify layout recovery and protected icons with packaged code
+        run: npm run test:layout -- --packed
       - name: Check interrupted copies and conflict recovery with packaged code
         run: npm run test:recovery:ui -- --packed
       - name: Verify offline photo creation and restart with packaged code

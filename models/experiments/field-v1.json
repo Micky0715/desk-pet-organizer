@@ -1,0 +1,16 @@
+{
+  "version": "field-v1",
+  "weights": "7a5511b6b92c49182da55e8e8df69e13534f091eb825308e22527af940e67e81",
+  "crops": [1.4, 1.8],
+  "reviewUncertainty": 0.30,
+  "minOverlap": 0.55,
+  "minScore": 0.60,
+  "minGain": 0.05,
+  "strongScore": 0.80,
+  "confidentClass": 0.83,
+  "consensusClass": 0.68,
+  "manualWarning": 0.60,
+  "minimumNetCorrect": 2,
+  "maxClassRecallLoss": 0.02,
+  "maxExtraMedianMs": 80
+}

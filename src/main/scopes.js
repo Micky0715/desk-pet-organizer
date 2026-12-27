@@ -192,7 +192,7 @@ class Scopes {
     if (stale()) throw new Error('预览已过期，请重新预览');
     this.preview = { id, plan, desktop };
     return { ...describePlan(plan), archiveMode, layout: desktop && { available: desktop.available,
-      reason: desktop.reason, count: desktop.view?.icons.length, overlap:desktop.overlap } };
+      reason: desktop.reason, count: desktop.view?.icons.length, hidden:!!desktop.view?.hidden, overlap:desktop.overlap } };
   }
 
   async retarget({workspace,previewId,ids},target) {

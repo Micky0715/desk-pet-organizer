@@ -40,6 +40,37 @@ test('the entire window stays inside work areas at edges and across mixed-DPI mo
   assert.deepEqual(dragPosition(drag,{x:-1279,y:-50},screen), {x:-1280,y:-50});
   assert.deepEqual(dragPosition(drag,{x:500,y:420},screen,{width:221,height:251}), {x:400,y:270});
 });
+test('symmetric drags at 175% do not accumulate coordinate rounding across gestures',()=>{
+  for(const factor of [1.25,1.5,1.75]){
+    let pos={x:611,y:317};
+    const point=(x,y)=>({x:Math.round(x/factor),y:Math.round(y/factor),
+      physical:{x,y,id:1,scale:factor}});
+    for(const axis of ['x','y'])for(const amount of [2,13,64,85,91,140]){
+      for(let i=0;i<32;i++){
+        const x=Math.round((pos.x+110)*factor),y=Math.round((pos.y+166)*factor);
+        const delta=amount*(i%2===0?-1:1);
+        const d=startDrag(pos,point(x,y));
+        const move=dragPosition(d,point(x+(axis==='x'?delta:0),y+(axis==='y'?delta:0)),screen);
+        if(amount===2)assert.equal(move,null);
+        else pos=move;
+      }
+      assert.deepEqual(pos,{x:611,y:317});
+    }
+  }
+});
+
+test('unrelated samples, a late pointer-down and monitor transitions retain DIP clamping',()=>{
+  const src={x:411,y:283,physical:{x:700,y:440,id:1,scale:1.75}};
+  for(const p of [
+    {...src.physical,x:0}, {...src.physical,x:712,id:2}, {...src.physical,x:715,scale:1.25},
+  ]){
+    const d=startDrag({x:301,y:117},src);
+    assert.deepEqual(dragPosition(d,{x:422,y:283,physical:p},screen),{x:312,y:117});
+  }
+  const delayed=startDrag({x:301,y:117},src,{x:333,y:283});
+  assert.deepEqual(dragPosition(delayed,src,screen),{x:379,y:117});
+});
+
 test('resume clamps saved positions and recovers disconnected or corrupt coordinates', () => {
   assert.deepEqual(visiblePosition(screen,{x:485,y:-178}), {x:485,y:0});
   assert.deepEqual(visiblePosition(screen,{x:-600,y:25}), {x:-600,y:25});

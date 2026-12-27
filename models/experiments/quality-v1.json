@@ -1,0 +1,17 @@
+{
+  "purpose": "review-only",
+  "model": "pet-head-v1",
+  "formula": "mean peak logit + 0.70 * mean of log width and height, both views",
+  "warningCut": 0,
+  "disconnectedPeaks": 4,
+  "disjointMeaning": "Selections disagree. Ask user to check a single face.",
+  "gates": {
+    "minWarnNegative": 0.55,
+    "maxWarnSingle": 0.22,
+    "changeProposals": 0,
+    "changeSpecies": 0
+  },
+  "primary": "0d0ce6f8799bc84e8acb568d1b9b891853d1cc822f9a1d6a4d084fc7e24e109f",
+  "negativeCalibration": "d56b0b7a9c3efa88577c95180faa26cc3b535095146ce1ff00f636c6f765a523",
+  "holdout": "4b9fd91482eabef22116af7d6215235a28a4d1c80dced82191ba36c78b0768a8"
+}

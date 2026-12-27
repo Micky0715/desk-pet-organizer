@@ -100,7 +100,9 @@ async function run(){
  }
  const result={provider,checksum,coldMs,peakRssMiB,sourceSha256:isOld?sha(code):undefined,all:summary(measured),subsets,measured};
  if(verify)console.log('Matched all',measured.length,'original PNGs byte for byte');
- fs.writeFileSync(dir('reports',label+(verify?'-verify':'')+'.json'),JSON.stringify(result,null,2)+'\n');
+ const separate=process.argv.find(a=>a.startsWith('--report='))?.slice(9);
+ const destination=separate||dir('reports',label+(verify?'-verify':'')+'.json');
+ fs.writeFileSync(destination,JSON.stringify(result,null,2)+'\n',separate?{flag:'wx'}:{});
  const s=subsets.test||subsets.development;
  console.log(JSON.stringify({n:s.n,coldMs,peakRssMiB,ms:s.ms,iou:s.iou.mean,bf:s.boundaryF1.mean,proxy:s.proxyUsable}));
 }

@@ -1,0 +1,181 @@
+{
+  "source": "buddy",
+  "phases": [
+    {
+      "name": "still",
+      "ms": 20013.244,
+      "cpu": 0.025,
+      "samples": 21,
+      "first": 328.691,
+      "last": 328.734,
+      "main": 118.376,
+      "mainMax": 118.426,
+      "renderers": 81.482,
+      "renderersMax": 81.695,
+      "total": 328.7,
+      "totalMax": 328.93
+    },
+    {
+      "name": "animated",
+      "ms": 20004.84,
+      "cpu": 0.403,
+      "samples": 21,
+      "first": 329.074,
+      "last": 341.281,
+      "main": 119.952,
+      "mainMax": 129.254,
+      "renderers": 84.116,
+      "renderersMax": 85.844,
+      "total": 332.94,
+      "totalMax": 341.758
+    },
+    {
+      "name": "frames",
+      "ms": 6006.815,
+      "cpu": 0.598,
+      "samples": 16,
+      "first": 341.348,
+      "last": 337.48,
+      "main": 117.808,
+      "mainMax": 127.277,
+      "renderers": 86.696,
+      "renderersMax": 87.426,
+      "total": 333.383,
+      "totalMax": 342.105
+    },
+    {
+      "name": "drag",
+      "ms": 8819.869,
+      "cpu": 2.619,
+      "samples": 23,
+      "first": 337.488,
+      "last": 357.211,
+      "main": 126.354,
+      "mainMax": 141.477,
+      "renderers": 90.949,
+      "renderersMax": 93.633,
+      "total": 346.376,
+      "totalMax": 362.109
+    },
+    {
+      "name": "panelOpen",
+      "ms": 7662.212,
+      "cpu": 1.07,
+      "samples": 20,
+      "first": 357.242,
+      "last": 343.711,
+      "main": 134.687,
+      "mainMax": 149.313,
+      "renderers": 181.906,
+      "renderersMax": 195.758,
+      "total": 455.161,
+      "totalMax": 483.012
+    },
+    {
+      "name": "panelCycles",
+      "ms": 16333.74,
+      "cpu": 2.243,
+      "samples": 41,
+      "first": 343.715,
+      "last": 377.742,
+      "main": 125.676,
+      "mainMax": 134.734,
+      "renderers": 134.829,
+      "renderersMax": 194.133,
+      "total": 413.138,
+      "totalMax": 477.625
+    },
+    {
+      "name": "panelClosed",
+      "ms": 10012.189,
+      "cpu": 0.494,
+      "samples": 11,
+      "first": 377.758,
+      "last": 362.957,
+      "main": 123.909,
+      "mainMax": 134.438,
+      "renderers": 90.261,
+      "renderersMax": 90.75,
+      "total": 363.438,
+      "totalMax": 377.891
+    },
+    {
+      "name": "scan100",
+      "ms": 386.592,
+      "cpu": 8.825,
+      "samples": 4,
+      "first": 364.152,
+      "last": 367.211,
+      "main": 124.489,
+      "mainMax": 126.336,
+      "renderers": 91.671,
+      "renderersMax": 92.32,
+      "total": 364.62,
+      "totalMax": 367.211
+    },
+    {
+      "name": "scan1000",
+      "ms": 2271.638,
+      "cpu": 7.885,
+      "samples": 17,
+      "first": 367.887,
+      "last": 379.223,
+      "main": 129.156,
+      "mainMax": 135.734,
+      "renderers": 94.209,
+      "renderersMax": 96.914,
+      "total": 371.911,
+      "totalMax": 379.684
+    },
+    {
+      "name": "ocr",
+      "ms": 2712.845,
+      "cpu": 8.507,
+      "samples": 12,
+      "first": 379.57,
+      "last": 468.391,
+      "main": 208.28,
+      "mainMax": 241.609,
+      "renderers": 97.091,
+      "renderersMax": 97.285,
+      "total": 453.872,
+      "totalMax": 487.035
+    },
+    {
+      "name": "residence",
+      "ms": 1800009.035,
+      "cpu": 0.509,
+      "samples": 181,
+      "first": 468.414,
+      "last": 82.594,
+      "main": 59.396,
+      "mainMax": 224.445,
+      "renderers": 45.48,
+      "renderersMax": 98.371,
+      "total": 136.387,
+      "totalMax": 468.414
+    }
+  ],
+  "startup": 1585,
+  "frames": {
+    "frames": 361,
+    "hz": 60.003,
+    "p50": 16.7,
+    "p95": 16.8,
+    "over34": 0
+  },
+  "still": {
+    "paints": 1,
+    "rate": 0.05
+  },
+  "animated": {
+    "paints": 168,
+    "rate": 8.399
+  },
+  "worker": {
+    "starts": 1,
+    "stops": 1,
+    "releaseMs": 90006.475,
+    "exitMs": 90039.713
+  }
+}

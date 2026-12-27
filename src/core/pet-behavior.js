@@ -23,7 +23,7 @@ class PetBehaviorController {
     this.clock=clock;
     this.options={...defaults,...options};
     this.change=change;
-    this.quiet=()=>this.options.quiet||quiet();
+    this.quiet=()=>this.options.quiet||quiet(!!this.traveling||priorities[this.state]>=3);
     this.lastActive=this.clock.now();
     this.direction=direction;
     this.random=random;

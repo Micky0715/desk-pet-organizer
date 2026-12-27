@@ -91,6 +91,68 @@ test('Windows copy guard, switching volumes and streaming verification also appl
   assert.ok((await j.undo(b.id)).results[0].ok);assert.equal(i.restoredProof.sha256,i.sourceProof.sha256);
   assert.equal(fs.readFileSync(f.file,'utf8'),content);
 });
+test('cross-volume undo preserves creation and write times in the verified checkpoint',async t=>{
+  if(process.platform!=='win32')return t.skip('Win32 handle metadata');
+  const f=make(t),j=new Journal(f.log,{...realFs,rename:exdev});
+  fs.utimesSync(f.file,1501234567.313,1571122334.551);
+  const times=file=>{
+    const {birthtimeNs,mtimeNs}=fs.statSync(file,{bigint:true});
+    return [String(birthtimeNs),String(mtimeNs)];
+  };
+  const initial=times(f.file);
+  await new Promise(resolve=>setTimeout(resolve,60));
+  const b=await j.startBatch({scanDir:f.dir});
+  const i=await j.move(b,f.entry,f.out,{strict:true});
+  assert.equal(i.status,'moved',i.error);
+  assert.deepEqual(times(i.dest),initial);
+  assert.deepEqual([i.intent.copy.birthNs,i.intent.copy.mtimeNs],initial);
+  const restarted=new Journal(f.log).load();
+  assert.ok((await restarted.undo(b.id)).results[0].ok);
+  assert.deepEqual(times(f.file),initial);
+  assert.equal(fs.readFileSync(f.file,'utf8'),content);
+});
+test('an existing directory is pinned in the flushed intent and verified before rename',async t=>{
+  const f=make(t);
+  fs.mkdirSync(f.out);
+  let intent;
+  const j=new Journal(f.log,{...realFs,rename:async(src,dest)=>{
+    intent=new Journal(f.log).load().batches()[0].items[0];
+    return realFs.rename(src,dest);
+  }});
+  const b=await j.startBatch({scanDir:f.dir});
+  const item=await j.move(b,f.entry,f.out);
+  assert.equal(item.status,'moved',item.error);
+  assert.equal(intent.status,'moving');
+  assert.ok(intent.targetIdentity);
+  assert.equal(intent.targetIdentity,item.targetIdentity);
+  assert.deepEqual(intent.sourceProof,item.sourceProof);
+  assert.equal(new Journal(f.log).load().getBatch(b.id).items[0].status,'moved');
+  assert.ok((await j.undo(b.id)).results[0].ok);
+  assert.ok(fs.statSync(f.out).isDirectory());
+});
+
+test('even a direct move cannot adopt a replacement after the first durable intent',async t=>{
+  const f=make(t),j=new Journal(f.log);
+  fs.mkdirSync(f.out);
+  const b=await j.startBatch({scanDir:f.dir});
+  const save=j.save.bind(j);
+  let changed=false;
+  j.save=async()=>{
+    await save();
+    if(!changed){
+      changed=true;
+      fs.renameSync(f.out,path.join(f.root,'first'));
+      fs.mkdirSync(f.out);
+    }
+  };
+  const item=await j.move(b,f.entry,f.out);
+  assert.ok(changed);
+  assert.equal(item.status,'failed');
+  assert.match(item.error,/替换/);
+  assert.equal(fs.readFileSync(f.file,'utf8'),content);
+  for(const p of [f.out,path.join(f.root,'first')])assert.deepEqual(fs.readdirSync(p),[]);
+});
+
 test('a replaced destination during the cross-volume checkpoint receives no bytes',async t=>{
   const f=make(t),j=new Journal(f.log,{...realFs,rename:exdev});
   const b=await j.startBatch({scanDir:f.dir});

@@ -203,6 +203,25 @@ test('neither scope swaps a different icon onto a namesake in an otherwise ident
   }
 });
 
+test('late Explorer refresh on a resumed undo settles before the first write',async()=>{
+  const items=Array.from({length:35},(_,i)=>({src:'doc-'+i+'.txt',status:'undone'}));
+  const before=view(items.map((i,n)=>slot(iconId(i.src),n+40)));
+  const returned=view(before.icons.map((i,n)=>slot(i.id,n)));
+  const {api,batch,shell,journal}=fixture(before,returned,{items});
+  shell.onRead=function(){
+    if(this.reads<7)this.current=view(returned.icons.slice(0,this.reads===6?35:this.reads*6));
+  };
+  shell.onWrite=function(moves){
+    assert.equal(this.reads,7,'wait for a stable complete listing');
+    assert.equal(moves.length,35);
+    this.current=withMoves(this.current,moves);
+  };
+  await api.restore(journal,batch,false,{snapshot:true,fresh:before.icons.slice(6).map(i=>i.id)});
+  assert.equal(batch.layout.phase,'restored');
+  assert.equal(batch.layout.verified,35);
+  assert.equal(shell.writes.length,1);
+});
+
 test('unstable listings and missing fresh returns defer Shell writes until a clean retry',async()=>{
   for(const unstable of [true,false]){
     const before=view([slot('a',0),slot('b',1)]);

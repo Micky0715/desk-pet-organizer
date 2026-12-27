@@ -71,24 +71,25 @@ function combine(direct,reverse,width){
   const box=Object.fromEntries(['x','y','w','h'].map(k=>[k,blend(a[k],b[k])]));
   return {box,score:blend(direct.score,reverse.score),body:species(probability),probability};
 }
-async function createHead(file=modelFile()){
+async function createHead(file=modelFile(),{review=true}={}){
   const {sha256,bytes}=require('./head-model.json');
   const raw=await fs.readFile(file);
   if(raw.length!==bytes||createHash('sha256').update(raw).digest('hex')!==sha256)throw Error('头部模型校验失败');
   const ort=require('onnxruntime-node');
   const session=await ort.InferenceSession.create(raw,{executionProviders:['cpu'],intraOpNumThreads:2,
     interOpNumThreads:1,executionMode:'sequential',enableMemPattern:false,logSeverityLevel:3});
-  async function forward(inputs){
+  async function forward(inputs,measurements){
     const rgb=new ort.Tensor('float32',inputs.input,[1,3,side,side]);
     let out;
     try{
       out=(await session.run({rgb})).proposals;
       if(out.dims.join()!=='1,6,20,20')throw Error('头部模型输出无效');
+      if(measurements)measurements.push(require('./head-evidence').measure(out.data));
       return {peak:decodeProposals(out.data,inputs),local:decodeProposals(out.data,inputs,true)};
     }finally{out?.dispose();rgb.dispose();}
   }
-  async function compare(image){
-    const inputs=inputFor(image),direct=await forward(inputs),reverse=await forward(reflect(inputs));
+  async function compare(image,measurements){
+    const inputs=inputFor(image),direct=await forward(inputs,measurements),reverse=await forward(reflect(inputs),measurements);
     const fused=combine(direct.local,reverse.local,image.width);
     // On the development set a second view improves the rectangle, while
     // the unreflected local vote classifies cats and dogs more accurately.
@@ -99,6 +100,20 @@ async function createHead(file=modelFile()){
     const selected=same?{...fused,body:direct.local.body,probability:direct.local.probability}:fused;
     return {...direct,flip:combine(direct.peak,reverse.peak,image.width),fused,selected};
   }
-  return {compare,async locate(image){return (await compare(image)).selected;},dispose:()=>session.release()};
+  async function locate(image){
+    const maps=review?[]:undefined;
+    const variants=await compare(image,maps);
+    if(!review||!variants.selected)return variants.selected;
+    try{
+      const {indicators,prompt}=require('./head-evidence');
+      const hint=prompt(indicators(maps));
+      const selected=await require('./head-review').recheck({compare},image,variants);
+      return hint?{...selected,hint}:selected;
+    }catch{
+      // Memory pressure on a secondary pass must not erase a usable proposal.
+      return variants.selected;
+    }
+  }
+  return {compare,locate,dispose:()=>session.release()};
 }
 module.exports={modelFile,inputFor,decodeProposals,combine,createHead};

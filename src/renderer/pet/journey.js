@@ -51,9 +51,12 @@
       add('NOTICE',190,from,approach);
       add('PREPARE',150,from,approach);
       add('RUNNING',clamp(distance(from,sourceFoot)*.48,425,895),sourceFoot,approach);
-      add('PICKING_UP',345,from,cart?dir:source.x<from.x?-1:1);
+      // Turn before reaching so the cargo stays in the same paw through takeoff.
+      add('PICKING_UP',430,from,dir);
       add('CARRYING',clamp(distance(from,targetFoot)*.59,610,1020)*(heavy?1.21:1),targetFoot);
-      add('DROPPING',355);
+      add('DROPPING',410);
+      const unload=frames.at(-1),ride=frames.at(-2);
+      unload.wheelDistance=distance(ride.from,ride.to);
       add('DELIVERED',202);
       if(r===routes[Math.min(routes.length,simple?1:3)-1]){
         add('RETURNING',clamp(distance(from,home)*.44,335,765),home,home.x<from.x?-1:1);
@@ -75,12 +78,21 @@
     const arc=4*u*(1-u);
     if(travel)a.y-=Math.min(unit*.18,distance(from,to)*.065,Math.max(0,a.y-unit*1.10))*arc;
     const picking=action==='PICKING_UP',dropping=action==='DROPPING';
-    const hold=action==='CARRYING'||picking&&u>.39||dropping&&u<.7 ? (cart?'cart':'file'):null;
+    const hold=action==='CARRYING'||picking&&u>.24||dropping&&u<.81 ? (cart?'cart':'file'):null;
     const steps=distance(from,to)/unit;
     const actorPose=pose(action==='RETURNING'?'RUNNING':action,t,{direction:f.direction,
       heavy:f.heavy,undo:f.r.undo,duration:f.duration,clock:time,
       stride:v*clamp(steps*1.27,1.55,6),speed:travel?Math.min(1,arc*2.2):0});
-    if(picking||dropping)actorPose.gaze=f.direction*.76;
+    if(picking||dropping){
+      actorPose.gaze=f.direction*.76;
+      actorPose.grasp=picking?ease((u-.24)/.34):1-ease((u-.53)/.28);
+    }
+    if(travel){
+      const launch=Math.max(0,1-u/.16),land=Math.max(0,(u-.83)/.17);
+      // Carry the anticipation and landing into the adjacent keyframes.
+      actorPose.crouch+=.13*launch+.18*Math.sin(land*Math.PI);
+      actorPose.angle+=f.direction*(.031*launch-.048*land)*actorPose.stride;
+    }
     let size=unit;
     if(f.near){
       if(action==='NOTICE'&&f.start===0)size=mix(150,unit,v);
@@ -127,9 +139,13 @@
     return [a,a.f.source,a.f.target].map(({x,y})=>[x-s*1.25,y-s*1.50,s*2.5,s*2.25]);
   }
   const colors={image:'#237c91',sheet:'#218258',archive:'#8158b6',report:'#d7534b',document:'#4578c7'};
-  function paper(c,at,type,k,angle=0){
+  function paper(c,at,type,k,angle=0,icon=null){
     if(k<=0)return;
     c.save();c.translate(at.x,at.y);c.scale(k,k);c.rotate(angle);
+    if(icon){
+      c.drawImage(icon,-35,-35,70,70);
+      c.restore();return;
+    }
     const accent=colors[type]||colors.document;
     line(c,[[-28,-34],[10,-34],[28,-16],[28,35],[-28,35],[]],'white','#403831',3.8);
     line(c,[[10,-33],[10,-16],[27,-16]],'#c2e0ec','#403831',2.8);
@@ -159,29 +175,57 @@
     c.restore();
   }
 
-  function trolley(c,a,load){
+  function wheelAngle(a){
+    // Rotate by travelled distance / wheel radius in the cart's local
+    // frame. Keep rotation continuous across the hand-off to unloading.
+    const {f,size,v}=a;
+    const distancePx=f.wheelDistance??(f.from&&f.to?distance(f.from,f.to):size);
+    const fraction=a.action==='CARRYING'?v:a.action==='DROPPING'?1:0;
+    return distancePx*fraction*240/(size*12);
+  }
+  function propScale(source='builtin',heavy=false){
+    if(source==='builtin')return heavy?1.02:.88;
+    return heavy?.85:.71;
+  }
+  function trolley(c,a,load,anchor=null){
     const {x,y,f,v,size}=a;
     const {dir,r}=f;
     c.save();c.translate(x,y);c.scale(dir*size/240,size/240);
     const arriving=a.action==='PICKING_UP',leaving=a.action==='DROPPING';
     c.globalAlpha=arriving?ease(v*4):leaving?ease((1-v)*4):1;
+    const spin=wheelAngle(a);
+    const lean=a.action==='CARRYING'?Math.sin(2*Math.PI*clamp(v))*.067:0;
     for(const wx of [101,166]){
       oval(c,wx,-12,12,12,'#40544b','#302a29',4);
       oval(c,wx,-12,6,6,'#fff5d7');
-      const spin=a.action==='CARRYING'?v*20:0;
-      oval(c,wx+2*Math.cos(spin),-12+3*Math.sin(spin),2,2,'#226a54');
+      for(const angle of [spin,spin+Math.PI]){
+        line(c,[[wx,-12],[wx+9*Math.cos(angle),-12+9*Math.sin(angle)]],null,'#78bfaa',2.6);
+      }
+      oval(c,wx,-12,2.5,2.5,'#184b3e');
+    }
+    // The user-defined hand on a drawing or full-body sticker is fixed
+    // to the image, even on a leftward journey. Join it to the cart with
+    // a short flexible tow strap. Never flip a photograph to move its paw.
+    if(anchor){
+      const ax=(anchor.x-x)*dir*240/size,ay=(anchor.y-y)*240/size;
+      const strap=[[ax,ay],[(ax+56)/2,Math.max(ay,-59)+9,56,-59]];
+      line(c,strap,null,'#44352a',8);
+      line(c,strap,null,'#f5bf69',3.5);
+      oval(c,ax,ay,6,6,'#ffda91','#44352a',3);
     }
     line(c,[[51,-59],[72,-59],[87,-27],[184,-27]],null,'#44352a',7);
-    if(load>.01)for(let n=0;n<3;n++){
-      c.save();c.translate(113+23*n,-61-6*(n%2));c.scale(dir,1);
-      paper(c,{x:0,y:0},r.fileType,.83*load,(n-1)*.26);
+    if(load>.01)for(let n=0;n<Math.min(3,r.count);n++){
+      const centre=n-(Math.min(3,r.count)-1)*.5;
+      c.save();c.translate(136+21*centre-lean*48,-40-23*load-6*(n%2));c.scale(dir,1);
+      paper(c,{x:0,y:0},r.fileType,.77*load,dir*(centre*.19+lean));
       c.restore();
     }
     line(c,[[79,-57],[193,-57],[183,-21],[87,-21],[]],'#6bc7a7','#453731',4.5);
     line(c,[[89,-50],[180,-50]],null,'#b5ecd6',4);
     c.translate(136,-37);c.scale(dir,1);
     c.fillStyle='#133c31';c.textAlign='center';c.textBaseline='middle';c.font='bold 23px Segoe UI,Arial,sans-serif';
-    c.fillText('×'+r.count,0,1,80);
+    if(load>.50)c.fillText('×'+r.count,0,1,80);
+    else line(c,[[-8,0],[8,0]],null,'#33856a',4);
     c.restore();
   }
   function drawJourney(c,trip,ms,costume={}){
@@ -196,17 +240,18 @@
     const showSource=!delivered&&!dropping&&!carrying&&action!=='RETURNING';
     const k=unit/222;
     const pulse=delivered?Math.sin(u*Math.PI):0;
+    const iconScale=r.icon&&Number.isFinite(r.iconSize)?clamp(r.iconSize,16,96)/70:k;
     c.save();c.lineJoin=c.lineCap='round';
     if(showSource){
       const glow=action==='NOTICE'?v:picking?1-v:1;
       oval(c,source.x,source.y,unit*.245,unit*.245,'rgba(255,233,140,.36)','#fff3af',3.2*glow+.1);
       if(r.undo)folder(c,source,k*(picking?1-v:1));
-      else if(!picking)paper(c,source,r.fileType,k,-.075);
+      else if(!picking)paper(c,source,r.fileType,iconScale,-.075,r.icon);
     }
     if(action!=='RETURNING'&&(f.near||carrying||dropping||delivered)){
       const show=f.near?1:carrying?ease(u*4):1;
       if(!r.undo)folder(c,target,k*show,pulse);
-      else if(delivered)paper(c,target,r.fileType,k*(1+.12*pulse));
+      else if(delivered)paper(c,target,r.fileType,iconScale*(1+.12*pulse),0,r.icon);
       if(delivered){
         oval(c,target.x,target.y,k*(48+14*v),k*(48+14*v),null,'rgba(255,252,188,'+(1-v)+')',5*k);
         star(c,target.x-37*k,target.y-24*k,11*pulse);
@@ -216,26 +261,30 @@
       drawProp:(c,grip)=>{
         if(!picking&&!carrying&&!dropping)return;
         const base=cart?{x:x+dir*unit*.56*scale,y:y-unit*.3*scale}:grip;
-        if(cart)trolley(c,a,picking?v:dropping?1-v:1);
+        const flat=costume.source==='photo'||costume.source==='draw';
+        if(cart)trolley(c,a,picking?v:dropping?1-v:1,flat?grip:null);
         if(carrying&&cart)return;
-        let paperPoint=base,scalePaper=k*(f.heavy?1.12:.95)*(picking?1+(scale-1)*v:dropping?scale+(1-scale)*v:scale);
+        const handScale=propScale(costume.source,f.heavy);
+        let paperPoint=base,scalePaper=k*handScale*scale;
         if(picking){
-          paperPoint=lerp(source,base,v);
-          paperPoint.y-=Math.sin(v*Math.PI)*unit*.036;
-          if(cart)scalePaper*=1-v;
+          const grasp=ease((u-.25)/.5);
+          paperPoint=lerp(source,base,grasp);
+          paperPoint.y-=Math.sin(grasp*Math.PI)*unit*.051;
+          scalePaper=mix(r.undo?k:iconScale,scalePaper,grasp);
+          if(cart)scalePaper*=1-grasp;
         }
         if(dropping){
-          const d=ease(clamp((u-.08)/.85));
+          const d=ease((u-.27)/.66);
           paperPoint=lerp(base,target,d);
           paperPoint.y-=Math.sin(d*Math.PI)*unit*(cart?.31:.115);
-          scalePaper*=r.undo?1:1-d*.98;
+          scalePaper=r.undo?mix(scalePaper,iconScale,d):scalePaper*(1-d*.98);
           if(cart)scalePaper*=ease(4*v);
         }
-        const tilt=dir*(Math.sin(a.t*.014-.5)*.065+(carrying?.05:dropping?.27*v:-.14*(1-v)));
-        paper(c,paperPoint,r.fileType,scalePaper,tilt);
+        const tilt=dir*(carrying?.057*a.pose.step-.058*Math.sin(v*2*Math.PI):dropping?.18*v:-.075*(1-v));
+        paper(c,paperPoint,r.fileType,scalePaper,tilt,r.icon);
       }});
     c.restore();
     return {...a,grip:result.grip};
   }
-  return {planTrip,sample,reaim,clearRegions,drawJourney,paper,folder,trolley};
+  return {planTrip,sample,reaim,clearRegions,drawJourney,paper,folder,trolley,wheelAngle,propScale};
 });

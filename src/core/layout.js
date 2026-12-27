@@ -48,6 +48,20 @@ function owner(view, pt) {
     screens.find(s=>pt.x>=s.left-dx/2 && pt.x<s.right+dx && pt.y>=s.top-dy/2 && pt.y<s.bottom+dy);
 }
 
+// On a full single-monitor grid Explorer can continue *past* the right
+// edge. These existing positions may be sources for a visible slot, never
+// new destinations for a sort. Other off-screen coordinates stay invalid.
+function overflowScreen(view,pt) {
+  if (!view.snap || view.screens.length!==1) return null;
+  const s=view.screens[0];
+  const rows=Math.floor((s.bottom-s.top)/view.dy);
+  const cols=Math.floor((s.right-s.left)/view.dx);
+  if (!rows || !cols || view.icons.length<=rows*cols) return null;
+  const limit=s.left+(1+Math.ceil(view.icons.length/rows))*view.dx;
+  return pt.y>=s.top && pt.y<s.bottom && pt.x>=s.right && pt.x<limit ? s : null;
+}
+const sortScreen=(v,p)=>owner(v,p)||overflowScreen(v,p);
+
 // Explorer reports the upper-left corner of the icon, not necessarily the
 // work area's origin. Infer its grid phase from the pre-move coordinates.
 function offset(points, axis, start, step, snapped) {
@@ -65,7 +79,7 @@ function offset(points, axis, start, step, snapped) {
 
 function grid(view, screen) {
   const {dx,dy} = view;
-  const items = view.icons.filter(i=>owner(view,i)===screen);
+  const items = view.icons.filter(i=>sortScreen(view,i)===screen);
   const x = screen.left + offset(items,'x',screen.left,dx,view.snap);
   const y = screen.top + offset(items,'y',screen.top,dy,view.snap);
   const cols = Math.floor((screen.right-screen.left)/dx);
@@ -130,7 +144,7 @@ function placement(view, screen, items, mode, eligible) {
   // Never invent an off-screen cell. For overfull desktops the Shell may
   // already be using a partial last column. Only reuse observed cells there.
   if (slots.length<movable.length) {
-    if (mode==='type') {
+    if (mode==='type' || movable.some(p=>!owner(view,p))) {
       // A type sort must not send a formerly visible item into an already
       // clipped overflow column. Leave any unavoidable excess at the edge.
       const excess=movable.length-slots.length;
@@ -163,7 +177,7 @@ function arrange(before, now, mode, eligible) {
   compatible(before,now);
   const groups = new Map(before.screens.map(s=>[s,[]]));
   for (const i of now.icons) {
-    const screen = owner(before,i);
+    const screen = sortScreen(before,i);
     if (!screen) throw new Error('部分图标在屏幕工作区之外，请检查显示设置');
     groups.get(screen).push(i);
   }
@@ -179,7 +193,7 @@ function arrange(before, now, mode, eligible) {
 // anywhere. Require an unchanged set of icons, identical counts at every
 // coordinate and zero differences outside the batch.
 function originalGridPermutation(before,now,current,ids) {
-  if (!now.snap || now.icons.length!==before.icons.length || !overlapCount(before)) return null;
+  if (!now.snap || now.icons.length!==before.icons.length) return null;
   const counts=new Map();
   const moves=[];
   for (const old of before.icons) {
@@ -217,13 +231,18 @@ function replayCells(before,now,current,ids) {
 // A swap or a cycle is valid. Never displace an unrelated occupant. In full
 // replay a blocked original can take the last vacated slot in its own chain,
 // so one new item need not prevent all the other originals from returning.
-function restorePlan(before,now,ids,{snapshot=false,allowShared=true}={}) {
+function restorePlan(before,now,ids,{snapshot=false,allowShared=true,allowOverflow=true}={}) {
   compatible(before,now);
   const current = new Map(now.icons.map(i=>[i.id,i]));
   const replay=snapshot ? replayCells(before,now,current,ids) : null;
   if (replay && !allowShared) replay.shared.clear();
-  const permutation=!snapshot && allowShared && originalGridPermutation(before,now,current,ids);
-  if (permutation) return {moves:permutation,missing:[],blocked:[]};
+  const remote=before.icons.filter(p=>!owner(before,p));
+  const overflow=remote.length>0 && allowOverflow && remote.every(p=>overflowScreen(before,p));
+  const shared=overlapCount(before)>0;
+  if ((!shared || allowShared) && (overflow || (!remote.length && !snapshot && shared))) {
+    const perm=originalGridPermutation(before,now,current,ids);
+    if (perm) return {moves:perm,missing:[],blocked:[],...(overflow?{permutation:true}:{})};
+  }
   const moves = new Map();
   const missing = [], blocked = new Set(), duplicate = new Set();
   const used = new Map();
@@ -232,6 +251,9 @@ function restorePlan(before,now,ids,{snapshot=false,allowShared=true}={}) {
     if (!ids.has(p.id)) continue;
     if (!current.has(p.id)) { missing.push(p.id); continue; }
     if (samePoint(p,current.get(p.id))) continue;
+    // No safe permutation. Leave overflow alone and still recover every
+    // independent chain of visible positions.
+    if (!owner(before,p)) { blocked.add(p.id); continue; }
     const key=keyOf(p);
     const previous=used.get(key);
     if (replay?.shared.has(key)) {
@@ -307,7 +329,7 @@ function projectFolders(before, entries) {
       used.set(first,1);
     }
     const removed=items.get(fileId);
-    if (removed && owner(before,removed)===screen) {
+    if (removed && sortScreen(before,removed)===screen) {
       const cell=slot(removed);
       if(used.get(cell)>1) used.set(cell,used.get(cell)-1);
       else {
@@ -329,7 +351,7 @@ function diagram(before, projected, mode) {
     const g = grid(before,screen);
     const point = (p,kind)=>[g.col(p),g.row(p),kind];
     const start = g.items.map(i=>point(i,i.kind));
-    const end = projected.icons.filter(i=>owner(before,i)===screen).map(i=>point(placed.get(i.id)||i,i.kind));
+    const end = projected.icons.filter(i=>sortScreen(before,i)===screen).map(i=>point(placed.get(i.id)||i,i.kind));
     const cols = Math.max(g.cols, ...start.map(i=>i[0]+1), ...end.map(i=>i[0]+1));
     const free = Math.max(0,g.cols-Math.max(0,...end.map(p=>p[0]+1)));
     return {cols,rows:g.rows,start,end,free};

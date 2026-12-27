@@ -4,30 +4,51 @@ const {BrowserWindow,screen,ipcMain,nativeTheme}=require('electron');
 const {CarryOperation,project}=require('./carry-events');
 const {planTrip}=require('../renderer/pet/journey');
 const {isQuiet}=require('./quiet');
+const {startTypeIcons}=require('./type-icons');
 
 const REAL='REAL_DESKTOP_ANIMATION',SIM='SIMULATED_DESKTOP_ANIMATION',LOCAL='FALLBACK_ANIMATION';
 let shellApi;
 // Do not inspect titles, screenshots or the contents of any external window.
 // A foreground change ends a screen-wide performance even mid-flight.
-function desktopInFront(){
+function desktopInFront(pet,panel,folded){
   if(process.platform!=='win32')return false;
   try{
     if(!shellApi){
       const user=require('koffi').load('user32.dll');
       shellApi={active:user.func('void * __stdcall GetForegroundWindow()'),
+        // A POINT is passed by value in one 64-bit register on Win64.
+        hit:user.func('void * __stdcall WindowFromPoint(int64_t)'),
+        root:user.func('void * __stdcall GetAncestor(void *, unsigned int)'),
         name:user.func('int __stdcall GetClassNameW(void *, void *, int)')};
     }
     const name=Buffer.alloc(256);
-    const n=shellApi.name(shellApi.active(),name,name.length/2);
-    return n>0&&['WorkerW','Progman'].includes(name.toString('utf16le',0,n*2));
+    const windowClass=h=>{
+      const n=h&&shellApi.name(h,name,name.length/2);
+      return n?name.toString('utf16le',0,n*2):'';
+    };
+    const desktop=kind=>kind==='WorkerW'||kind==='Progman';
+    const active=windowClass(shellApi.active());
+    if(desktop(active))return true;
+    // On minimize Windows sometimes leaves the taskbar active. Accept that
+    // only for the explicit one-shot option on an exposed desktop. No focus
+    // changes, titles, screenshots, file names or retained window handles.
+    if(!folded||!panel?.isMinimized()||!['Shell_TrayWnd','Shell_SecondaryTrayWnd'].includes(active))return false;
+    const area=screen.getDisplayMatching(pet.getBounds()).workArea;
+    const mascot=pet.getNativeWindowHandle().readBigUInt64LE();
+    return [[.5,.5],[.25,.25],[.25,.75],[.75,.25],[.75,.75]].every(([u,v])=>{
+      const p=screen.dipToScreenPoint({x:area.x+Math.floor(area.width*u),y:area.y+Math.floor(area.height*v)});
+      const point=BigInt(p.y)<<32n|BigInt(p.x>>>0);
+      const root=shellApi.root(shellApi.hit(point),2);
+      return root&&(desktop(windowClass(root))||BigInt(require('koffi').address(root))===mascot);
+    });
   }catch{return false;}
 }
 
 const environment={
   screens:()=>screen,simulated:false,
-  foreground:(pet,panel)=>{
+  foreground:(pet,panel,folded)=>{
     const f=BrowserWindow.getFocusedWindow();
-    return f?f===pet||f===panel:desktopInFront();
+    return f?f===pet||f===panel:desktopInFront(pet,panel,folded);
   },
   // Test and recording harnesses install observers in the main process.
   // No progress publisher or replay interface is exposed via renderer IPC.
@@ -42,12 +63,13 @@ function place(routes,pet,world){
   const mapped=routes.map(r=>({...r,sourcePosition:project(r.sourcePosition,stage),targetPosition:project(r.targetPosition,stage)}));
   const id=mapped[0]?.sourcePosition?.display;
   if(id==null||mapped.some(r=>r.sourcePosition?.display!==id||r.targetPosition?.display!==id))return null;
-  const bounds=stage.getAllDisplays().find(d=>d.id===id)?.workArea;
+  const display=stage.getAllDisplays().find(d=>d.id===id);
+  const bounds=display?.workArea;
   if(!bounds||bounds.width<420||bounds.height<300)return null;
   const relative=({x,y})=>({x:x-bounds.x,y:y-bounds.y});
   const home=world.home||relative({x:pet.x+Math.round(pet.width/2),y:pet.y+pet.height-8});
   if(home.x<70||home.y<147||home.x>bounds.width-70||home.y>bounds.height+2)return null;
-  return {bounds,home,routes:mapped.map(r=>({...r,sourcePosition:relative(r.sourcePosition),targetPosition:relative(r.targetPosition)}))};
+  return {bounds,home,scale:display.scaleFactor||1,routes:mapped.map(r=>({...r,sourcePosition:relative(r.sourcePosition),targetPosition:relative(r.targetPosition)}))};
 }
 
 class CarrySurface {
@@ -71,10 +93,11 @@ class CarrySurface {
   }
   enabled(){
     const opt=this.options();
-    return this.visible()&&live(this.pet())&&opt.carry!==false&&!opt.quiet&&!opt.reduced&&!isQuiet()&&
+    return this.visible()&&live(this.pet())&&opt.carry!==false&&!opt.quiet&&!opt.reduced&&!isQuiet(true)&&
       !(nativeTheme.prefersReducedMotion&&!this.world.simulated);
   }
-  allowed(){return this.world.foreground(this.pet(),this.panel());}
+  folded(){if(this.session)this.session.folded=true;}
+  allowed(){return this.world.foreground(this.pet(),this.panel(),this.session?.folded);}
   get busy(){return !!this.session;}
   begin({undo=false,before}={}){
     this.cancel();
@@ -137,6 +160,9 @@ class CarrySurface {
       completed:result.completedCount,total:result.totalCount,undo:s.op.undo};
     if(!view){this.start(s);return;}
     s.monitor={batch,items,bounds:view.bounds};
+    const typeIcons=process.platform==='win32'&&mode===REAL?
+      startTypeIcons(routes,items,process.resourcesPath,(...args)=>require('electron').app.getFileIcon(...args)):{};
+    const iconSize=fileView?.size/view.scale;
     const w=this.overlay=new BrowserWindow({
       ...view.bounds,frame:false,show:false,transparent:true,resizable:false,movable:false,
       minimizable:false,maximizable:false,fullscreenable:false,focusable:false,
@@ -144,6 +170,17 @@ class CarrySurface {
       webPreferences:{preload:path.join(__dirname,'trip-preload.js'),sandbox:true,contextIsolation:true,
         nodeIntegration:false,backgroundThrottling:false,offscreen:!!this.world.offscreen}
     });
+    // Electron 45 software composition on Windows can return transparent
+    // capturePage pixels but paint an opaque white HWND. An initial Z-order
+    // transition while HIDDEN fixes the native surface. The visible overlay
+    // must never be topmost or active. Give up the trip if this is not true.
+    if(process.platform==='win32'&&!this.world.offscreen){
+      try{
+        w.setAlwaysOnTop(true);
+        w.setAlwaysOnTop(false);
+        if(w.isAlwaysOnTop())return this.startNearby(s,w);
+      }catch{return this.startNearby(s,w);}
+    }
     w.setIgnoreMouseEvents(true);
     w.webContents.setWindowOpenHandler(()=>({action:'deny'}));
     w.webContents.on('will-navigate',e=>e.preventDefault());
@@ -160,7 +197,7 @@ class CarrySurface {
     catch{gone();return;}
     if(s!==this.session||this.overlay!==w||!live(w))return;
     w.setBounds(view.bounds);
-    send(w,'trip:init',{...message,costume:this.costume()});
+    send(w,'trip:init',{...message,costume:this.costume(),typeIcons,iconSize});
   }
   // A busy Windows desktop can take seconds to allocate a renderer. Keep
   // the completed transaction and reuse its receipts for ONE local trip.

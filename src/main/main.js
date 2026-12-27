@@ -3,7 +3,8 @@ const { app, BrowserWindow, Tray, Menu, ipcMain, screen, shell, dialog, nativeIm
 const fs = require('fs');
 const path = require('path');
 const {PetBehaviorController,defaults:petDefaults,priorities}=require('../core/pet-behavior');
-const {isQuiet}=require('./quiet');
+const {isQuiet,presentationPause}=require('./quiet');
+const fullScreenPause=presentationPause();
 const {CarrySurface}=require('./carry-surface');
 const {createPetSurface}=require('./pet-surface');
 const taskEvents=require('./task-events');
@@ -19,7 +20,7 @@ const { Store, defaultRoot } = require('./store');
 const { Scopes } = require('./scopes');
 const { DesktopLayout, layoutSummary } = require('./desktop-layout');
 const { DesktopShell } = require('./desktop-shell');
-const { SIZE, visiblePosition, startDrag, dragPosition } = require('./pet-position');
+const { SIZE, visiblePosition, startDrag, dragPosition, readCursor } = require('./pet-position');
 const { resetSample } = require('./sample');
 const { createOcr } = require('./ocr');
 const { createExtractor } = require('../core/extractors');
@@ -85,6 +86,26 @@ function movementProgress(p,meta) {
   showCarry('progress',p,meta);
 }
 
+// A one-off choice in the desktop confirmation. Leave the window alone
+// until a move actually succeeds. Never minimize it again if reopened.
+function panelProgress(workspace,minimize) {
+  if(workspace!=='real'||minimize!==true)return movementProgress;
+  const panel=panelWin;
+  let handled=false;
+  return (p,meta)=>{
+    movementProgress(p,meta);
+    if(!handled&&(p.phase==='moved'||p.phase==='restored')){
+      handled=true;
+      try{
+        if(panel&&panel===panelWin&&!panel.isDestroyed()&&panel.isFocused()){
+          panel.minimize();
+          showCarry('folded');
+        }
+      }catch{/* Window state must never interrupt a file transaction. */}
+    }
+  };
+}
+
 // ---------------------------------------------------------------- helpers
 
 function userData(...p) {
@@ -134,8 +155,9 @@ function startBehavior() {
   });
   behavior.visibleChanged(false);
   quietCheck=setInterval(()=>{
+    if(!quitting&&!demo)fullScreenPause.sync(petWin,showPet);
     if(behavior.visible&&behavior.quiet()!==petStatus.quiet) behavior.emit();
-  },2800);
+  },1000);
   quietCheck.unref();
   unsubscribe=taskEvents.subscribe(event=>behavior.progress(event));
 }
@@ -182,6 +204,7 @@ function keepPetVisible() {
 }
 
 function showPet() {
+  if(!demo&&fullScreenPause.defer(petWin))return;
   petWin.showInactive();
   keepPetVisible();
 }
@@ -211,7 +234,7 @@ function saveVisiblePet(home = false) {
 }
 
 function updatePetDrag() {
-  const cursor = screen.getCursorScreenPoint();
+  const cursor = readCursor(screen,petWin);
   const bounds = petWin.getBounds();
   positionPet(dragPosition(petDrag, cursor, screen, petEnvelope), bounds);
 }
@@ -246,10 +269,11 @@ function createPetWindow(home = false) {
   }
   petWin.on('show',()=>{behavior.visibleChanged(true);syncObserver();});
   petWin.on('hide',()=>{showCarry('cancel');behavior.visibleChanged(false);syncObserver();});
-  petWin.on('closed', () => { showCarry('cancel');behavior.visibleChanged(false);syncObserver();petDrag = null; petWin = null; });
+  petWin.on('closed', () => { fullScreenPause.cancel(instance);showCarry('cancel');behavior.visibleChanged(false);syncObserver();petDrag = null; petWin = null; });
   petWin.on('close', (e) => {
     if (!quitting) {
       e.preventDefault();
+      fullScreenPause.cancel(instance);
       petWin.hide();
     }
   });
@@ -257,7 +281,7 @@ function createPetWindow(home = false) {
 
 function openPanel(tab = 'home') {
   if (panelWin && !panelWin.isDestroyed()) {
-    if (store.data.onboarded) panelWin.webContents.send('panel:goto', tab);
+    if (tab && store.data.onboarded) panelWin.webContents.send('panel:goto', tab);
     if (panelWin.isMinimized()) panelWin.restore();
     panelWin.show();
     panelWin.focus();
@@ -313,6 +337,14 @@ function findPet() {
   return { ok: true };
 }
 
+function requestQuit() {
+  // Shell menu commands may have been built before a move or undo started.
+  // Check here as well as in the visible controls.
+  if (running || changingFiles) return {ok:false,error:'正在处理文件，完成后再退出'};
+  app.quit();
+  return {ok:true};
+}
+
 function menuItems() {
   const n = pendingCount();
   const canSwitch = !running && !changingFiles;
@@ -330,14 +362,16 @@ function menuItems() {
     ...(carry?.busy?[{label:'跳过搬运动画',click:()=>showCarry('cancel')}]:[]),
     { type: 'separator' },
     {
-      label: petWin && petWin.isVisible() ? '隐藏桌宠' : '显示桌宠',
+      label: petWin && (petWin.isVisible()||fullScreenPause.pending(petWin)) ? '隐藏桌宠' : '显示桌宠',
       click: () => {
-        if (petWin && petWin.isVisible()) petWin.hide();
-        else createPetWindow();
+        if (petWin && (petWin.isVisible()||fullScreenPause.pending(petWin))) {
+          fullScreenPause.cancel(petWin);
+          petWin.hide();
+        } else createPetWindow();
         refreshTray();
       },
     },
-    { label: '退出', click: () => app.quit() },
+    { label: '退出', enabled: canSwitch, click: requestQuit },
   ];
 }
 
@@ -376,22 +410,24 @@ async function startOrganize(name, options = {}) {
   behavior.begin('WORKING','正在整理 '+scopeLabel().slice(0,18));
   dataChanged();
   try {
-    const res = await scopes.run(name, options,movementProgress);
+    const res = await scopes.run(name, options,panelProgress(name,options.minimizePanel));
     if (res.unchanged) {
       showCarry('cancel');
       behavior.reset(0,'图标已经排好，无需调整');
       return {ok:true,unchanged:true};
     }
     const moved = res.moved.length, pending = pendingCount();
-    const topicFail=res.failed.length;
+    const failed=res.failed.length,skipped=res.skipped.length;
     const layout = layoutSummary(res.batch);
-    showCarry('finish',{batch:res.batch,items:res.moved,failed:topicFail,warning:layout?.warning});
+    showCarry('finish',{batch:res.batch,items:res.moved,failed,warning:layout?.warning});
     const text = res.iconsOnly ? (layout.warning ? '图标未全部排好，点我查看' : '已排列 '+layout.changed+' 个图标，点我查看或恢复') :
+      failed ? '归档 '+moved+'，跳过 '+skipped+'，失败 '+failed+'。点我查看' :
+      layout?.warning ? '归档 '+moved+' 个，图标需核对' :
       (name === 'sample' ? '样例 · ' : '') + '已归档 ' + moved + ' 个' +
-      (topicFail ? '，'+topicFail+' 个失败，点我查看' : pending ? '，待确认 ' + pending + ' 个' : moved ? '，点我查看或恢复' : '，没有可移动的文件');
-    behavior.finish({pending,moved,failed:res.failed.length,success:!!res.iconsOnly,warning:layout?.warning,
-      text:layout?.warning && !res.iconsOnly ? '归档 '+moved+' 个，图标需核对' : text, batchId:res.batch.id,workspace:name});
-    return { ok: true, moved, pending, failed: res.failed.length, skipped: res.skipped.length, layout };
+      (pending ? '，待确认 ' + pending + ' 个' : moved ? '，点我查看或恢复' : '，没有可移动的文件');
+    behavior.finish({pending,moved,failed,success:!!res.iconsOnly,warning:layout?.warning,
+      text,batchId:res.batch.id,workspace:name});
+    return { ok: true, moved, pending, failed, skipped, layout };
   } catch (err) {
     showCarry('cancel');
     behavior.finish({failed:1,text:'整理未完成，请查看记录'});
@@ -644,10 +680,10 @@ function registerIpc() {
     return {ok:true,audit};
   });
 
-  handle('history:undo', async ({ workspace,batchId,layoutScope,iconsOnly }) => {
+  handle('history:undo', async ({ workspace,batchId,layoutScope,iconsOnly,minimizePanel }) => {
     showCarry('begin',{undo:true,before:workspace==='real'&&scopes.active==='real'&&scopes.batches('real').find(b=>b.id===batchId)});
     behavior.begin('RESTORING','咦？好吧，我再帮你搬回来。');
-    const results = await scopes.undo(workspace,batchId,movementProgress,
+    const results = await scopes.undo(workspace,batchId,panelProgress(workspace,minimizePanel),
       {snapshot:layoutScope==='snapshot',iconsOnly:iconsOnly===true});
     const ok = results.filter(r => r.ok).length;
     const batch=scopes.journal(workspace).getBatch(batchId);
@@ -702,6 +738,7 @@ function registerIpc() {
 
   handle('pet:get', () => ({ url: petImageUrl(), status: petStatus, kind: store.data.pet.kind, ...companion.detail(store.data.pet,store.data.companions) }));
   handle('pet:home', findPet);
+  editor('app:quit', requestQuit);
   handle('pet:choices', () => ({...companion.catalogue(gallery,store.data,journals.real.batches()),
     example:require('../../assets/examples/kitten-style.json'),still:behavior.options.reduced||behavior.quiet()}));
   handle('pet:save', selection => {
@@ -761,6 +798,8 @@ function registerIpc() {
     }
     if (running) return openPanel('confirm');
     if (petStatus.state==='error' && !pendingCount()) return openPanel('history');
+    // Reopen the actual result even after the short-lived bubble expires.
+    if (panelWin&&!panelWin.isDestroyed()&&panelWin.isMinimized())return openPanel(null);
     const result = pendingCount() || petStatus.batchId;
     openPanel(result ? 'confirm' : 'home');
   }
@@ -774,7 +813,7 @@ function registerIpc() {
     const local=grip && {x:Math.round(grip.x*zoom),y:Math.round(grip.y*zoom)};
     const anchor=local && local.x>=0 && local.x<content.width && local.y>=0 && local.y<content.height
       ? {x:content.x+local.x,y:content.y+local.y} : undefined;
-    petDrag=startDrag(bounds,screen.getCursorScreenPoint(),anchor);
+    petDrag=startDrag(bounds,readCursor(screen,petWin),anchor);
     behavior.drag(true);
   });
   ipcMain.on('pet:dragMove', e => {

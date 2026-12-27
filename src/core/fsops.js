@@ -107,9 +107,8 @@ async function moveExact(src, dest, impl = realFs, options = {}) {
   await options.validate?.(false);
   try {
     await impl.copyFile(src, dest, fs.constants.COPYFILE_EXCL);
-    const copied = await proof(dest,true);
+    let copied = await proof(dest,true);
     if (copied.size !== from.size || copied.sha256 !== from.sha256) throw new Error('跨盘复制校验失败');
-    await options.checkpoint?.('verified',from,copied);
     const check = async () => {
       await options.validate?.(true);
       await verify(dest,copied,true);
@@ -117,8 +116,17 @@ async function moveExact(src, dest, impl = realFs, options = {}) {
       await options.validate?.(true);
     };
     if (process.platform === 'win32' && impl.unlink === realFs.unlink) {
-      await require('./windows').commitCopy(src,dest,check);
+      await require('./windows').commitCopy(src,dest,check,async()=>{
+        const timed=await proof(dest,true);
+        if (timed.id!==copied.id || timed.size!==copied.size || timed.sha256!==copied.sha256) {
+          throw new Error('跨盘副本在核对时间时发生变化');
+        }
+        copied=timed;
+        await options.checkpoint?.('verified',from,copied);
+        await check();
+      });
     } else {
+      await options.checkpoint?.('verified',from,copied);
       await check();
       await impl.unlink(src);
     }

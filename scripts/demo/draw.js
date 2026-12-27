@@ -48,4 +48,4 @@ async function draw(c,cap) {
   await delay(280);
   return snapshots;
 }
-module.exports={draw};
+module.exports={draw,strokes};

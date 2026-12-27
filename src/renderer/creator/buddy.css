@@ -96,6 +96,7 @@
   }
   #photoEmpty .sample-strip svg { width:47px; height:28px; stroke:#58a591; stroke-width:2.5; }
   #photoEmpty .sample-strip img:last-child { transform:rotate(4deg) scale(1.15); filter:drop-shadow(0 4px 2px #51412f20); }
+  #headTag.check { background:#fff4d6; color:#754113; box-shadow:0 1px 6px #61432728; }
   #headStage:has(#headCanvas[data-view-tool=frame]) { background:#e8f0ed; }
   .head-options { justify-content:flex-start; }
   @container (height < 622px) or (width < 780px) {

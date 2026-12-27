@@ -77,20 +77,34 @@
     c.closePath();
   }
   const factory=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
-  // Die-cut border built behind the subject. The original alpha in the
-  // photo project is untouched and can be restored at any time.
+  // A fine two-tone edge stays legible on both light and dark wallpapers.
+  // Tone comes from the photo, independently of a custom coat colour.
+  // No desktop pixels are sampled and the saved mask is untouched.
+  const tones=new WeakMap();
   function outline(canvas,radius=5,make=factory) {
     const w=canvas.width,h=canvas.height;
     const silhouette=make(w,h),sg=silhouette.getContext('2d');
-    sg.drawImage(canvas,0,0);
-    sg.globalCompositeOperation='source-in';
-    sg.fillStyle='#fff9ec';sg.fillRect(0,0,w,h);
     const out=make(w,h),g=out.getContext('2d');
-    // Stroke only the silhouette. Filling the centre would seal small holes.
-    for(let i=0;i<16;i++){
-      const a=i*Math.PI/8;
-      g.drawImage(silhouette,radius*Math.cos(a),radius*Math.sin(a));
+    const rgb=tones.get(canvas)||[174,137,111];
+    const luma=.25*rgb[0]+.65*rgb[1]+.10*rgb[2];
+    const blend=(color,t)=>'rgb('+rgb.map((v,i)=>Math.round(v*(1-t)+color[i]*t)).join(',')+')';
+    const ink=blend([53,35,31],luma>184?.73:.59);
+    const rim=blend([255,242,212],luma<88?.7:.64);
+    function edge(color,r,alpha){
+      sg.globalCompositeOperation='source-over';
+      sg.clearRect(0,0,w,h);
+      sg.drawImage(canvas,0,0);
+      sg.globalCompositeOperation='source-in';
+      sg.fillStyle=color;sg.fillRect(0,0,w,h);
+      g.globalAlpha=alpha;
+      for(let i=0;i<14;i++){
+        const a=i*Math.PI/7;
+        g.drawImage(silhouette,r*Math.cos(a),r*Math.sin(a));
+      }
     }
+    edge(rim,radius,luma<88?.29:.14);
+    edge(ink,radius*(luma<88?.44:.72),.40);
+    g.globalAlpha=1;
     g.drawImage(canvas,0,0);
     silhouette.width=1;
     return out;
@@ -114,8 +128,16 @@
       top=Math.min(top,row);bottom=Math.max(bottom,row);
       if(a<145||(col+row)%3!==0)continue;
       const bin=Math.round(.245*pixels[j]+.64*pixels[j+1]+.115*pixels[j+2]);
-      histogram[bin]++;count++;
-      for(let i=0;i<3;i++)sum[bin*3+i]+=pixels[j+i];
+      // Confidence is spatial, not an attempt to infer an animal's breed.
+      // Favour dense forehead and cheek fur over fringe, iris, nose and
+      // isolated saturated blue/green background pixels.
+      const dx=Math.abs(col-side/2)/side,dy=row/side;
+      const eye=dy>.32&&dy<.62&&dx>.055&&dx<.31;
+      const core=dx<.34&&dy>.17&&dy<.81;
+      const chroma=Math.max(pixels[j+1],pixels[j+2])-pixels[j];
+      const weight=!core||a<224||chroma>30?1:eye||dx<.12&&dy>.54?2:6;
+      histogram[bin]+=weight;count+=weight;
+      for(let i=0;i<3;i++)sum[bin*3+i]+=weight*pixels[j+i];
     }
     if(right-left<3||bottom-top<3)return null;
     // Average the middle of the fur distribution, ignoring glints and shadows.
@@ -130,6 +152,7 @@
       acc+=histogram[j];
     }
     const tone=n?'#'+rgb.map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join(''):'#d8ad7f';
+    if(n)tones.set(canvas,rgb.map(c=>c/n));
     const bounds={x:left/side,y:top/side,w:(right-left+1)/side,h:(bottom-top+1)/side};
     function project(point){
       const u=point.x-x-w/2,v=point.y-y-h/2;

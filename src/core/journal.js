@@ -135,16 +135,23 @@ class Journal {
       if (path.basename(item.dest)!==file.name) item.note='目标已有同名文件，已改名为「'+path.basename(item.dest)+'」';
       item.sourceProof=await proof(file.path,needsDigest(file.name,file.size ?? 0,info.strict));
       item.intent={direction:'move',phase:'intent',from:item.sourceProof};
+      // If the destination already exists, pin it in the durable intent.
+      // There is no directory mutation to log. A replacement after this
+      // write must fail validation, not become the new "expected" target.
+      const existing=info.prepareDirectory?null:await directoryIdentity(targetDir);
+      if (existing) item.targetIdentity=existing;
       await this.save();
       if (info.validate) await info.validate();
-      const created = info.prepareDirectory ? await info.prepareDirectory() : await ensureDir(targetDir,this.impl);
-      for (const dir of created) {
-        batch.createdDirs.push(dir);
-        (batch.createdIdentities ||= {})[dir]=await directoryIdentity(dir);
+      if (!existing) {
+        const created = info.prepareDirectory ? await info.prepareDirectory() : await ensureDir(targetDir,this.impl);
+        for (const dir of created) {
+          batch.createdDirs.push(dir);
+          (batch.createdIdentities ||= {})[dir]=await directoryIdentity(dir);
+        }
+        item.targetIdentity=await directoryIdentity(targetDir);
+        if (!item.targetIdentity) throw new Error('无法确认目标文件夹身份');
+        await this.save();
       }
-      item.targetIdentity=await directoryIdentity(targetDir);
-      if (!item.targetIdentity) throw new Error('无法确认目标文件夹身份');
-      await this.save();
       const validate=async()=>{
         if (info.validate) await info.validate();
         await verifyDirectory(targetDir,item.targetIdentity);

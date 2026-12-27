@@ -51,6 +51,14 @@ test('a failed transfer, review flag or layout warning can never produce success
   f.op.cancel();f.emit(1);
   assert.equal(f.settle(),null);assert.equal(f.events.length,0);
 });
+test('hidden Explorer positions remain available for recovery but never anchor a journey',()=>{
+  const {before}=fixture();
+  const id=before.icons[0].id;
+  assert.ok(iconPoint(before,id));
+  assert.equal(iconPoint({...before,hidden:true},id),null);
+  assert.ok(iconPoint({...before,hidden:false},id));
+});
+
 test('exact coordinate direction changes for undo, heavy documents and sentinels',()=>{
   const a=fixture(),b=fixture(1,true);a.emit(1);b.emit(1);
   const r=a.settle().routes[0],u=b.settle().routes[0];
@@ -73,6 +81,14 @@ test('1000 receipts form at most three true groups, one single action, cart and 
   const unique=Array.from({length:35},(_,k)=>({...routes[0],groupId:String(k)}));
   assert.ok(selectRoutes(unique).every(t=>t.count===1));
   assert.equal(selectRoutes([]).length,0);
+});
+test('heavy files receive a separate trip without double counting or grouping different undo targets',()=>{
+  const items=Array.from({length:9},(_,n)=>({taskId:n,groupId:'g1',fileSizeCategory:n===7?'heavy':'normal'}));
+  const batch=selectRoutes(items);
+  assert.deepEqual(batch.map(i=>[i.taskId,i.count]),[[0,1],[7,1],[1,7]]);
+  assert.ok(selectRoutes(items.map(i=>({...i,undo:true}))).every(i=>i.count===1));
+  assert.ok(selectRoutes(items.map(i=>({...i,groupId:'unknown'}))).every(i=>i.count===1));
+  assert.equal(items.length,9);
 });
 test('projection preserves negative desktop origin and mixed DPI, rejects off-screen coordinates',()=>{
   const displays=[{id:1,workArea:{x:-1280,y:-30,width:1280,height:700}},{id:2,workArea:{x:0,y:0,width:1920,height:1000}}];

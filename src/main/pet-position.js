@@ -31,6 +31,27 @@ function visiblePosition(screen, saved, size = SIZE) {
   }, area, size);
 }
 
+let physicalCursor;
+function readCursor(screen,win) {
+  const cursor=screen.getCursorScreenPoint();
+  if(process.platform!=='win32'||!win.isVisible()||win.webContents.isOffscreen())return cursor;
+  const display=screen.getDisplayNearestPoint(cursor);
+  if(Number.isInteger(display.scaleFactor)||physicalCursor===null)return cursor;
+  try {
+    // Round the *displacement* once. Subtracting two individually rounded
+    // DIPs made each 85-pixel round trip drift by 2 pixels at 175%.
+    physicalCursor??=require('koffi').load('user32.dll').func('int __stdcall GetPhysicalCursorPos(void *outPoint)');
+    const p=Buffer.alloc(8);
+    if(physicalCursor(p)){
+      const pos={x:p.readInt32LE(0),y:p.readInt32LE(4)};
+      const dip=screen.screenToDipPoint(pos);
+      if(Math.abs(dip.x-cursor.x)<=1 && Math.abs(dip.y-cursor.y)<=1)
+        return {...cursor,physical:{...pos,id:display.id,scale:display.scaleFactor}};
+    }
+  } catch {physicalCursor=null;}
+  return cursor;
+}
+
 function startDrag(bounds, cursor, grip = cursor) {
   // Fractional scaling can round a client offset and a screen coordinate
   // in opposite directions. Trust the native axis when the two agree to
@@ -39,17 +60,25 @@ function startDrag(bounds, cursor, grip = cursor) {
     x: Math.abs(cursor.x-grip.x)<=1 ? cursor.x : grip.x,
     y: Math.abs(cursor.y-grip.y)<=1 ? cursor.y : grip.y,
   };
-  return { x: bounds.x, y: bounds.y, start, last: start, moved: false };
+  const physical=start.x===cursor.x&&start.y===cursor.y?cursor.physical:undefined;
+  return { x: bounds.x, y: bounds.y, start, physical, last: start, moved: false };
 }
 
 function dragPosition(drag, cursor, screen, size = SIZE) {
   if (drag.last.x === cursor.x && drag.last.y === cursor.y) return null;
   drag.last = cursor;
-  const dx = cursor.x - drag.start.x;
-  const dy = cursor.y - drag.start.y;
+  const first=drag.physical,now=cursor.physical;
+  const distance=axis=>{
+    const fallback=cursor[axis]-drag.start[axis];
+    if(!first||!now||first.id!==now.id||first.scale!==now.scale)return fallback;
+    const d=(now[axis]-first[axis])/first.scale;
+    // Pointer and Windows samples can differ during a fast movement.
+    return Math.abs(d-fallback)<=1.25?Math.sign(d)*Math.round(Math.abs(d)):fallback;
+  };
+  const dx=distance('x'),dy=distance('y');
   if (!drag.moved && Math.hypot(dx, dy) < 4) return null;
   drag.moved = true;
   return inside({ x: drag.x + dx, y: drag.y + dy }, screen.getDisplayNearestPoint(cursor).workArea, size);
 }
 
-module.exports = { SIZE, visiblePosition, startDrag, dragPosition };
+module.exports = { SIZE, visiblePosition, startDrag, dragPosition, readCursor };

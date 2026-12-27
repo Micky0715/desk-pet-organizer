@@ -18,7 +18,7 @@ window.mountBuddyEditor=function(root,refresh,toast){
     </div>
     <div id="headStage" class="checker">
       <canvas id="headCanvas" tabindex="0" aria-label="头像选区，拖动边角可调整大小"></canvas>
-      <div id="headTag"></div><span id="headCursor" hidden></span>
+      <div id="headTag" role="status"></div><span id="headCursor" hidden></span>
     </div>
     <div class="head-line" id="headGeometry">
       <label class="size">缩放<input id="headZoom" type="range" min="50" max="230" step="1" value="100"></label>
@@ -56,7 +56,7 @@ window.mountBuddyEditor=function(root,refresh,toast){
   const undo=[],redo=[];
   let original,mask,initial,paint,src,draft,auto,zoomBase,rendered,imageUrl;
   let tool='frame',view,drag=null,redraw=0,range=null,placing=false,mapped=null,detected=false;
-  let review=null,accepted=false;
+  let review=null,accepted=false,proposalHint=null;
   const needsReview=()=>!!review?.missing&&!accepted;
   const buttons=(key,val)=>host.querySelectorAll('[data-'+key+']').forEach(b=>{
     const on=b.dataset[key]===val;
@@ -83,6 +83,11 @@ window.mountBuddyEditor=function(root,refresh,toast){
       d.eyes?.length===2?'眼位不合适，请重新标记':d.eyes?.length?'再点另一只眼睛':'依次点两只眼睛的中心';
     $('headTag').textContent=tool==='frame'?(placing?'拖出一个新选框':detected?'拖动选框或四角微调':'请框住耳朵和下巴'):
       tool==='eyes'?'可选 · 不改原片':tool==='erase'?'擦除':'补回';
+    const needsCheck=tool==='frame'&&!placing&&proposalHint&&
+      ['x','y','w','h'].every(k=>d.box[k]===auto[k]);
+    $('headTag').classList.toggle('check',!!needsCheck||!!review?.partial);
+    if(needsCheck)$('headTag').textContent=proposalHint==='check-subject'?
+      '选框可能偏了，请只框一只宠物':'没看清头部，请检查选框';
     if(tool==='frame'&&!placing&&review?.partial)$('headTag').textContent='检查脸部 · 可点「补回」';
     c.style.cursor=tool==='frame'&&!placing?'move':'crosshair';
   }
@@ -308,6 +313,7 @@ window.mountBuddyEditor=function(root,refresh,toast){
     mask=initial;updateMask();
     auto=H.propose(guess,window.cutout.opaqueBounds(work),src.width,src.height,initial);
     detected=!!guess?.box||!!settings?.box;
+    proposalHint=settings?null:guess?.hint;
     draft={body:guess?.body||'other',neck:'scarf',ratio:70,pack:false,tone:null,
       eyes:null,expressions:false,rotation:0,...settings,box:{...(settings?.box||auto)}};
     if(project){mask=Uint8ClampedArray.from(project.head);updateMask();}

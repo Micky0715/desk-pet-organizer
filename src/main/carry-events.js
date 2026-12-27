@@ -8,7 +8,8 @@ const {iconId}=require('../core/layout');
 // eligible for a screen-space animation.
 const point=pt=>pt&&[pt.x,pt.y].every(v=>Number.isFinite(v)&&Math.abs(v)<1000000);
 function iconPoint(view,id) {
-  if(!point(view?.origin)||!id)return null;
+  // A hidden icon can be restored via Explorer, but has no visible target.
+  if(view?.hidden||!point(view?.origin)||!id)return null;
   const item=view.icons?.find(it=>it.id===id);
   if(!point(item))return null;
   const d=Math.round(Math.min(view.size||view.dx/2,view.dx,view.dy)/2);
@@ -41,15 +42,24 @@ function fileType(name){
 // Samples represent real destinations. Never make a cart out of files going
 // to different folders. A badge on a cart is its own count, not batch progress.
 function selectRoutes(items) {
-  if(items.length<=3)return items.map(i=>({...i,count:1}));
-  const pool=[...items];
-  const first=pool.shift();
+  const single=i=>({...i,count:1});
+  if(items.length<=3)return items.map(single);
+  // An undo fans out to distinct original icons, even when every file
+  // came from the same directory. Never show the whole group at one icon.
+  if(items[0].undo)return items.slice(0,3).map(single);
+  const pool=items.slice(1);
+  const routes=[single(items[0])];
+  // Give one large file its own, slower trip. Remove that exact receipt
+  // before counting any remaining cargo.
+  const heavy=pool.findIndex(i=>i.fileSizeCategory==='heavy');
+  if(heavy>=0 && items[0].fileSizeCategory!=='heavy')routes.push(single(pool.splice(heavy,1)[0]));
   const byGroup=new Map();
   for(const i of pool){
-    if(!byGroup.has(i.groupId))byGroup.set(i.groupId,{...i,count:0});
-    byGroup.get(i.groupId).count++;
+    const key=i.groupId && i.groupId!=='unknown'?i.groupId:i;
+    if(!byGroup.has(key))byGroup.set(key,{...i,count:0});
+    byGroup.get(key).count++;
   }
-  return [{...first,count:1},...[...byGroup.values()].sort((a,b)=>b.count-a.count).slice(0,2)];
+  return routes.concat([...byGroup.values()].sort((a,b)=>b.count-a.count).slice(0,3-routes.length));
 }
 
 class CarryOperation {

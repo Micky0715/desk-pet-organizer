@@ -45,3 +45,9 @@ npm run demo:windows -- -Record -Disposable
 Only the last command authorizes preparing the **real lab desktop** and capturing its display with FFmpeg gdigrab. It runs the real DesktopShell and Electron UI without the simulated provider. The script verifies fixture hashes, existing-target protection, shortcut preservation, both native routes, actual overlay states and before/after Explorer positions. An unavailable route fails native verification even when the files restore correctly. If a visual check fails after a completed move, the driver still attempts the approved reversal. An interrupted workflow retains the isolated profile and journal. The recorder stops after 180 seconds at the latest.
 
 A successful run leaves `windows-live-demo.mp4`, inventories, icon readbacks and an isolated profile in a new `dist/demo-v0.8.0/windows-*` directory. Review it for focus, input, taskbar, pointer, timing and privacy. No automatic publication or copy to public documentation occurs. The restored fixtures intentionally remain for inspection. Reset the disposable VM snapshot for the next take. Diagnostics and unverified captures stay local.
+
+## Timing and evidence
+
+The archived source-preview film uses the original simulated movement clock. New sessions record `motionRevision` alongside the package version. The checker recomputes both trip durations with the recorded clock and checks the input, event counts, files, layout and decoded media. When inspecting a pre-revision export, it also requires an exact match to both saved validation records. Keep a copy of previously exported media and use `--draft` or a separate checkout when experimenting.
+
+A simulated trip is useful for checking timing and contact points. The v0.8.0 Windows demonstration uses independent capture of the guest display. See [Windows checks](../../docs/v0.8.0/release/windows-validation.md).

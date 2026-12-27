@@ -19,7 +19,7 @@ fs.mkdirSync(output,{recursive:true});
 const dir=fs.mkdtempSync(path.join(output,'session-'));
 console.log('[demo] recording to '+path.basename(dir));
 const cap=capture(h,dir);
-const reel={version:require('../../package.json').version,synthetic:true,simulatedShell:true,paintVerified:true,
+const reel={motionRevision:require('./timing').motionRevision,version:require('../../package.json').version,synthetic:true,simulatedShell:true,paintVerified:true,
   seed:23,draw:[],picks:[],moved:[],restored:[],read:[],events:[],routes:[],live:[],slides:[]};
 const world=require(path.join(h.base,'carry-surface')).environment;
 Object.assign(world,{simulated:true,offscreen:true,foreground:()=>true,home,
@@ -72,7 +72,7 @@ async function liveTravel(undo){
     seen.add(key);await delay(22);
   }
   await until(async()=>!w.isDestroyed()?false:!(await pet.snapshot()).traveling,'clean stop',5000);
-  for(const name of ['CARRYING-file','CARRYING-cart','DELIVERED-'])assert.ok(seen.has(name),name);
+  require('./timing').verifyCargo(message,seen,reel.motionRevision);
   return message;
 }
 // Pause at actual operations for capture, without changing their outputs.

@@ -570,7 +570,7 @@ function previewBuddy(g,time,frozen) {
       else if(file){
         const part=pick?1-amount:drop?amount:0;
         const at={x:grip.x*(1-part)+target.x*part,y:grip.y*(1-part)+target.y*part-18*Math.sin(part*Math.PI)};
-        if(!drop||part<1)TidyJourney.paper(c,at,'document',k*(drop?1-part:1),.05);
+        if(!drop||part<1)TidyJourney.paper(c,at,'document',k*.76*(drop?1-part:1),.05);
       }
     }});
   canvasMini.dataset.grip=file||cart?JSON.stringify(res.grip):'';
@@ -599,7 +599,7 @@ function playPreview(){
   g.clearRect(0,0,400,400);
   const {grip}=TidyActor.drawActor(g,{x:200,y:350,size:300,pose:p,image:previewImg,source,
     anchor:{x:+$('carryX').value/100,y:+$('carryY').value/100},hold:paperOn?'file':null,
-    drawProp:paperOn?(c,pos)=>TidyJourney.paper(c,pos,'document',300*.95/222,.05):null});
+    drawProp:paperOn?(c,pos)=>TidyJourney.paper(c,pos,'document',300*TidyJourney.propScale(source)/222,.05):null});
   canvasMini.dataset.source=source;
   canvasMini.dataset.grip=paperOn?JSON.stringify(grip):'';
   if(!frozen)previewMotion=setTimeout(playPreview,action==='CARRYING'||action==='SUCCESS'&&time<2450?33:124);

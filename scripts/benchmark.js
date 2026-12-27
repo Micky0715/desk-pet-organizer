@@ -28,7 +28,7 @@ if(!process.versions.electron){
   assert.equal(result.launch,begin);
   if(!quick){
     assert.ok(result.phases.at(-1).ms>=1800000);
-    require('./benchmark-report').save(result);
+    if(!process.argv.includes('--local-report'))require('./benchmark-report').save(result);
   }
   workspace.finish();
   process.exit(0);

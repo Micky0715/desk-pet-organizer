@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <iostream>
 #include <memory>
+#include <map>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -104,7 +105,7 @@ vector<Icon> enumerate(IFolderView2* folder) {
     return icons;
 }
 
-int run(bool writing) {
+int run(bool writing, bool permuting) {
     auto view = desktopView();
     ComPtr<IFolderView2> folder;
     check(view.As(&folder),"folder view");
@@ -119,6 +120,13 @@ int run(bool writing) {
     HRESULT autoArrange = folder->GetAutoArrange();
     if (FAILED(autoArrange)) check(autoArrange,"arrangement");
     bool automatic = autoArrange==S_OK || (flags & FWF_AUTOARRANGE);
+    // Explorer may expose the complete icon list even while "Show desktop
+    // icons" is unchecked. Query the setting without changing it.
+    SHELLSTATE state{};
+    SHGetSetSettings(&state, SSF_HIDEICONS, FALSE);
+    HWND list = FindWindowExW(hwnd, nullptr, L"SysListView32", nullptr);
+    bool hidden = state.fHideIcons || (flags & FWF_NOICONS) || !IsWindowVisible(hwnd) ||
+                  (list && !IsWindowVisible(list));
     FOLDERVIEWMODE mode{};
     int iconSize = 0;
     check(folder->GetViewModeAndIconSize(&mode, &iconSize),"view mode");
@@ -132,6 +140,7 @@ int run(bool writing) {
     std::ostringstream out;
     out << "{\"desktop\":";
     writeString(out, desktop);
+    out << ",\"hidden\":" << (hidden?"true":"false");
     out << ",\"automatic\":" << (automatic?"true":"false") << ",\"snap\":" << ((flags & FWF_SNAPTOGRID)?"true":"false")
         << ",\"origin\":{\"x\":" << origin.x << ",\"y\":" << origin.y << "}"
         << ",\"dx\":" << spacing.x << ",\"dy\":" << spacing.y
@@ -168,6 +177,12 @@ int run(bool writing) {
     vector<PCUITEMID_CHILD> ids;
     vector<POINT> points;
     vector<bool> seen(icons.size());
+    // A snapped, overfull Explorer view may already occupy whole columns to
+    // the right of the monitor. Restore their previous owners only for an
+    // exact permutation of existing cells. Ordinary writes cannot use these.
+    std::map<std::pair<LONG,LONG>, int> balance;
+    if (permuting && (screens.size()!=1 || !(flags & FWF_SNAPTOGRID)))
+        throw std::runtime_error("grid required");
     size_t index;
     POINT pt{};
     string line;
@@ -182,12 +197,21 @@ int run(bool writing) {
             if (pt.x >= s.work.left-spacing.x/2 && pt.x < s.work.right+spacing.x &&
                 pt.y >= s.work.top-spacing.y/2 && pt.y < s.work.bottom+spacing.y) visible = true;
         }
-        if (!visible) throw std::runtime_error("outside work area");
+        if (permuting) {
+            const auto& work = screens.front().work;
+            if (!visible && (pt.x < work.right || pt.y < work.top || pt.y >= work.bottom))
+                throw std::runtime_error("outside work area");
+            const auto& previous = icons[index].pos;
+            ++balance[{previous.x,previous.y}];
+            --balance[{pt.x,pt.y}];
+        } else if (!visible) throw std::runtime_error("outside work area");
         seen[index]=true;
         ids.push_back(icons[index].pidl.get());
         points.push_back(pt);
     }
     if (ids.empty()) throw std::runtime_error("empty plan");
+    for (const auto& item : balance)
+        if (item.second != 0) throw std::runtime_error("not a permutation");
     check(folder->SelectAndPositionItems(static_cast<UINT>(ids.size()),ids.data(),points.data(),SVSI_POSITIONITEM),"position items");
     std::cout << "ok\n";
     return 0;
@@ -195,13 +219,15 @@ int run(bool writing) {
 }
 
 int main(int argc,char** argv) {
-    if (argc!=2 || (string(argv[1])!="read" && string(argv[1])!="write")) return 2;
+    if (argc!=2) return 2;
+    const string command=argv[1];
+    if (command!="read" && command!="write" && command!="permute") return 2;
     auto setDpi = reinterpret_cast<decltype(&SetProcessDpiAwarenessContext)>(
         GetProcAddress(GetModuleHandleW(L"user32.dll"),"SetProcessDpiAwarenessContext"));
     if (!setDpi || !setDpi(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2)) SetProcessDPIAware();
     if (FAILED(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED))) return 3;
     int result = 1;
-    try { result = run(string(argv[1])=="write"); }
+    try { result = run(command!="read",command=="permute"); }
     catch (const std::exception& e) { std::cerr << e.what() << '\n'; }
     CoUninitialize();
     return result;

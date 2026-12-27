@@ -60,6 +60,7 @@ function compareLayout(rules,now,{allowShared=true}={}) {
   // The older fast path permutes a fully occupied grid. Equal counts do
   // not establish that the fixed co-owner is still the same file.
   const plan=restorePlan(before,now,ids,{snapshot,
+    allowOverflow:!protectedCount && !pending.size,
     allowShared:allowShared && (snapshot || (!protectedCount && !pending.size))});
   const total=before.icons.length;
   const audit={total,verified,missing,protectedCount,extra,outstanding,outside,

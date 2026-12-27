@@ -442,6 +442,8 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
     if (!plan) { clear(); return refresh(); }
     if (!iconsOnly && !chosen.size && !plan.ask.length) return;
     submission = { previewId: plan.id, selectedIds: iconsOnly ? [] : [...chosen], iconsOnly,layoutMode:ws().layoutMode };
+    $('moveMinimize').parentElement.hidden=iconsOnly||getState().activeWorkspace!=='real';
+    $('moveMinimize').checked=false;
     dialog.querySelector('.move-body').scrollTop=0;
     if (iconsOnly) {
       $('moveTitle').textContent = '只调整桌面图标位置？';
@@ -501,6 +503,7 @@ window.makePreview = ({ api, getState, refresh, switchScope, configure, openDir,
     }
     dialog.close();
     if (!plan || submission.previewId !== plan.id) return toast('请重新预览');
+    if($('moveMinimize').checked)submission.minimizePanel=true;
     run(submission);
   };
 

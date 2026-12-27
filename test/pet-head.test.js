@@ -87,3 +87,64 @@ test('cat crop leaves space for the ears and cuts inside the shoulder below the 
   }
   assert.ok(alpha(cat,200,390)>240);
 });
+
+test('species review requires confident evidence on the same head and keeps original geometry',async()=>{
+  const {recheck,rechecked,overlap,crop}=require('../src/vision/head-review');
+  const selected={box:{x:35,y:41,w:20,h:30},score:.7,body:'dog',probability:.66};
+  const closer={box:{x:36,y:43,w:20,h:28},score:.82,body:'cat',probability:.14};
+  closer.overlap=overlap(closer.box,selected.box);
+  const decide=(changes={},base=selected)=>rechecked({selected:base,'crop1.4':{...closer,...changes}});
+  assert.deepEqual(decide(),{...selected,body:'cat',probability:.14});
+  assert.equal(decide({score:.71}),selected);
+  assert.equal(decide({overlap:.52}),selected);
+  assert.equal(decide({probability:.26}),selected);
+  assert.equal(decide({},null),null);
+  const strong={...selected,probability:.93};
+  assert.equal(await recheck({compare:assert.fail},{},{selected:strong}),strong);
+  const image={width:100,height:100,data:new Uint8ClampedArray(40000)};
+  image.data[0]=71;
+  const corner=crop(image,{x:0,y:0,w:5,h:10},1.4);
+  assert.equal(corner.width,14);assert.equal(corner.data[0],71);
+  corner.data[0]=1;assert.equal(image.data[0],71);
+  const visits=[];
+  const detector={compare:async view=>{
+    visits.push(view.width);
+    return {fused:{...closer,box:{...closer.box,x:36-view.x,y:43-view.y}}};
+  }};
+  assert.deepEqual(await recheck(detector,image,{selected}),decide());
+  assert.deepEqual(visits,[42,54]);
+});
+
+test('head advisories distinguish separated peaks from a weak background patch',()=>{
+  const {measure,indicators,prompt}=require('../src/vision/head-evidence');
+  function at(x,y,peak=2,size=-.1){
+    const heat=new Float32Array(2400).fill(-26),i=y*20+x;
+    heat[i]=peak;heat[i+1200]=heat[i+1600]=size;
+    return measure(heat);
+  }
+  const a=at(2,5),b=at(17,5);
+  assert.equal(prompt(indicators([a,b])),null);
+  assert.equal(prompt(indicators([a,at(13,5)])),'check-subject');
+  assert.equal(prompt(indicators([at(2,5,.20,-.32),at(17,5,.20,-.32)])),'check-frame');
+  assert.equal(prompt({peak:.70,size:-1,offset:3.99}),null);
+});
+
+test('offline runtime matches the baseline switch and preserves head coordinates after review',async t=>{
+  const {decode}=require('../src/vision/preprocessing');
+  const {createHead}=require('../src/vision/head-detector');
+  const baseline=await createHead(undefined,{review:false});
+  t.after(()=>baseline.dispose());
+  const runtime=await createHead();t.after(()=>runtime.dispose());
+  for(const bytes of [require('node:fs').readFileSync(require.resolve('../assets/examples/kitten.jpg')),
+    createCanvas(128,128).toBuffer('image/png')]){
+    const image=await decode(bytes);
+    const control=await baseline.locate(image);
+    const maps=[],variants=await runtime.compare(image,maps);
+    assert.deepEqual(variants.selected,control);
+    const found=await runtime.locate(image);
+    const {indicators,prompt}=require('../src/vision/head-evidence');
+    assert.deepEqual(found?.box,control?.box);
+    assert.equal(found?.score,control?.score);
+    if(found)assert.equal(found.hint||null,prompt(indicators(maps)));
+  }
+});

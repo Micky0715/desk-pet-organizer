@@ -37,7 +37,10 @@
     <div class="side-foot">
       <button id="petHome" title="将桌宠移回主屏幕右下方"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8m-16-1v10h14V10M9 20v-6h6v6"/></svg>找回桌宠</button>
       <button data-ws="sample"><svg viewBox="0 0 24 24"><path d="M9 4h6M10 4v6L4 19q-.5 1 1 1h14q1.5 0 1-1l-6-9V4M8 14h8"/></svg>样例体验</button>
-      <span class="faint" id="version"></span>
+      <div class="app-footer">
+        <span class="faint" id="version"></span>
+        <button id="quitApp" type="button" title="完全退出 TidyPet，桌宠和托盘图标也会关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M7 5.8a8.5 8.5 0 1 0 10 0"/></svg>退出应用</button>
+      </div>
     </div>
   </aside>
   <main>
@@ -66,7 +69,7 @@
         <div id="moveSummary"></div>
         <div id="moveLayout"></div>
       </div>
-      <div class="row"><div class="spacer"></div><button id="moveCancel" autofocus>返回预览</button><button class="primary" id="moveYes">确认移动</button></div>
+      <div class="row"><label class="fold-panel" hidden title="第一个文件归档后最小化面板。可从任务栏打开查看进度。"><input type="checkbox" id="moveMinimize">移动时最小化面板</label><div class="spacer"></div><button id="moveCancel" autofocus>返回预览</button><button class="primary" id="moveYes">确认移动</button></div>
     </dialog>
     <div id="restoreBar" hidden>
       <span id="restoreInfo"></span><div class="spacer"></div><button id="openOutput" class="small">打开归档目录</button><button id="restoreBtn">↶ 恢复原样</button>
@@ -80,7 +83,7 @@
         <div id="restoreExplain"></div>
         <div id="restoreCheck" role="status" hidden></div>
       </section>
-      <div class="row restore-actions"><div class="spacer"></div><button id="restoreCancel" autofocus>取消</button><button class="primary" id="restoreYes">确认恢复</button></div>
+      <div class="row restore-actions"><label class="fold-panel" hidden title="第一个文件放回后最小化面板。可从任务栏打开查看进度。"><input type="checkbox" id="restoreMinimize">移动时最小化面板</label><div class="spacer"></div><button id="restoreCancel" autofocus>取消</button><button class="primary" id="restoreYes">确认恢复</button></div>
     </dialog>
     <section id="view" aria-live="off"></section>
   </main>

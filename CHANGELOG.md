@@ -1,6 +1,15 @@
 # Changelog · 更新日志
 
-## 0.8.0 · Unreleased · 本地预览
+## 0.8.0 · Release candidate · 发布候选
+
+[Change and upgrade guide · 完整发布与升级说明](docs/v0.8.0/release/release-notes.md)
+
+- Confirm destinations before filing and replay successful moves with an optional, click-through animation. Watch a larger file slow your pet down or see several items ride in a cart. Switching applications interrupts the full desktop trip.
+- Improve icon recovery for overlapping and full grids, protect existing destination folders from replacement and preserve file times during cross-volume recovery on Windows. Report incomplete recovery separately.
+- Bundle the x64 CPU runtime dependencies and remove unused resources. The portable launcher now shows a startup image. Extracting the ZIP once gives a faster way to start on subsequent visits.
+- Tune uncertain body suggestions without changing the model weights. See the [independent test sets and remaining errors](docs/v0.8.0/release/model-review.md).
+- 归档前可选移动时最小化面板，观察真实桌面上的拾取、重物、推车与送达。切换应用时收起跨桌面的动画，透明区域继续响应下层操作。
+- 修复拖动偏移，改善重叠、溢出及重定向桌面的图标恢复。检查历史中的文件与目录身份，跨盘移动保留文件时间。补齐 ONNX 所需的运行库，减少打包冗余。
 
 - Turn a photo into a cat, dog or plush companion. The offline detector suggests a head, the coat follows the photo, and the editor offers three proportions and four accessories. A separate, optional layer follows two user-marked eye positions.
 - Reopen saved photos and switch between a full-body sticker and an articulated body. The original bytes, automatic alpha and both edited masks stay in application storage on this PC.

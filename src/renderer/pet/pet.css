@@ -86,10 +86,15 @@ html, body {
 #petWrap::before {
   content: "";
   position: absolute;
-  inset: 8px 12px;
+  inset: 64px;
   border-radius: 50%;
   background: rgba(128, 128, 128, .012);
 }
+/* A traveling actor has left the home window. No invisible grip should
+   cover the user's desktop or an application underneath that window. */
+#stage[data-travel]:not([data-travel=""]) #petWrap::before { content: none; }
+#stage[data-travel]:not([data-travel=""]) #badge,
+#stage[data-travel]:not([data-travel=""]) #bubble { display: none; }
 #pet {
   position: absolute;
   inset: 0;

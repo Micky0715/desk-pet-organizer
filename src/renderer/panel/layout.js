@@ -21,13 +21,19 @@ window.desktopUI = (() => {
       title(key)+'</button>').join('')+'</div>';
   }
   function overlapNote(layout,mode) {
-    if (!layout.overlap) return '';
-    return '<div class="stack-note">有 '+layout.overlap+' 个图标重叠，撤回时可能无法精确恢复重叠位置。</div>';
+    const notes=[];
+    if (layout.hidden) notes.push('Windows 已隐藏桌面图标。仍会记录坐标，桌宠会留在原处。');
+    if (layout.overlap) notes.push('有 '+layout.overlap+' 个图标重叠，撤回时可能无法精确恢复重叠位置。');
+    return notes.length?'<div class="stack-note">'+notes.join(' ')+'</div>':'';
   }
 
   function card(layout,mode,expanded,optionsOpen) {
     if (!layout) return '';
-    if (!layout.available) return '<div class="layout-warning">'+esc(layout.reason)+'。本批只归档文件，不能恢复图标位置。</div>';
+    if (!layout.available) {
+      const tip=layout.reason==='Windows 已开启自动排列图标'?
+        ' 如需恢复坐标，请先在桌面右键 → 查看，取消「自动排列图标」，再重新预览。':'';
+      return '<div class="layout-warning">'+esc(layout.reason)+'。本批只归档文件，不能恢复图标位置。'+tip+'</div>';
+    }
     return '<div class="layout-card">' +
       (optionsOpen ? '<div class="layout-line"><b>图标排列</b>'+controls(mode)+'</div>' : '') +
       '<div class="layout-line">'+(optionsOpen ? '<span class="layout-detail">'+modes[mode][1]+'</span>' :

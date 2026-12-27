@@ -154,7 +154,11 @@ class DesktopLayout {
   // folder removals and delayed snap-to-grid can each trigger another layout.
   async settled(batch,ready,previous) {
     let last,view,stable=false,listed=false;
-    for (const [n,ms] of [0,140,240,390,600,850].entries()) {
+    // After an interrupted restore, Explorer can finish listing icons on
+    // the last back-off read. Give that new list one independent read to
+    // settle. Bound continual churn to seven reads and never write on a
+    // changing list. The usual three-read path stays under half a second.
+    for (const [n,ms] of [0,140,260,460,760,1100,720].entries()) {
       if (ms) await this.wait(ms);
       view=await this.shell.read(batch.scanDir,{identify:true});
       compatible(batch.layout.before,view);
@@ -196,7 +200,7 @@ class DesktopLayout {
         if (!moves.length) break;
         const previous=state.view;
         let stale=false, rejected=false;
-        try { await this.shell.position(previous,moves); }
+        try { await this.shell.position(previous,moves,{permutation:check.plan.permutation}); }
         catch (e) {
           if (pass===2 || (!e.stale && !(allowShared && e.positionRejected))) throw e;
           stale=!!e.stale;

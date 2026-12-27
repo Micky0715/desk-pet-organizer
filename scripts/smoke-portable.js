@@ -38,7 +38,7 @@ async function verify(binary,packed) {
   });
   const elapsed=Math.round(performance.now()-start);
   if(r.error) throw r.error;
-  if(r.status!==0) throw Error('Smoke exit '+r.status+' '+r.stderr?.slice(-800));
+  if(r.status!==0) throw Error('Smoke exit '+r.status+' '+(r.stdout||'').slice(-1500)+' '+r.stderr?.slice(-800));
   const sandboxes=fs.readdirSync(root).filter(n=>/^TidyPet-demo-[A-Za-z0-9]+$/.test(n));
   assert.equal(sandboxes.length,1,'A new isolated demo directory must be present');
   const sandbox=path.join(root,sandboxes[0]);

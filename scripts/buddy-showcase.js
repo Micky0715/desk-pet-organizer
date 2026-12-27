@@ -117,7 +117,7 @@ function play(g,costume,action,t,x,y,size,options={}){
         const u=pick?1-amount:drop?amount:0;
         if(drop&&u>=1)return;
         const at={x:pos.x+(target.x-pos.x)*u,y:pos.y+(target.y-pos.y)*u-17*k*Math.sin(u*Math.PI)};
-        paper(c,at,options.type||'document',k*(drop?1-u:1),.065*Math.sin(t*.016));
+        paper(c,at,options.type||'document',k*(costume.source==='buddy'?.76:1)*(drop?1-u:1),.065*Math.sin(t*.016));
       }
     }});
 }

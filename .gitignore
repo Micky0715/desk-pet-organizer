@@ -5,6 +5,8 @@ node_modules/
 /coverage/
 *.obj
 *.pdb
+__pycache__/
+*.py[cod]
 *.log
 
 # Local configuration and credentials

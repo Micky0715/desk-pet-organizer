@@ -94,7 +94,8 @@ async function preview(){
       stats.push(entry);
       assert.equal(state.width,width);
       assert.equal(state.logo,512);
-      assert.equal(state.images,7+cached);
+      assert.equal(state.images,11+cached);
+      assert.equal(state.images,(parse(page).html.match(/<img\s/gi)||[]).length);
       assert.equal(state.links,(parse(page).html.match(/<a\s/gi)||[]).length);
       assert.deepEqual(state.overflow,[],JSON.stringify(entry));
       assert.deepEqual(state.brokenLinks,[],JSON.stringify(entry));

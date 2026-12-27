@@ -40,6 +40,17 @@ test('stride, ear delay, blinking, preparation, contact & recovery are independe
   assert.ok(pose('LANDING',225).crouch>0);
   assert.ok(pose('PICKING_UP',165).reach>0);
   assert.equal(pose('SUCCESS',7000).lift,0);
+  assert.equal(pose('SUCCESS',560).sweat,true);
+  assert.ok(pose('SUCCESS',950).gaze<-.9);
+  assert.equal(pose('SUCCESS',950).lift,0);
+  assert.ok(pose('SUCCESS',1500).lift>30);
+  assert.equal(pose('SUCCESS',2390).lift,0);
+  for(const key of ['PARTIAL_SUCCESS','ERROR','WAITING_CONFIRMATION']){
+    for(const t of [560,950,1500,2390]){
+      assert.equal(pose(key,t).lift,0);
+      assert.equal(pose(key,t).spark,0);
+    }
+  }
   assert.equal(pose('PARTIAL_SUCCESS',440).joy,0);
   assert.equal(pose('ERROR',320).prop,'alert');
   assert.equal(pose('WAITING_CONFIRMATION',220).prop,'ask');

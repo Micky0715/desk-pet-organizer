@@ -35,7 +35,7 @@
     const breath=still?0:sin(clock*.00159);
     const blinkAmount=still?0:blink(clock,opts.seed);
     const p={
-      action,dir,dx:0,lift:0,crouch:0,breath,angle:0,head:0,
+      action,dir,clock,phase,dx:0,lift:0,crouch:0,breath,angle:0,head:0,
       gaze:0,headY:0,close:blinkAmount,joy:0,yawn:0,reach:0,wipe:0,stretch:0,
       step:stride*sin(phase),stride,beat:stride*cos(phase),
       earL:sin(clock*.003)*.032,earR:cos(clock*.0031)*.03,tail:sin(clock*.002)*.24,
@@ -130,7 +130,12 @@
         const u=action==='CELEBRATING'?t:t-1070;
         p.wipe=action==='CELEBRATING'?0:bump(t,65,1040);
         p.sweat=p.wipe>.15;
-        p.head=-.12*p.wipe;p.headY=7*p.wipe;
+        // A short glance at the tidy desktop between the wipe and the jump.
+        // Tilt the rigid portrait and shift the shoulders, never warp the face.
+        const glance=action==='SUCCESS'?bump(t,700,1200):0;
+        p.gaze=-dir*glance;
+        p.head=-.12*p.wipe+.105*p.gaze;
+        p.headY=7*p.wipe-3*glance;
         p.close=Math.max(p.close,p.wipe);
         p.tail+=.27*sin(t*.012)*bump(t,350,3000);
         if(action==='TIRED') break;
@@ -138,7 +143,7 @@
         p.lift=4*flight*(1-flight)*38+6*bump(u,730,985);
         p.crouch=.77*bump(u,-40,185)+.86*bump(u,648,786)+.14*bump(u,944,1066);
         p.joy=bump(u,0,1920)**.45;p.spark=bump(u,-10,1320);
-        p.angle=dir*.06*sin(2*pi*flight);
+        p.angle=dir*.06*sin(2*pi*flight)+.03*p.gaze;
         break;
       }
     }
@@ -317,11 +322,12 @@
 
   const puppet=(typeof module!=='undefined'?require('./buddy'):window.makeTidyBuddy)({line,oval,star,clamp});
   function drawActor(c,{x,y,size=150,source='builtin',image,pose:p=pose(),anchor,hold,drawProp,style}) {
+    if(source==='buddy')p=puppet.gait(p,style,hold);
     const scale=size/240;
     const joint=source==='buddy'?puppet.frame(p,style,hold):null;
     const rig=!!joint||rigType(source)==='RIGGED_CHARACTER';
     const flip=rig?p.dir:1;
-    const angle=joint&&hold==='cart'?0:rig?p.angle:clamp(p.angle+p.head*.28,-.09,.09)*.75;
+    const angle=joint?(hold==='cart'?0:p.dir*p.angle):rig?p.angle:clamp(p.angle+p.head*.28,-.09,.09)*.75;
     const dx=x+p.dx*scale,dy=y-scale*((joint&&hold==='cart'?0:p.lift)+(rig?0:1.4+1.4*p.breath));
     const gripX=joint?joint.grip.x:rig?(hold==='cart'?54:11+23*p.reach):((anchor?.x??.68)-.5)*240;
     const gripY=joint?joint.grip.y:rig?(hold==='cart'?-57:-48+7*p.reach):((anchor?.y??.70)-1)*240;

@@ -51,7 +51,7 @@ async function exercise({desktop,dir,before,pet,views,events,evidence,get,positi
       await delay(28);
     }
     await until(async()=>!(await pet.snapshot()).traveling,'route completed',4000);
-    assert.ok(actions.has('CARRYING-file')&&actions.has('CARRYING-cart')&&actions.has('DELIVERED-'));
+    require('./timing').verifyCargo(actual,actions);
     evidence.routes.push({mode:actual.mode,undo,count:actual.completed,actions:[...actions]});
   }
   const view=await until(async()=>{

@@ -11,6 +11,9 @@ function createPetSurface(bounds, create = options => new BrowserWindow(options)
     minWidth: 1,
     minHeight: 1,
     transparent: true,
+    // Only an explicit request to open the panel should take keyboard focus.
+    // A non-activating layered window still receives mouse capture on Windows.
+    ...(process.platform === 'win32' ? { focusable: false } : {}),
     resizable: false,
     maximizable: false,
     minimizable: false,

@@ -27,6 +27,11 @@ async function main(){
   const installed=fs.readFileSync(path.join(root,'node_modules','electron','dist','version'),'utf8').trim();
   assert.equal(installed,require('electron/package.json').version);
   require('./notices').generate();
+  require('./windows-runtime').prepare();
+  // Use the launch-specific NSIS plugin directory. A shared extraction
+  // directory would let another launch remove the running app's resources.
+  assert.equal(build.portable.unpackDirName,true);
+  await require('./portable-splash').prepare(path.join(root,build.portable.splashImage));
   const cli=require.resolve('electron-builder/cli.js');
   const result=spawnSync(process.execPath,[cli,'--win','portable','--x64','--publish','never',
     '--config.electronDist=node_modules/electron/dist'],{cwd:root,stdio:'inherit',windowsHide:true});
@@ -38,6 +43,9 @@ async function main(){
 async function verifyOutput(){
   const unpacked=path.join(output,'win-unpacked');
   const resources=path.join(unpacked,'resources');
+  require('./windows-runtime').verify(unpacked);
+  const locales=fs.readdirSync(path.join(unpacked,'locales')).filter(f=>f.endsWith('.pak')).sort();
+  assert.deepEqual(locales,build.electronLanguages.map(lang=>lang+'.pak').sort());
   for(const f of ['desktop-icons.exe','app.asar','third-party-licenses.txt'])
     assert.ok(fs.statSync(path.join(resources,f)).size>1024,'missing '+f);
   for(const f of ['LICENSE.electron.txt','LICENSES.chromium.html','TidyPet.exe'])
@@ -47,6 +55,27 @@ async function verifyOutput(){
   const asar=require('@electron/asar');
   const archive=path.join(resources,'app.asar');
   const entries=asar.listPackage(archive);
+  const stored=entries.map(e=>e.replaceAll('\\','/').replace(/^\//,''));
+  const ocr='node_modules/tesseract.js-core/';
+  for(const cpu of ['', '-simd','-relaxedsimd']){
+    for(const ext of ['js','wasm']){
+      assert.ok(stored.includes(ocr+'tesseract-core'+cpu+'.'+ext),'Missing OCR worker '+cpu+' '+ext);
+      assert.ok(!stored.includes(ocr+'tesseract-core'+cpu+'-lstm.'+ext),'Unused OCR variant '+cpu+' '+ext);
+    }
+  }
+  for(const lang of ['eng','chi_sim']) {
+    assert.ok(stored.includes('node_modules/@tesseract.js-data/'+lang+'/4.0.0_best_int/'+lang+'.traineddata.gz'));
+  }
+  // Tesseract.js 7 passes a boolean to an OEM-number check in the Node
+  // adapter. Verify its *actual* resolution, including possible fallback to
+  // a developer's parent node_modules. The smoke test also does real OCR.
+  const modules=path.join(resources,'app.asar.unpacked','node_modules');
+  const getCore=require(path.join(modules,'tesseract.js/src/worker-script/node/getCore.js'));
+  const worker=await getCore(true,undefined,{progress(){}});
+  const resolved=Object.keys(require.cache).find(f=>require.cache[f].exports===worker);
+  assert.ok(resolved && path.dirname(resolved)===path.join(modules,'tesseract.js-core'),
+    'OCR engine did not resolve from the shipped app');
+  assert.ok(fs.existsSync(resolved.replace(/\.js$/,'.wasm')), 'Missing sibling OCR runtime');
   assert.ok(!entries.some(f=>/^[/\\](?:test|eval|scripts|docs|dist)[/\\]|@ffmpeg-installer|@ffprobe-installer|ff(?:mpeg|probe)\.exe$/i.test(f)));
   const {digest,modelFile}=require('../src/vision/onnx-segmenter');
   const model=path.join(resources,'models/u2netp/u2netp.onnx');

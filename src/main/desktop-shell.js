@@ -28,7 +28,7 @@ function invoke(action, input = '') {
       else if (reason === 'auto arrange') message = 'Windows 已开启自动排列图标';
       const stale = reason === 'changed' || /^(item |position |parsing name |final count |ambiguous id)/.test(reason);
       reject(Object.assign(new Error(message), { stale, detail: reason,
-        positionRejected:action==='write' && reason.startsWith('position items ') }));
+        positionRejected:action!=='read' && reason.startsWith('position items ') }));
     });
     child.stdin.on('error', () => {}); // early exit is reported by execFile
     child.stdin.end(input);
@@ -82,7 +82,7 @@ class DesktopShell {
     return view;
   }
 
-  async position(view, moves) {
+  async position(view, moves, {permutation=false}={}) {
     const token = this.tokens.get(view);
     this.tokens.delete(view);
     if (!token || view.automatic) throw new Error('桌面状态已变化，请重试');
@@ -93,7 +93,7 @@ class DesktopShell {
       }
       return [ids.get(id),x,y].join(' ');
     });
-    if (lines.length) await invoke('write',[token,...lines,''].join('\n'));
+    if (lines.length) await invoke(permutation?'permute':'write',[token,...lines,''].join('\n'));
   }
 }
 

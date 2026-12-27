@@ -32,6 +32,13 @@ function parse(file) {
   }
   if (pages.includes(file)) {
     assert.ok(!/<(?:script|style|iframe|video|object)|\s(?:style|on\w+)\s*=/i.test(html));
+    for (const badge of ['windows','license','release','downloads']) {
+      const src='docs/media/badges/'+badge+'.svg';
+      assert.ok(links.includes(src),'Missing local badge '+badge);
+      const svg=read(src);
+      assert.match(svg,/<title>[^<]+<\/title>/);
+      assert.ok(!/<!ENTITY|<script|on\w+\s*=|href=|foreignObject/i.test(svg),'Unsafe badge '+badge);
+    }
     assert.ok(html.includes('docs/media/hero.gif')&&text.includes('v'+pkg.version));
     assert.ok(text.includes('releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe'));
     assert.ok(!text.includes('releases/download/v'+pkg.version+'/'),'Unreleased version used as download');
@@ -99,7 +106,7 @@ async function main(){
   for(const [i,{links}] of results.entries()) assert.ok(links.includes(pages[1-i]));
   const versions=fs.readdirSync(path.join(root,'docs'),{withFileTypes:true})
     .filter(entry=>entry.isDirectory() && /^v\d+\.\d+\.\d+$/.test(entry.name)).map(entry=>'docs/'+entry.name);
-  for(const dir of ['docs/guide',...versions,'eval','eval/pet-cutout','eval/pet-head','scripts/demo','.']){
+  for(const dir of ['docs/guide',...versions,'docs/v0.8.0/release','scripts/windows-lab','models/experiments','eval','eval/pet-cutout','eval/pet-head','scripts/demo','.']){
     for(const file of fs.readdirSync(path.join(root,dir)).filter(s=>s.endsWith('.md'))) parse(path.join(dir,file));
   }
   for(const [name,w,h] of [['logo',512,512],['hero',1920,1080],['real-pet-comparison',1424,1060],['desktop-preview',1920,1080],['social-preview',1280,640],['paint-bucket',1560,562]]){
@@ -118,7 +125,7 @@ async function main(){
     if(step.uses) assert.match(step.uses,/@[a-f\d]{40}$/);
     if(step.run?.startsWith('npm run '))assert.ok(pkg.scripts[step.run.split(' ')[2]]);
   }
-  for(const command of ['npm ci','npm test','npm run build:layout','npm run eval','npm run dist'])
+  for(const command of ['npm ci','npm test','npm run build:layout','npm run eval','npm run dist','npm run dist:zip','npm run test:portable -- --both','npm run test:layout -- --packed'])
     assert.ok(steps.some(s=>s.run?.startsWith(command)));
   for(const name of ['bug_report','feature_request']){
     const f=yaml.load(read('.github/ISSUE_TEMPLATE/'+name+'.yml'));

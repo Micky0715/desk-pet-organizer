@@ -7,12 +7,10 @@
   Turn a photo into a walking companion. Watch it carry files into folders, then undo the batch if you change your mind.
 </p>
 <p align="center">
-  <img alt="Windows 10 / 11 x64" src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-427789">
-  <img alt="Free and open source" src="https://img.shields.io/badge/Free-open%20source-39735c">
-  <img alt="Local-first" src="https://img.shields.io/badge/Local--first-26604e">
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/github/license/Micky0715/desk-pet-organizer"></a>
-  <a href="https://github.com/Micky0715/desk-pet-organizer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Micky0715/desk-pet-organizer"></a>
-  <a href="https://github.com/Micky0715/desk-pet-organizer/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/Micky0715/desk-pet-organizer/total"></a>
+  <img alt="Windows 10 / 11 x64" width="147" src="docs/media/badges/windows.svg">
+  <a href="LICENSE"><img alt="MIT License" width="114" src="docs/media/badges/license.svg"></a>
+  <a href="https://github.com/Micky0715/desk-pet-organizer/releases/latest"><img alt="Latest release" width="113" src="docs/media/badges/release.svg"></a>
+  <a href="https://github.com/Micky0715/desk-pet-organizer/releases"><img alt="Downloads" width="102" src="docs/media/badges/downloads.svg"></a>
 </p>
 <p align="center">
   <strong><a href="docs/guide/development.md">v0.8.0 source preview</a></strong> · <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe">Download v0.5.0</a><br>
