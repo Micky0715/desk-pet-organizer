@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="48" viewBox="0 0 284 48" role="img" aria-label="Download TidyPet v0.8.0 for Windows">
+  <title>Download TidyPet v0.8.0 for Windows</title>
+  <rect x=".5" y=".5" width="283" height="47" rx="12" fill="#166047" stroke="#72ac91"/>
+  <path d="M25 14v13m-6-6 6 6 6-6M16 28v5h18v-5" fill="none" stroke="#ffdc8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="150" y="30" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="bold" fill="white">Download for Windows</text>
+  <path d="M252 23v-7l6-1v8zm8 0v-8.3l8-1.1V23zm-8 2h6v8l-6-1zm8 0h8v9.4l-8-1.1z" fill="#d8f4e4"/>
+</svg>

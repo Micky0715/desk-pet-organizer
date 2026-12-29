@@ -1,8 +1,8 @@
 # Make it yours · 创建和切换桌宠
 
-In the v0.8.0 preview, click **更换形象** on the panel. Choose **大头萌宠** for an articulated companion, **全身贴纸** for the full silhouette or **画一只** for a sketch. **形象库** holds saved characters and the built-in tabby. All editing runs on your PC.
+In v0.8.0, click **更换形象** on the panel. Choose **大头萌宠** for an articulated companion, **全身贴纸** for the full silhouette or **画一只** for a sketch. **形象库** holds saved characters and the built-in tabby. All editing runs on your PC.
 
-在面板点「更换形象」。前三个标签分别创建大头萌宠、全身贴纸和手绘桌宠。第四个「形象库」收纳用过的形象和内置团子猫。下面介绍 v0.8.0 源码预览版。公开版 v0.5.0 使用早期编辑器。
+在面板点「更换形象」。前三个标签分别创建大头萌宠、全身贴纸和手绘桌宠。第四个「形象库」收纳用过的形象和内置团子猫。从 v0.5.0 升级的旧形象可以继续使用。旧版只保存最终图片，重新裁头或切换模式需要导入原片。
 
 [Compare the three modes · 三种模式同屏对比](../v0.8.0/three-modes.gif) · [标记眼睛](../v0.8.0/eye-editor.png) · [小窗口布局](../v0.8.0/compact-editor.png)
 

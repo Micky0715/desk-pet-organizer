@@ -1,0 +1,333 @@
+{
+  "commit": "e5a52c30d86108c4cae2918ed9e4a39ee0da05bf",
+  "environment": "Isolated Windows 10 build 19045, Explorer, portable x64, synthetic files only",
+  "method": "Three independent inventories per round. Order: before, after filing and after undo. Private inventory files are kept offline. Windows work area excludes the taskbar. Captured changes count full-frame differences and do not measure application fps.",
+  "rounds": [
+    {
+      "name": "large",
+      "dpi": 144,
+      "workArea": [
+        1920,
+        1020
+      ],
+      "grid": [
+        112,
+        162
+      ],
+      "iconCounts": [
+        43,
+        9,
+        43
+      ],
+      "unchangedIconsDuringFiling": 4,
+      "files": 42,
+      "unchanged": 7,
+      "moved": 35,
+      "selectionVerified": true,
+      "allDigestsAndFileTimesVerified": true,
+      "restored": "FILE_RESTORE_SUCCESS",
+      "icons": "ICON_RESTORE_SUCCESS",
+      "matching": 43,
+      "total": 43,
+      "strictMatch": true,
+      "forward": {
+        "overlayPresent": true
+      },
+      "reverse": {
+        "overlayPresent": true
+      },
+      "manifestsSha256InOrder": [
+        "db483984b7544002b7e2916221dd0dcaf17c164f578ffe79fec8df9e2a725cf5",
+        "de275ae54deacac423c29fd72360e3ed031ea12335a2d391f2dd809e1a6f5a7b",
+        "d37635bc99bd255f4bbf57fbeee101e3929046dd35197bb26b513ec7648adf4b"
+      ]
+    },
+    {
+      "name": "buffered",
+      "dpi": 144,
+      "workArea": [
+        1920,
+        1020
+      ],
+      "grid": [
+        112,
+        162
+      ],
+      "iconCounts": [
+        43,
+        9,
+        43
+      ],
+      "unchangedIconsDuringFiling": 4,
+      "files": 42,
+      "unchanged": 7,
+      "moved": 35,
+      "selectionVerified": true,
+      "allDigestsAndFileTimesVerified": true,
+      "restored": "FILE_RESTORE_SUCCESS",
+      "icons": "ICON_RESTORE_SUCCESS",
+      "matching": 43,
+      "total": 43,
+      "strictMatch": true,
+      "forward": {
+        "overlayPresent": true,
+        "captureMilliseconds": 8173,
+        "capturedSamples": 88,
+        "changes": 88,
+        "overlayObservedMilliseconds": 7720
+      },
+      "reverse": {
+        "overlayPresent": true,
+        "captureMilliseconds": 8237,
+        "capturedSamples": 85,
+        "changes": 85,
+        "overlayObservedMilliseconds": 7734
+      },
+      "manifestsSha256InOrder": [
+        "db483984b7544002b7e2916221dd0dcaf17c164f578ffe79fec8df9e2a725cf5",
+        "2ec728709d85054b8b89f191e4c94b1a873430b1c1dfa83a63eb6d03245c106a",
+        "c14765cae7155d4959142c94df40e25c2ebb190e7efd3204200f50a09f721425"
+      ]
+    },
+    {
+      "name": "compact",
+      "dpi": 144,
+      "workArea": [
+        1366,
+        708
+      ],
+      "grid": [
+        112,
+        165
+      ],
+      "iconCounts": [
+        43,
+        9,
+        43
+      ],
+      "unchangedIconsDuringFiling": 4,
+      "files": 42,
+      "unchanged": 7,
+      "moved": 35,
+      "selectionVerified": true,
+      "allDigestsAndFileTimesVerified": true,
+      "restored": "FILE_RESTORE_SUCCESS",
+      "icons": "ICON_RESTORE_SUCCESS",
+      "matching": 43,
+      "total": 43,
+      "strictMatch": true,
+      "forward": {
+        "overlayPresent": true,
+        "captureMilliseconds": 8186,
+        "capturedSamples": 110,
+        "changes": 110,
+        "overlayObservedMilliseconds": 7723
+      },
+      "reverse": {
+        "overlayPresent": true,
+        "captureMilliseconds": 8018,
+        "capturedSamples": 119,
+        "changes": 119,
+        "overlayObservedMilliseconds": 7509
+      },
+      "manifestsSha256InOrder": [
+        "aab00f5a52b34f46d13bd0ae4b9b99cbbadef4fe784785598c242a798059f779",
+        "01b041a01c284bbde8b56b67248776f181ae1ac37758e61e62a75bfd4fbbde7e",
+        "d13b6b252c2125c22cbb9bcdaa57f70f0b6381fa7fd6ffcc59475b925af0d25e"
+      ]
+    },
+    {
+      "name": "desktop-duplication",
+      "dpi": 144,
+      "workArea": [
+        1920,
+        1020
+      ],
+      "grid": [
+        112,
+        162
+      ],
+      "iconCounts": [
+        43,
+        9,
+        43
+      ],
+      "unchangedIconsDuringFiling": 4,
+      "files": 42,
+      "unchanged": 7,
+      "moved": 35,
+      "selectionVerified": true,
+      "allDigestsAndFileTimesVerified": true,
+      "restored": "FILE_RESTORE_SUCCESS",
+      "icons": "ICON_RESTORE_SUCCESS",
+      "matching": 43,
+      "total": 43,
+      "strictMatch": true,
+      "forward": {
+        "overlayPresent": true,
+        "captureMilliseconds": 8220,
+        "capturedSamples": 151,
+        "changes": 151,
+        "overlayObservedMilliseconds": 7698
+      },
+      "reverse": {
+        "overlayPresent": true,
+        "captureMilliseconds": 8300,
+        "capturedSamples": 166,
+        "changes": 165,
+        "overlayObservedMilliseconds": 7751
+      },
+      "manifestsSha256InOrder": [
+        "151254746297d3dcbb216e9ee274ae42bb53b0c29b243ab5788b14f71aa2ac87",
+        "3082d62108cba82a5d142f60bf8cbd6cfa54e1456e2c48aca435f200d8264f32",
+        "548c7ba0efb373c90d8d7eabf82cb61531c15feeea74d624a81cabc180008870"
+      ]
+    },
+    {
+      "name": "retained",
+      "dpi": 144,
+      "workArea": [
+        1920,
+        1020
+      ],
+      "grid": [
+        112,
+        162
+      ],
+      "iconCounts": [
+        44,
+        9,
+        44
+      ],
+      "unchangedIconsDuringFiling": 9,
+      "files": 42,
+      "unchanged": 7,
+      "moved": 35,
+      "selectionVerified": true,
+      "allDigestsAndFileTimesVerified": true,
+      "restored": "FILE_RESTORE_SUCCESS",
+      "icons": "ICON_RESTORE_SUCCESS",
+      "matching": 44,
+      "total": 44,
+      "strictMatch": true,
+      "forward": {
+        "overlayPresent": true,
+        "captureMilliseconds": 8198,
+        "capturedSamples": 182,
+        "changes": 182,
+        "overlayObservedMilliseconds": 7672
+      },
+      "reverse": {
+        "overlayPresent": true,
+        "captureMilliseconds": 8083,
+        "capturedSamples": 183,
+        "changes": 183,
+        "overlayObservedMilliseconds": 7580
+      },
+      "manifestsSha256InOrder": [
+        "d477dfe6493eca342e787906c7cb8620303a3d13d6e4ec2a6f3f8b3a23138fc5",
+        "910e1e77f967bc697103009e9eac3cd0b71570148291af3c195e33771cd20b36",
+        "dca4f096ef0a6178a29807a7f288d4937dd86ee5886e8ba0dbe260fc0e8f539b"
+      ]
+    },
+    {
+      "name": "live",
+      "dpi": 96,
+      "workArea": [
+        1920,
+        1040
+      ],
+      "grid": [
+        76,
+        101
+      ],
+      "iconCounts": [
+        43,
+        9,
+        43
+      ],
+      "unchangedIconsDuringFiling": 4,
+      "files": 42,
+      "unchanged": 7,
+      "moved": 35,
+      "selectionVerified": true,
+      "allDigestsAndFileTimesVerified": true,
+      "restored": "FILE_RESTORE_SUCCESS",
+      "icons": "ICON_RESTORE_SUCCESS",
+      "matching": 43,
+      "total": 43,
+      "strictMatch": true,
+      "forward": {
+        "overlayPresent": true,
+        "captureMilliseconds": 11494,
+        "capturedSamples": 230,
+        "changes": 224,
+        "overlayObservedMilliseconds": 8147
+      },
+      "reverse": {
+        "overlayPresent": true,
+        "captureMilliseconds": 11427,
+        "capturedSamples": 254,
+        "changes": 245,
+        "overlayObservedMilliseconds": 8099
+      },
+      "manifestsSha256InOrder": [
+        "946e5dc2b02929dc5897d12beb1de104452387871f9b041d5f454d06f2b67c30",
+        "cf5ca5b31bac8adffff2ea8bde9da55ab6b97e65900f064b4380d9c93ffcc23b",
+        "95bd38852541663982ccfdc5c9c98c68ba1799ca4b3e7f3e2112a4aba7d26e0d"
+      ]
+    }
+  ],
+  "livePositionColumns": [
+    "ordinal",
+    "beforeX",
+    "beforeY",
+    "restoredX",
+    "restoredY"
+  ],
+  "livePositions": [
+    [1, 14, 2, 14, 2],
+    [2, 394, 709, 394, 709],
+    [3, 1306, 406, 1306, 406],
+    [4, 470, 2, 470, 2],
+    [5, 850, 305, 850, 305],
+    [6, 318, 608, 318, 608],
+    [7, 1458, 103, 1458, 103],
+    [8, 1534, 204, 1534, 204],
+    [9, 622, 2, 622, 2],
+    [10, 1154, 709, 1154, 709],
+    [11, 318, 2, 318, 2],
+    [12, 14, 103, 14, 103],
+    [13, 470, 810, 470, 810],
+    [14, 166, 608, 166, 608],
+    [15, 1382, 507, 1382, 507],
+    [16, 926, 103, 926, 103],
+    [17, 166, 204, 166, 204],
+    [18, 394, 204, 394, 204],
+    [19, 1382, 2, 1382, 2],
+    [20, 1534, 608, 1534, 608],
+    [21, 1078, 103, 1078, 103],
+    [22, 242, 305, 242, 305],
+    [23, 1230, 204, 1230, 204],
+    [24, 242, 709, 242, 709],
+    [25, 1078, 406, 1078, 406],
+    [26, 242, 810, 242, 810],
+    [27, 698, 103, 698, 103],
+    [28, 166, 810, 166, 810],
+    [29, 1382, 810, 1382, 810],
+    [30, 1610, 305, 1610, 305],
+    [31, 546, 305, 546, 305],
+    [32, 14, 204, 14, 204],
+    [33, 1002, 709, 1002, 709],
+    [34, 622, 507, 622, 507],
+    [35, 90, 709, 90, 709],
+    [36, 774, 608, 774, 608],
+    [37, 14, 305, 14, 305],
+    [38, 1686, 103, 1686, 103],
+    [39, 470, 406, 470, 406],
+    [40, 166, 103, 166, 103],
+    [41, 1686, 406, 1686, 406],
+    [42, 14, 406, 14, 406],
+    [43, 698, 810, 698, 810]
+  ]
+}

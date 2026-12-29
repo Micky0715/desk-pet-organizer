@@ -1,0 +1,81 @@
+{
+  "buildCommit": "e5a52c30d86108c4cae2918ed9e4a39ee0da05bf",
+  "platform": "Windows 11 Enterprise LTSC x64 26100",
+  "guest": "VMware, standard user, offline",
+  "firstRun": {
+    "installer": "TidyPet-0.8.0-portable-x64.exe",
+    "firstWindowMs": 54535,
+    "dragInPixels": [
+      [
+        -128,
+        -144
+      ],
+      [
+        83,
+        56
+      ]
+    ],
+    "observedInPixels": [
+      [
+        -128,
+        -144
+      ],
+      [
+        83,
+        56
+      ]
+    ],
+    "pixelMismatch": [
+      0,
+      0
+    ],
+    "photoResult": {
+      "body": "cat",
+      "neck": "scarf",
+      "headPercent": 70,
+      "sourceBytes": 135724,
+      "preservedSource": true,
+      "maskWidth": 1024,
+      "maskHeight": 768
+    },
+    "paintBucket": true,
+    "observedChildProcessesAfterExit": [
+      0,
+      0
+    ]
+  },
+  "restart": {
+    "package": "TidyPet-0.8.0-windows-x64.zip",
+    "firstWindowMs": 34402,
+    "handDrawnStillSelected": true,
+    "editablePhotoProject": true,
+    "stickerAndBuddySwitched": true
+  },
+  "sample": {
+    "actualFilesIncludingNestedAndShortcuts": 12,
+    "automatic": 6,
+    "pending": 3,
+    "confirmed": 1,
+    "recovered": 7,
+    "checks": [
+      {
+        "event": "initial filing",
+        "itemsArchived": 6,
+        "verifiedPathsLengthsDigests": 12,
+        "verifiedArtworkPNGs": 2
+      },
+      {
+        "event": "manual confirmation",
+        "itemsArchived": 7,
+        "verifiedPathsLengthsDigests": 12,
+        "verifiedArtworkPNGs": 2
+      },
+      {
+        "event": "undo",
+        "itemsArchived": 0,
+        "verifiedPathsLengthsDigests": 12,
+        "verifiedArtworkPNGs": 2
+      }
+    ]
+  }
+}

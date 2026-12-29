@@ -1,0 +1,82 @@
+{
+  "commit": "e5a52c30d86108c4cae2918ed9e4a39ee0da05bf",
+  "hostBuild": "26100",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "rest": {
+    "active": 52,
+    "points": 304,
+    "extendedWindowStyle": "0x08080008",
+    "rightClickReceiver": "Explorer"
+  },
+  "trips": [
+    {
+      "stage": "organize",
+      "points": 351,
+      "observedMs": 8492,
+      "centerSamples": 19,
+      "intercepted": 0,
+      "held": 0,
+      "clickedEmptyHome": true,
+      "clickedDesktopIcon": true,
+      "closed": true
+    },
+    {
+      "stage": "restore",
+      "points": 351,
+      "observedMs": 8436,
+      "centerSamples": 24,
+      "intercepted": 0,
+      "held": 0,
+      "clickedEmptyHome": true,
+      "clickedDesktopIcon": true,
+      "closed": true
+    }
+  ],
+  "files": 42,
+  "icons": 42,
+  "filesAfterUndo": 42,
+  "iconsAfterUndo": 42,
+  "strictMatch": true,
+  "package": "TidyPet-0.8.0-windows-x64.zip",
+  "sha256": "e3ac6153f0bffc3be725af14d731a2b3b4e45ff09c84fd9ef7008655c9078ddf",
+  "filesAndIcons": {
+    "files": 42,
+    "unchanged": 8,
+    "moved": 34,
+    "selectionVerified": true,
+    "allDigestsAndFileTimesVerified": true,
+    "restored": "FILE_RESTORE_SUCCESS",
+    "icons": "ICON_RESTORE_SUCCESS",
+    "matching": 42,
+    "total": 42,
+    "strictMatch": true
+  },
+  "menu": {
+    "trigger": "right click on the transparent corner of the pet",
+    "foregroundClass": "XamlExplorerHostIslandWindow_WASDK",
+    "nativeMenuEnumeration": "not exposed as a normal menu window",
+    "uiaCommandEnumeration": "not available at probed points",
+    "screenChecks": [
+      {
+        "before": 0,
+        "visible": [
+          3,
+          3
+        ],
+        "afterEscape": 0
+      },
+      {
+        "before": 0,
+        "visible": [
+          3,
+          3
+        ],
+        "afterEscape": 0
+      }
+    ],
+    "method": "Independent review of native Windows screenshots with localized text recognition on the menu area. Each count is the number of distinct recognized commands."
+  }
+}

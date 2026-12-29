@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/media/logo.png" width="88" alt="TidyPet">
+  <img src="docs/media/logo.png" width="72" alt="TidyPet">
 </p>
 <h1 align="center">TidyPet</h1>
 <p align="center">
   <strong>还是你家那张脸，多了两只搬文件的小短爪。</strong><br>
-  一张实拍变成桌宠，看它跑着把文件送进文件夹。不满意，整批撤回。
+  用照片或画笔做一只桌宠。你选文件去向，它来搬。改主意了，整批撤回。
 </p>
 <p align="center">
   <img alt="Windows 10 / 11 x64" width="147" src="docs/media/badges/windows.svg">
@@ -13,108 +13,98 @@
   <a href="https://github.com/Micky0715/desk-pet-organizer/releases"><img alt="Downloads" width="102" src="docs/media/badges/downloads.svg"></a>
 </p>
 <p align="center">
-  <strong><a href="docs/guide/development.md">v0.8.0 源码体验</a></strong> · <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe">下载 Windows v0.5.0</a><br>
-  <a href="README.md">English</a> · <a href="#快速开始">快速开始</a> · <a href="docs/media/demo.mp4">47 秒完整演示</a>
+  <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe"><img src="docs/media/badges/get-windows.svg" width="284" alt="下载 Windows 便携版 v0.8.0"></a><br>
+  <strong><a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe">下载 v0.8.0 便携版</a></strong> · <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-x64.zip">ZIP</a> · <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/SHA256SUMS.txt">SHA-256</a><br>
+  <a href="README.md">English</a> · 简体中文 · <a href="#快速开始">快速开始</a> · <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-demo.mp4">完整演示</a>
 </p>
 <p align="center">
-  <img src="docs/media/hero.gif" width="960" alt="宠物实拍在本机抠图后变成戴围巾的大头萌宠，跳进模拟桌面并抱着文件跑">
+  <img src="docs/v0.8.0/release/hero.gif" width="960" alt="橘猫在 Windows 桌面抱起文件。从照片创建角色，给手绘小猫填色，再看桌宠推小车把文件送进文件夹。">
 </p>
 
-**v0.8.0 源码预览** · 演示里的猫和文件操作都是真的，桌面环境为模拟。[已发布的 v0.5.0](https://github.com/Micky0715/desk-pet-organizer/releases/tag/v0.5.0) 使用旧版编辑器。想体验大头萌宠和画板填充，可以[从当前源码运行](docs/guide/development.md)。
+## 下载
 
-## 让你家的毛孩子来上班
+适用于 Windows 10 / 11 x64，界面为简体中文。免费开源，无需账号、开发工具或额外下载模型。
 
-打开「大头萌宠」，先用内置小橘猫试试。应用在本机抠图、定位头部、提取毛色。看看耳朵有没有框全，再给它系条小围巾，选「抱文件跑」就能看到它伸爪接住文件。可以随时调框，也可以改选猫咪、狗狗或通用萌宠身体。
+**[便携 EXE](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe)** · 131.4 MB · [SHA-256](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe.sha256)<br>
+初次体验推荐这个版本。双击启动，每次临时解压。较慢的磁盘上可能需要一分多钟。
 
-![四只猫狗的原片、透明贴纸和真实大头卡通身体并排展示](docs/v0.8.0/motion.png)
+**[Windows ZIP](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-x64.zip)** · 194.6 MB · [SHA-256](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-x64.zip.sha256)<br>
+经常使用可选这个。完整解压一次，打开 `TidyPet.exe`，保留同目录的文件。
 
-[看四组实拍动作对比 · 20 秒](docs/v0.8.0/motion.mp4) · [单只宠物动图](docs/v0.8.0/comparisons.md) · [对比三种头身比](docs/v0.8.0/ratios.png) · [看六张自动取景与修正结果](docs/v0.8.0/automatic.png)
+**程序未签名**，Windows 可能显示安全提示。请先[校验下载文件](docs/guide/quick-start.md)。从 v0.5.0 升级时，先从托盘完全退出旧版，再看[升级说明](docs/v0.8.0/release/release-notes.md)。
 
-- **大头萌宠** · 跑动转身时，脸上的花纹保持原来的左右位置。想试试眨眼、困倦和害羞，可以手动标记两只眼睛，再勾选[「表情叠层」](docs/v0.8.0/expressions.png)。
-- **全身贴纸** · 保留整只宠物的轮廓。擦掉多余背景，补回误删的爪子，随时可调回「初次抠图」。
-- **画一只** · 透明画板上只画一张，就能走动、侧身、搬文件。
+## 把你家的猫狗带上桌面
 
-[照片变桌宠](docs/media/photo-to-pet.gif) · [编辑器截图](docs/media/buddy-editor.png) · [实拍署名](docs/v0.7.0/photo-credits.md) · [抠图评测](docs/v0.7.0/cutout-benchmark.md) · [头部识别评测](docs/v0.8.0/model.md)
+把 JPG 或 PNG 拖进「大头萌宠」。应用在本机抠图，建议头框并提取毛色。可以微调选框、系条围巾，或切到「全身贴纸」保留整只宠物。以后能从「形象库」切回来。
 
-## 画一只自己的桌宠
+![四只猫狗的原片、自动抠图、大头萌宠和 Windows 桌面效果](docs/v0.8.0/release/photos.png)
 
-按 **B** 画出闭合轮廓，选颜色后按 **G**，点击内部即可[填色](docs/media/paint-bucket.png)。线稿和底色分层，按 **E** 擦除，**Ctrl+Z** 撤销。面板中的「更换形象」可以直接打开[形象库](docs/media/pet-gallery.png)，也能继续编辑已保存的照片。
+[创建和编辑桌宠](docs/guide/custom-pets.md) · [动作对比](docs/v0.8.0/motion.png) · [三档比例对比](docs/v0.8.0/ratios.png) · [照片来源与署名](docs/v0.7.0/photo-credits.md)
 
-![画出小猫的轮廓，用填充桶上色，再跳到桌面](docs/media/draw-to-pet.gif)
+## 自己画一只
 
-## 看它帮你搬文件
+点「画一只」，画个封闭的轮廓，选颜色再点「填充」。画错了可以撤销或擦掉。只需要画一张透明底的小像。
 
-![小猫跑向文件，捡起、搬运、推车，再把文件送进文件夹](docs/media/pet-carrying-files.gif)
+![在实际画板勾线，填色，画上表情](docs/v0.8.0/release/draw.gif)
 
-桌宠根据实际整理记录表演搬运。[文件很多时](docs/media/batch-organization.gif)，它会挑几趟用小推车送。动画随时可以跳过。读不到资源管理器的图标坐标时，它会在身边演示。
+## 看它把文件搬进文件夹
 
-## 桌面收拾好了
+选择「我的桌面」或「选择文件夹…」。预览里能改去向，也能取消勾选，确认后才移动文件。默认按类型收入「桌宠整理」，按主题整理时可以逐个确认要创建的文件夹。
 
-![模拟桌面上同一批文件整理前后](docs/media/before-after.png)
+![桌宠推着装有多个文件的小车跑向归档目录](docs/v0.8.0/release/cart.gif)
 
-这次桌面上有 35 个散文件，33 个进了 8 个文件夹，两份线索不足的笔记留在原处。原来的简历保留，新归档的同名简历改成了 `Resume (2).pdf`。
+实际移动成功后才播放搬运动画。大批量时选几趟展示。点「跳过动画」后文件操作会继续，也可在「设置」里关掉动作。[查看归档规则](docs/guide/file-organization.md)
 
-## 想回到整理前？
+## Windows 实机演示
 
-![撤回后，文件回到整理前的位置](docs/media/undo.gif)
+[下载 Windows 实录](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-live.mp4) · [观看产品演示](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-demo.mp4) · [镜头说明和素材署名](docs/v0.8.0/release/media.md)
 
-重启后也可以从[整理记录撤回](docs/guide/recovery.md)。已改动、被占用或有同名冲突的文件会跳过，等你核对。整理系统桌面时还可以选择[恢复图标位置](docs/guide/desktop-layout.md)。显示器变化、位置被占用或 Windows 自动排列都可能妨碍完整恢复。跨桌面的原生动画仍待隔离 Windows 环境验证。
+在隔离的 Windows 虚拟机里，使用真实 Explorer、普通用户和合成文档录制。可以看到便携版导入照片、归档、检查目标目录、完全退出、重启和撤回。
 
-## 照片和文件留在本机
+## 整理前后
 
-照片处理、文档摘要和可选的中英文 OCR 都在电脑上运行。两个模型都随包提供。应用照片形象时，会在本机保存一份原片副本和可编辑的蒙版，原片可能带有拍摄地点等元数据。移动前由你确认整理范围和去向。本地历史可能包含路径和少量内容片段。
+![同一批测试文件整理前后的真实 Windows 桌面](docs/v0.8.0/release/before-after.png)
+
+在这台 Windows 11 测试桌面上，我们手动改了 1 份文件的去向，保留了 1 份，最终归档 34 份。撤回后，42 个图标的坐标都与整理前相同。[查看还原后的桌面](docs/v0.8.0/release/win11-restored.png) · [查看核对过程](docs/v0.8.0/release/windows-validation.md)
+
+## 恢复原样
+
+结果页点「恢复原样」，重启应用后也能从「整理记录 → 恢复这批」操作。文件和图标分开核对。文件改过或原路径已占用时需要检查。自动排列、新图标或显示器变化可能影响位置恢复。重新登录 Windows 时，系统也可能再次排列图标。[恢复说明](docs/guide/recovery.md)
+
+## 隐私
+
+照片处理、文档读取和可选的 OCR 都在本机运行。应用形象后，原片副本、可能带有位置的照片元数据、蒙版和编辑参数保存在 `%APPDATA%\TidyPet\photo-projects`。本地历史可能包含路径和简短内容片段。请另做备份。
 
 ## 快速开始
 
-1. 按[校验说明](docs/guide/quick-start.md)核对已发布的 [SHA-256](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe.sha256)，打开便携版。
-2. 在 v0.8.0 中打开「大头萌宠」，点「先用小橘猫试试」，或选择手绘与全身贴纸，再点「让它上桌」。
-3. 打开「样例体验」，整理样例，再到「待确认」给报价单选一个项目。
-4. 点「恢复原样」。建议先用测试文件夹练一次，再整理自己的桌面。
-
-## 功能一览
-
-| 想做什么 | 可以自己选 |
-| --- | --- |
-| [创建桌宠](docs/guide/custom-pets.md) | 手绘、JPG/PNG、透明图片、大小与落点 |
-| [指定整理范围](docs/guide/file-organization.md) | 桌面或一个文件夹，只看顶层散文件 |
-| [核对建议](docs/media/topic-preview.png) | 默认集中到「桌宠整理」按类型存放，也可确认主题后直接在原目录建文件夹 |
-| 安静工作 | 气泡、走动、提醒、减少动态效果和搬运速度 |
-
-## 它是怎么工作的
-
-导入照片后，应用建议头框和身体，形象由你决定。文件整理另有预览和确认。只有移动成功才会触发搬运，跳过动画仍能从记录撤回。
+1. 在「大头萌宠」里点「先用小橘猫试试」，预览后点「让它上桌」。
+2. 打开「样例体验」并整理。9 个文件先归档 6 个，留下 3 个待确认。
+3. 为报价单选一个项目，再撤回整批。熟悉后先用装着副本的文件夹试试。
 
 ## 常见问题
 
-**免费吗？** 免费，无需账号或 API Key。
+**会把已有文件夹搬走吗？** 只处理顶层散文件，跳过快捷方式与系统项。图标可能按你选的方式重新排列。
 
-**需要联网或独立显卡吗？** 不需要。支持 Windows 10/11 x64，使用 CPU 运行，图片不会上传。
+**怎么关闭动作或退出？** 在「设置」里调整行为。关闭面板后桌宠仍驻留在托盘，点「退出」才会完全关闭。
 
-**哪些照片能用？** 支持 JPG、JPEG、PNG。背景复杂时，可以框选主体后重试、手动修补，或保留原图。
+**宠物识别错了怎么办？** 检查头框，修正蒙版，手选身体。表情叠层需要自己开启。[常见故障](docs/guide/troubleshooting.md)
 
-**文件能找回来吗？** 打开对应位置的整理记录，恢复该批文件并核对跳过项。重要文件请另行备份。
+## 技术细节
 
-**怎么退出？** 右键托盘图标，选择「退出」。只关闭面板时桌宠会继续陪你。
+Electron 桌面应用、x64 原生 Explorer 组件和本地 ONNX CPU 推理。文件日志记录实际去向，支持重启后恢复。[Windows 测试](docs/v0.8.0/release/windows-validation.md) · [交付报告](docs/v0.8.0/release/final-report.md)
 
-**为什么 Windows 会提示风险？** 便携版尚未签名。请核对来源和校验值，也可以查看[常见故障](docs/guide/troubleshooting.md)。
+## 模型评测
 
-## 路线图
-
-- **已发布** · v0.5.0 手绘、照片、整理和撤回。
-- **进行中** · v0.8.0 大头萌宠、照片草稿和画板填充的发布前验证。
-- **计划中** · 隔离环境的 Explorer 实测和混合缩放验证。
-- **探索中** · 多只宠物同框时的主体选择。
-
-[详细计划](ROADMAP.md) · [更新日志](CHANGELOG.md)
+U²-NetP 负责抠图，约 1.36 MB 的小模型负责建议头框与身体类型。在一组独立的 148 张单宠图上，调整推理策略后正确分类从 116 张增至 118 张。没有宠物的图片也可能出现建议框。[评测与失败案例](docs/v0.8.0/release/model-review.md) · [头部检测](docs/v0.8.0/model.md) · [抠图测试](docs/v0.7.0/cutout-benchmark.md)
 
 ## 开发
 
-在 Windows x64 安装 Node 24 和 Visual Studio C++ 生成工具，运行 `npm ci`，再运行 `npm start`。[构建与测试](docs/guide/development.md) · [重新录制](scripts/demo/README.md) · [v0.7 性能基线](docs/v0.7.0/performance-report.md) · [v0.8 实测](docs/v0.8.0/final-report.md)
+Windows x64 配合 Node 24 和 Visual Studio C++ Build Tools，先运行 `npm ci`，再运行 `npm start`。[构建与测试](docs/guide/development.md) · [更新记录](CHANGELOG.md) · [计划](ROADMAP.md)
 
 ## 参与贡献
 
-[提交修复或测试](CONTRIBUTING.md) · [私下报告安全问题](SECURITY.md)
+[贡献指南](CONTRIBUTING.md) · [私下报告安全问题](SECURITY.md)
 
 ## 许可
 
-应用代码采用 [MIT](LICENSE)。依赖和照片署名见[第三方声明](THIRD_PARTY_NOTICES.md)。[头部检测权重](models/pet-head/NOTICE.txt) 采用 CC BY-SA 4.0。
+应用代码采用 [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md) · [头部检测权重 CC BY-SA 4.0](models/pet-head/NOTICE.txt)

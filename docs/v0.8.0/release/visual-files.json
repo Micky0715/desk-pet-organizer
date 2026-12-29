@@ -1,0 +1,68 @@
+{
+  "before-after.png": {
+    "width": 2134,
+    "height": 724,
+    "bytes": 642136,
+    "sha256": "d81d423ff8b6258a837a888eafa849b3745c2aba1452414036fb909dfdc8313a"
+  },
+  "cart.gif": {
+    "width": 832,
+    "height": 468,
+    "bytes": 4223621,
+    "sha256": "276a2a7fa9298635dacbe1fbc7581c41166e173c6372c696f620639d30dbc60f"
+  },
+  "draw.gif": {
+    "width": 848,
+    "height": 636,
+    "bytes": 1466677,
+    "sha256": "dcaf22364ff055b25859fbf5c9b701074965b0534b4797ccc35481beb3616231"
+  },
+  "hero.gif": {
+    "width": 800,
+    "height": 450,
+    "bytes": 7215228,
+    "sha256": "9f170a56b4f571b1c2e335b367f1be0a086ad59c494fe4bd9a37da399a6fee49"
+  },
+  "photos.png": {
+    "width": 1622,
+    "height": 1749,
+    "bytes": 1785933,
+    "sha256": "ed4fba9a8bb1e69884a2fbc47d3ddb43805c6052702dac87c7177757a6110cdd"
+  },
+  "poses.png": {
+    "width": 1164,
+    "height": 609,
+    "bytes": 451823,
+    "sha256": "6ddd1faf09cdad0ff248b51cd5b72d2e52917d7c927ecf73f322290fc380e9e3"
+  },
+  "win11-cart.png": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 2045241,
+    "sha256": "77a418d190c5bf94406745a1fcb833a3b5f9d9cd94649374e8733217a1719b0e"
+  },
+  "win11-drawing.png": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 853748,
+    "sha256": "a08e3545470e70bf7bd5104dde836c846ecc80b2dc237b809f04a2c47ff55d12"
+  },
+  "win11-keyboard.png": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 885563,
+    "sha256": "d2ad909e27e3b562ea1e0e4460a0aa5ec939f78813fb008975c1b82ceab27b43"
+  },
+  "win11-photo.png": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 1094410,
+    "sha256": "b833ae3f1de42cbec985f71ae5f012709850f604fad822b68818f81602160c39"
+  },
+  "win11-restored.png": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 2070042,
+    "sha256": "957afae99e51fb02243a7ea868454d258528c16969cd6444732ed8c091c91fd1"
+  }
+}

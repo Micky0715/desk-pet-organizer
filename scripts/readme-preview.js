@@ -82,7 +82,7 @@ async function preview(){
         const main=document.querySelector('article');
         const rect=document.querySelector('img[src$="hero.gif"]').getBoundingClientRect();
         const bad=[...main.querySelectorAll('img,table,h1,h2,pre,a,p,li')].filter(e=>e.getBoundingClientRect().right>innerWidth+1||e.scrollWidth>e.clientWidth+2&&e.clientWidth).map(e=>e.tagName);
-        const brokenLinks=[...main.querySelectorAll('a[href^="#"],a[href="docs/media/demo.mp4"],a[href*="releases/download/"][href$=".exe"]')].filter(a=>a.getClientRects().length>1).map(a=>a.textContent);
+        const brokenLinks=[...main.querySelectorAll('a[href^="#"],a[href$="-demo.mp4"],a[href*="releases/download/"][href$=".exe"]')].filter(a=>a.getClientRects().length>1).map(a=>a.textContent);
         const style=getComputedStyle(main); const column=main.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
         return {brokenLinks,width:innerWidth,column,links:main.querySelectorAll('a').length,images:document.images.length,overflow:bad,logo:main.querySelector('img').naturalWidth,previewWidth:Math.round(rect.width),previewTop:Math.round(rect.top),previewLeft:Math.round(rect.left),previewBottom:Math.floor(rect.bottom),font:getComputedStyle(main).fontSize};
       })()`);

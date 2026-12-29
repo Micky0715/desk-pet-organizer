@@ -1,5 +1,7 @@
 # TidyPet 0.8.0 进度
 
+> 本文保留首次源码预览的原始数据。当前下载、实机录像和复核结果请看[正式版交付报告](release/final-report.md)与 [v0.8.0 发行页](https://github.com/Micky0715/desk-pet-organizer/releases/tag/v0.8.0)。
+
 ## 角色和画板
 
 - 确定[编辑与持久化边界](design.md)，现有 0.7.0 交付物和历史版本保持独立。

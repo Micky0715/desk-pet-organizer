@@ -1,6 +1,8 @@
 # TidyPet v0.8.0 · 真实照片大头萌宠
 
-Windows x64 本地预览。未签名，未推送，没有创建公开发行版。仓库里的 Windows 下载仍对应已发布的 v0.5.0。本版可从源码启动，具体步骤见[开发指南](../guide/development.md)。
+> 本文保留首次源码预览的原始数据。当前下载、实机录像和复核结果请看[正式版交付报告](release/final-report.md)与 [v0.8.0 发行页](https://github.com/Micky0715/desk-pet-organizer/releases/tag/v0.8.0)。
+
+记录时为 Windows x64 本地预览阶段，下载对应 v0.5.0。以下演示使用早期素材和模拟桌面。
 
 [47 秒演示](../media/demo.mp4) · [15 秒首页动图](../media/hero.gif) · [四只宠物的独立动图](comparisons.md) · [20 秒同步对比](motion.mp4) · [编辑指南](../guide/custom-pets.md)
 

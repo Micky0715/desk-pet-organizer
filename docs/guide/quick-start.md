@@ -1,23 +1,25 @@
-# Try TidyPet in one minute · 试一次可撤回的整理
+# Try a reversible cleanup · 试一次可撤回的整理
 
-## Source preview · 新版预览
+## Windows 10 / 11 x64 · v0.8.0
 
-For the v0.8.0 features in the film, [build this checkout](development.md) or use the corresponding local portable build. Open **大头萌宠 → 先用小橘猫试试**, try a wave and then apply. Try **样例体验** before touching personal files.
+For a first look, open **大头萌宠 → 先用小橘猫试试**. Preview a wave, apply and try **样例体验** before working on personal files. The interface uses Simplified Chinese.
 
-视频展示 v0.8.0。使用当前源码构建或本机对应便携版，点「大头萌宠 → 先用小橘猫试试」，预览挥爪再上桌。想练习整理和撤回，先打开「样例体验」。下方公开下载为旧版。
+打开「大头萌宠」，点「先用小橘猫试试」，预览挥爪再上桌。第一次整理先用「样例体验」。
 
-## Windows 10 / 11 x64
+Download the [portable executable](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe) and its [checksum](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe.sha256) into the same directory. The app is unsigned. Windows may display a warning. To compare both files, open PowerShell there and run the following. A matching checksum only confirms the bytes match that published file. If it differs, stop.
 
-Download the [portable executable](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe) and its [checksum](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe.sha256) into the same directory. The public build is v0.5.0. It is unsigned. To compare both files, open PowerShell there and run the following. A matching checksum only confirms the bytes match that published file. If it differs, stop.
-
-把 [v0.5.0 便携包](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe) 和 [校验文件](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe.sha256) 放在同一目录。在该目录打开 PowerShell 并运行以下命令。校验通过代表内容与发布的校验值一致。程序未签名，若值不同请停止使用。
+把 [v0.8.0 便携包](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe) 和 [校验文件](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe.sha256) 放在同一目录。在该目录打开 PowerShell 并运行以下命令。校验通过代表内容与发布的校验值一致。程序未签名，若值不同请停止使用。
 
 ```powershell
-$file = 'TidyPet-0.5.0-portable-x64.exe'
+$file = 'TidyPet-0.8.0-portable-x64.exe'
 $expected = ((Get-Content -LiteralPath "$file.sha256" -Raw).Trim() -split '\s+')[0]
 if ($expected -ne (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash) { throw 'SHA-256 mismatch' }
 'Checksum matched'
 ```
+
+A [ZIP for repeated use](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-x64.zip) and its [checksum](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-x64.zip.sha256) are also available. In the same commands, change the filename to `TidyPet-0.8.0-windows-x64.zip`. Extract the whole ZIP and run `TidyPet.exe`. To build locally, see [development](development.md).
+
+单文件版每次启动都会临时解压。经常用可选 ZIP，校验时把命令中的文件名换成 `TidyPet-0.8.0-windows-x64.zip`。完整解压后打开 `TidyPet.exe`。不能只把这个 EXE 拿出来用。
 
 Close an older pet through the tray menu before opening the downloaded file. Source and portable builds share local settings by default. The app stays in the tray after you close its panel. Click the pet or tray icon to return. Choose **退出** to quit.
 

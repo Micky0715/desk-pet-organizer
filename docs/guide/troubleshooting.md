@@ -4,9 +4,10 @@
 | --- | --- | --- |
 | Nothing changed | A reminder opens a preview. Check the path, sample banner and selected count, then confirm the batch. | 提醒只打开预览。先看是不是「样例体验」，再核对实际来源路径、勾选数和最后的确认框。 |
 | Some icons remain | Folders, public items and shortcuts are outside file moves. Read the skipped list and check whether automatic arrangement is on. | 文件夹、公共桌面项和快捷方式不会被归档。去「已跳过」看原因，确认是否开着自动排列。 |
+| The pet covers a control | On small displays or at high scaling, drag the pet by its body to an unused part of the panel. The transparent area around it lets clicks through. | 小屏或高缩放时，桌宠可能挡住预览里的按钮。按住身体，把它拖到面板的空白处。周围的透明区域可以点穿。 |
 | Destination changed | Refresh the preview after edits, renames or changing folders. Do not repeatedly confirm an old plan. | 文件、名称或目标目录变化后重新预览，旧计划不能重复执行。 |
 | No topic | A singleton, conflicting codes, a failed read or insufficient evidence can prevent a group. Try a custom group or optional OCR on a small set. | 孤立文件、冲突、无法读取或证据不足会阻止分组。可自定义主题，或小批量尝试 OCR。 |
-| Slow single-file launch | The Windows portable EXE extracts the program on launch. With the local v0.8.0 folder ZIP, extract the whole folder once and run `TidyPet.exe` from there. Keep its companion files together. | 单文件便携版启动时需要解压。使用本地预览的 Windows ZIP 时，先完整解压，再从目录内运行 `TidyPet.exe`。请一并保留资源目录与运行库。 |
+| Slow single-file launch | The Windows portable EXE extracts the program on launch. With the v0.8.0 Windows ZIP, extract the whole folder once and run `TidyPet.exe` from there. Keep its companion files together. | 单文件便携版启动时需要解压。使用 Windows ZIP 时，先完整解压，再从目录内运行 `TidyPet.exe`。请一并保留资源目录与运行库。 |
 | OCR is slow | The first use starts a local worker. Fewer, clearer pages help. OCR can misread codes. Compare the source yourself. | 首次使用需启动本机识别。可减少文件数，使用清晰页面。识别可能看错编号，请核对原文。 |
 | No notification | In Desktop mode check visibility, bubbles, full-screen status, the threshold and cooldown. Closing the panel alone does not quit. | 检查是否在系统桌面模式、桌宠和气泡是否可见、是否全屏、阈值和冷却期。关闭面板不会退出。 |
 | The cutout looks wrong | Use crop and retry for one subject, compare on two backgrounds and brush the mask. Transparent PNG keeps its alpha. | 裁剪到一只宠物后「框内重试」，换深浅底检查，用「补回」和「擦除」修正。已有透明 PNG 保留透明度。 |

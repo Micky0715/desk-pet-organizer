@@ -9,6 +9,12 @@ const yaml = require('js-yaml');
 const pkg = require('../package.json');
 const root=path.resolve(__dirname,'..');
 const pages=['README.md','README.zh-CN.md'];
+const live='0.8.0';
+const prefix='https://github.com/Micky0715/desk-pet-organizer/releases/download/v'+live+'/';
+const exeFile='TidyPet-'+live+'-portable-x64.exe',zipFile='TidyPet-'+live+'-windows-x64.zip';
+const releaseMedia=['TidyPet-'+live+'-demo.mp4','TidyPet-'+live+'-windows-live.mp4'];
+const targets=[exeFile,zipFile,exeFile+'.sha256',zipFile+'.sha256','SHA256SUMS.txt',...releaseMedia];
+const publicReport='docs/v'+live+'/release/';
 const previewDir=path.join(root,'dist','docs-check');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const key=url=>createHash('sha256').update(url).digest('hex')+'.svg';
@@ -32,16 +38,18 @@ function parse(file) {
   }
   if (pages.includes(file)) {
     assert.ok(!/<(?:script|style|iframe|video|object)|\s(?:style|on\w+)\s*=/i.test(html));
-    for (const badge of ['windows','license','release','downloads']) {
+    for (const badge of ['windows','license','release','downloads','get-windows']) {
       const src='docs/media/badges/'+badge+'.svg';
       assert.ok(links.includes(src),'Missing local badge '+badge);
       const svg=read(src);
       assert.match(svg,/<title>[^<]+<\/title>/);
       assert.ok(!/<!ENTITY|<script|on\w+\s*=|href=|foreignObject/i.test(svg),'Unsafe badge '+badge);
     }
-    assert.ok(html.includes('docs/media/hero.gif')&&text.includes('v'+pkg.version));
-    assert.ok(text.includes('releases/download/v0.5.0/TidyPet-0.5.0-portable-x64.exe'));
-    assert.ok(!text.includes('releases/download/v'+pkg.version+'/'),'Unreleased version used as download');
+    assert.ok(links.includes(publicReport+'hero.gif')&&text.includes('v'+live));
+    assert.ok(links.includes(publicReport+'final-report.md'));
+    for(const asset of targets) assert.ok(links.includes(prefix+asset),'Missing '+asset);
+    for(const link of links.filter(x=>x.includes('releases/download/'))) assert.ok(link.startsWith(prefix)&&targets.includes(link.slice(prefix.length)),'Wrong download '+link);
+    assert.ok(text.indexOf(prefix+exeFile)<text.indexOf(publicReport+'hero.gif'),'Download must appear before the demo');
   }
   return {links,html};
 }
@@ -49,7 +57,7 @@ let publicRelease;
 async function releaseMetadata() {
   // The GitHub asset route may count even a two-byte range as a download.
   // Resolve both public links from one metadata request for normal link QA.
-  const url='https://api.github.com/repos/Micky0715/desk-pet-organizer/releases/tags/v0.5.0';
+  const url='https://api.github.com/repos/Micky0715/desk-pet-organizer/releases/tags/v'+live;
   let release;
   try {
     const r=await fetch(url,{headers:{'User-Agent':'TidyPet-docs-check'},signal:AbortSignal.timeout(18000)});
@@ -58,7 +66,8 @@ async function releaseMetadata() {
   if (!release) release=JSON.parse(execFileSync('curl.exe',['-q','--proto','=https','--fail','--silent','--show-error',
     '--retry','2','--retry-all-errors','--max-time','35','--user-agent','TidyPet-docs-check','--',url],
     {windowsHide:true,encoding:'utf8',timeout:115000}));
-  assert.equal(release.tag_name,'v0.5.0');
+  assert.equal(release.tag_name,'v'+live);
+  assert.equal(release.prerelease,false);
   assert.equal(release.draft,false);
   return release;
 }
@@ -67,21 +76,26 @@ async function online(url) {
   const target=new URL(url);
   assert.ok(['github.com','img.shields.io'].includes(target.hostname));
   const badge=target.hostname==='img.shields.io';
-  const exe=target.pathname.endsWith('.exe'),hash=target.pathname.endsWith('.sha256');
-  if ((exe||hash) && !process.argv.includes('--probe-artifacts')) {
+  const file=path.posix.basename(target.pathname);
+  const exe=file.endsWith('.exe'),hash=file.endsWith('.sha256');
+  const download=url.startsWith(prefix),binary=download&&(exe||file.endsWith('.zip')||file.endsWith('.mp4'));
+  if (download && !process.argv.includes('--probe-artifacts')) {
     publicRelease ||= releaseMetadata();
     const release=await publicRelease;
     const asset=release.assets.find(a=>a.browser_download_url===url);
-    assert.ok(asset && asset.state==='uploaded' && asset.size>(exe?1000000:64),'Missing or incomplete public release asset '+url);
-    assert.equal(asset.name,path.posix.basename(target.pathname));
+    assert.ok(asset && asset.state==='uploaded' && asset.size>(binary?1000000:64),'Missing or incomplete public release asset '+url);
+    assert.equal(asset.name,file);
+    const expected=JSON.parse(read(publicReport+'assets.json'))[file];
+    assert.equal(asset.size,expected.bytes);
+    assert.equal(asset.digest,'sha256:'+expected.sha256);
     console.log('OK (release metadata)',url);
     return;
   }
   const args=['-q','--proto','=https','--proto-redir','=https','--location','--silent','--show-error','--fail',
     '--max-redirs','6','--max-time','40','--retry','3','--retry-all-errors','--user-agent','TidyPet-docs-check',
-    ...(exe?['--range','0-1','--max-filesize','512']:[]),'--',url];
+    ...(binary?['--range','0-11','--max-filesize','512']:[]),'--',url];
   let content;
-  if (!exe&&!hash) {
+  if (!download) {
     try {
       const response=await fetch(url,{signal:AbortSignal.timeout(18000)});
       if(response.ok) content=Buffer.from(await response.arrayBuffer());
@@ -89,7 +103,14 @@ async function online(url) {
   }
   if (!content) content=execFileSync('curl.exe',args,{windowsHide:true,maxBuffer:4*1024*1024,timeout:172000});
   if (exe) assert.equal(content.subarray(0,2).toString(),'MZ');
-  if (hash) assert.match(content.toString().trim(),/^[a-f0-9]{64}\s+\*?TidyPet-0\.5\.0-portable-x64\.exe$/i);
+  if (binary&&file.endsWith('.zip')) assert.equal(content.subarray(0,2).toString(),'PK');
+  if (binary&&file.endsWith('.mp4')) assert.equal(content.subarray(4,8).toString(),'ftyp');
+  if (hash||file==='SHA256SUMS.txt') {
+    const assets=JSON.parse(read(publicReport+'assets.json'));
+    const names=hash?[file.slice(0,-7)]:[exeFile,zipFile];
+    assert.equal(content.toString().trim(),names.map(name=>assets[name].sha256+'  '+name).join('\n'));
+    assert.equal(createHash('sha256').update(content).digest('hex'),assets[file].sha256);
+  }
   if (badge) {
     const title=content.toString().match(/<title>([^<]*)<\/title>/)?.[1];
     assert.ok(title&&!/unknown|inaccessible|not found|invalid|error|unavailable|rate limit/i.test(title),url);
@@ -101,6 +122,29 @@ async function online(url) {
 }
 async function main(){
   const results=pages.map(parse);
+  const assets=JSON.parse(read(publicReport+'assets.json'));
+  assert.deepEqual(Object.keys(assets).sort(),[...targets].sort());
+  for(const name of targets){
+    assert.match(assets[name].sha256,/^[a-f0-9]{64}$/);
+    assert.ok(Number.isSafeInteger(assets[name].bytes)&&assets[name].bytes>64);
+  }
+  const checks=JSON.parse(read(publicReport+'visual-files.json'));
+  const all=results[0].links.filter(x=>x.startsWith(publicReport)&&/\.(gif|png)$/.test(x));
+  for(const fixed of ['hero.gif','draw.gif','cart.gif','before-after.png','photos.png'])assert.ok(all.includes(publicReport+fixed));
+  for(const name of [...new Set([...Object.keys(checks),...all.map(link=>link.slice(publicReport.length))])]){
+    assert.match(name,/^[a-z0-9-]+\.(gif|png)$/);
+    const data=fs.readFileSync(path.join(root,publicReport,name));
+    const gif=name.endsWith('.gif');
+    if(gif)assert.equal(data.toString('ascii',0,6),'GIF89a');
+    else assert.equal(data.toString('ascii',1,4),'PNG');
+    const w=gif?data.readUInt16LE(6):data.readUInt32BE(16),h=gif?data.readUInt16LE(8):data.readUInt32BE(20);
+    assert.ok(w>=360&&w<=4096&&h>=140&&h<=2600);
+    assert.ok(data.length>1000&&data.length<(name==='hero.gif'?8:5)*1e6);
+    assert.deepEqual(checks[name],{width:w,height:h,bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')});
+  }
+  const quick=read('docs/guide/quick-start.md');
+  assert.ok(quick.includes(prefix+exeFile)&&quick.includes(prefix+exeFile+'.sha256'));
+  assert.doesNotMatch(quick,/releases\/download\/v0\.5\./);
   const comparable=({links})=>links.filter(x=>!pages.includes(x)).map(x=>x==='#快速开始'?'#quick-start':x).sort();
   assert.deepEqual(comparable(results[0]),comparable(results[1]),'English and Chinese link targets differ');
   for(const [i,{links}] of results.entries()) assert.ok(links.includes(pages[1-i]));
