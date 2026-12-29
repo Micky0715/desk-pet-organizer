@@ -1,0 +1,177 @@
+{
+  "version": "0.8.0",
+  "status": [
+    "RELEASE_DRAFTED",
+    "RELEASE_PUBLISHED",
+    "PUBLIC_DOWNLOAD_VERIFIED",
+    "WINDOWS_VISIBLE_WINDOW_VERIFIED",
+    "WINDOWS_EXPLORER_VERIFIED",
+    "WINDOWS_ICON_RESTORE_VERIFIED"
+  ],
+  "repository": "Micky0715/desk-pet-organizer",
+  "tag": "v0.8.0",
+  "annotatedTagObject": "7d2894e0dcadb50f9ee1154390c89a4fbcdc9607",
+  "buildCommit": "e5a52c30d86108c4cae2918ed9e4a39ee0da05bf",
+  "buildCI": 52168800104,
+  "readmeCommit": "eb40ef81b702ab7e3ddc2f95f4ae6e6c0bedb99e",
+  "readmeCI": 52578970985,
+  "publicRelease": {
+    "id": 502772363,
+    "url": "https://github.com/Micky0715/desk-pet-organizer/releases/tag/v0.8.0",
+    "publishedAt": "2026-12-29T17:43:37Z",
+    "latestVerified": true,
+    "authenticatedDownload": false,
+    "receivedFiles": 7,
+    "verifiedLengthsAndSHA256": 7,
+    "expectedFileList": "assets.json",
+    "videoDecodes": 2,
+    "githubSourceArchivesShown": 2,
+    "zipEntriesCheckedAgainstBuild": 220,
+    "unpackedBytes": 438967551
+  },
+  "renderedReadmes": {
+    "languages": [
+      "en",
+      "zh-CN"
+    ],
+    "imageFilesPerPage": 11,
+    "checkedFragmentsPerPage": 17,
+    "distinctPageTargets": 35,
+    "failedPageTargets": 0,
+    "hostedVisualReview": "light",
+    "hostedDarkMode": "NOT_TESTED",
+    "offlineRenderedGitHubBody": {
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "widthsCssPx": [
+        375,
+        1012
+      ],
+      "casesPassed": 8
+    }
+  },
+  "windows10": {
+    "system": "Windows 10 x64 build 19045, VMware, standard user, redirected NTFS desktop",
+    "network": "offline",
+    "resolution": "1920x1080",
+    "dpi": 96,
+    "appVersion": "0.8.0",
+    "firstVisibleMs": [
+      27879,
+      19458
+    ],
+    "photo": {
+      "input": "JPG",
+      "modes": [
+        "sticker",
+        "buddy"
+      ],
+      "accessory": "scarf",
+      "dragsVerified": 2
+    },
+    "sample": {
+      "auto": 6,
+      "pending": 3,
+      "chosenProject": "B205",
+      "restored": 7,
+      "pathsAndSha256Checked": 12
+    },
+    "desktop": {
+      "layout": "pack",
+      "selected": "35/36",
+      "changedDestination": "阅读清单",
+      "leftInPlace": "03-17.md",
+      "fileCounts": [
+        42,
+        42,
+        42,
+        42
+      ],
+      "iconCounts": [
+        43,
+        9,
+        43,
+        43
+      ],
+      "order": [
+        "before",
+        "afterMove",
+        "afterRestartAndUndo",
+        "afterExit"
+      ],
+      "tripWindowObservedMs": [
+        8167,
+        8190
+      ],
+      "afterUndo": {
+        "files": 42,
+        "unchanged": 7,
+        "moved": 35,
+        "selectionVerified": true,
+        "allDigestsAndFileTimesVerified": true,
+        "restored": "FILE_RESTORE_SUCCESS",
+        "icons": "ICON_RESTORE_SUCCESS",
+        "matching": 43,
+        "total": 43,
+        "strictMatch": true
+      },
+      "afterExit": {
+        "files": 42,
+        "unchanged": 7,
+        "moved": 35,
+        "selectionVerified": true,
+        "allDigestsAndFileTimesVerified": true,
+        "restored": "FILE_RESTORE_SUCCESS",
+        "icons": "ICON_RESTORE_SUCCESS",
+        "matching": 43,
+        "total": 43,
+        "strictMatch": true
+      }
+    },
+    "inspectedInExplorer": true,
+    "exitsChecked": 2,
+    "processChecksPerExit": 2,
+    "orphanProcessesObserved": 0
+  },
+  "windows11": {
+    "system": "Windows 11 x64 26100 LTSC, VMware, standard user",
+    "network": "offline",
+    "appVersion": "0.8.0",
+    "firstVisibleMs": 59231,
+    "source": "Download button in the published Chinese README",
+    "oldTestExeRemoved": true,
+    "redownloaded": true,
+    "guestVerifiedLengthAndSha256": true,
+    "historyOpened": true,
+    "historyDisplayed": {
+      "previouslyUndoneFiles": 34,
+      "previouslyMatchedIcons": 42,
+      "totalIcons": 42
+    },
+    "galleryTypesPresent": [
+      "drawing",
+      "buddy"
+    ],
+    "resumedEditingProject": true,
+    "unchangedSha256": {
+      "history": 2,
+      "petFiles": 2,
+      "photoProject": 1
+    },
+    "changedSettingsFields": [
+      "workspaces.real.reminders.days.count",
+      "workspaces.real.reminders.last"
+    ],
+    "processChecksAfterQuit": 2,
+    "orphanProcessesObserved": 0
+  },
+  "scope": {
+    "fileTransfer": "HTTPS download outside the guest, then copy into Downloads and verify again in the isolated guest",
+    "fixtures": "synthetic documents and attributed demonstration photos",
+    "browserReputationPrompts": "NOT_TESTED",
+    "physicalMultiMonitor": "NOT_TESTED",
+    "oneDrive": "NOT_TESTED"
+  }
+}

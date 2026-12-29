@@ -15,7 +15,7 @@
 |11|实际查看视频，进行视觉审查和必要的二次修改。|VISUALLY_REVIEWED。修正闪白、弹窗裁切、头身比选项和上桌气泡边界。重新录制整屏操作。五份 MP4 共 7,835 帧解码，成片与 GIF 共抽查 621 帧的文字及路径。已检查手机与电脑构图。[复核记录](visual-review.md)|
 |12|基于最终版本重新执行受影响的测试。|完成。构建提交再跑 228 项单测全部通过。复核 11 份图片、7 项发布附件和三支竖屏视频，完整解码并保留历史演示验证。修复窄屏下载文字折行。两套渲染器共 16 组中英文页面预览通过。[最终检查表](release-checklist.md)|
 |13|GitHub README 更新和正式 Release 发布。|RELEASE_DRAFTED · RELEASE_PUBLISHED。构建提交 `e5a52c3` 通过 [Windows 检查](https://github.com/Micky0715/desk-pet-organizer/actions/runs/52168800104) 和隔离系统验收。核对草稿正文、标签与 7 个附件后，[v0.8.0 正式版](https://github.com/Micky0715/desk-pet-organizer/releases/tag/v0.8.0) 于 2026-12-29 17:43:37 UTC 公开。已同步中英文首页及下载入口。|
-|14|公开下载验证和最终交付报告。|PUBLIC_DOWNLOAD_VERIFIED。未登录下载全部七个附件，大小、摘要与原构建一致。公开首页与下载后的 Windows 操作仍在复核，见[交付报告](final-report.md)。|
+|14|公开下载验证和最终交付报告。|完成。PUBLIC_DOWNLOAD_VERIFIED。公开附件 7/7 完整，在线首页 35 个页面目标均能访问。Windows 10 公开下载版实际归档与撤回 35 份，完全退出后仍是 42/42 文件、43/43 图标一致。Windows 11 重新下载后打开历史、形象库与原照片工程。见[交付报告](final-report.md)和[核验数据](public-validation.json)。|
 
 状态以阶段内最后一次实际核验为准。构建、发布和公开下载是三个独立步骤。
 
