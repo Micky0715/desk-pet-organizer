@@ -17,6 +17,7 @@ const fake=new FakeDesktop(desktop,view([]));
 require(path.join(base,'desktop-shell')).DesktopShell=class{constructor(){return fake;}};
 const config=()=>JSON.parse(fs.readFileSync(path.join(profile,'settings.json')));
 const errors=[],steps=[],reports=[];
+let settledAt,visibleAt;
 let panel,pet,overlay,created=0;
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function until(test,what,timeout=15000){
@@ -65,7 +66,8 @@ app.on('browser-window-created',(_e,w)=>{
 });
 ipcMain.on('birth:reply',(_e,r)=>{
   steps.push(r.step);
-  if(r.step==='jump')reports.push(r.value);
+  if(r.step==='jump'){reports.push(r.value);settledAt=performance.now();}
+  if(r.step==='arrived')visibleAt=performance.now();
 });
 process.argv.push('--draw-metrics');
 require(path.join(base,'main'));
@@ -135,6 +137,7 @@ async function run(){
   assert.equal(created,2);
   assert.equal(reports.length,1);
   assert.ok(reports[0].ms>=1980&&reports[0].frames>1);
+  assert.ok(visibleAt-settledAt>=80,'keep the final flight pose until the pet can be composited');
   await until(async()=>(await petStage()).rig==='HAND_DRAWN'&&!(await petStage()).arriving,'released');
   const current=config().pet.file;
   assert.match(path.basename(current),/^pet-draw-/);

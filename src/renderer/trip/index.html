@@ -6,10 +6,11 @@
 <title>TidyPet · 搬运</title>
 <style>
 * { margin:0; background:transparent; overflow:hidden; pointer-events:none; user-select:none }
-canvas { position:absolute }
+canvas { position:absolute; top:0; left:0; will-change:transform }
 </style>
 </head>
 <body>
+<canvas id="stop"></canvas>
 <canvas id="layer"></canvas>
 <script src="../pet/buddy.js"></script>
   <script src="../pet/actor.js"></script>

@@ -67,6 +67,20 @@
     const speed=Math.max(near?1.32:1,duration/maxTime)*(fast?1.9:1);
     return {frames,duration:duration/speed,speed,home,area};
   }
+  // Keep the work-area origin fixed even on a negative monitor. On
+  // Windows a layered HWND can incur a copy of its full bitmap on every
+  // presentation. Leave off the unused right and bottom of the work area.
+  function viewport(trip){
+    const {area}=trip;
+    let width=420,height=300;
+    for(const {source,target,from,to} of trip.frames){
+      // Include the cart, hand, shadow and desktop icon. Jumps only move
+      // up and travel stays between the two planned horizontal endpoints.
+      width=Math.max(width,source.x+92,target.x+92,from.x+226,to.x+226);
+      height=Math.max(height,source.y+92,target.y+92,from.y+108,to.y+108);
+    }
+    return {width:Math.min(area.width,Math.ceil(width)),height:Math.min(area.height,Math.ceil(height))};
+  }
   function sample(trip,ms){
     if(!trip||ms<0||ms>=trip.duration)return null;
     const time=ms*trip.speed;
@@ -253,7 +267,7 @@
     else line(c,[[-8,0],[8,0]],null,'#33856a',4);
     c.restore();
   }
-  function drawJourney(c,trip,ms,costume={}){
+  function drawJourney(c,trip,ms,costume={},layers=null){
     const a=sample(trip,ms);
     if(!a)return null;
     const scale=costume.source==='buddy'?Math.max(.55,Math.min(1,(costume.size||92)/100)):1;
@@ -266,22 +280,27 @@
     const k=unit/222;
     const pulse=delivered?Math.sin(u*Math.PI):0;
     const iconScale=r.icon&&Number.isFinite(r.iconSize)?clamp(r.iconSize,16,96)/70:k;
-    c.save();c.lineJoin=c.lineCap='round';
+    // The desktop uses a separate small canvas for the stationary icon.
+    // In the pet window both icons and the actor share the same context.
+    const bg=layers?layers(a,showSource?source:target):c;
+    bg.save();bg.lineJoin=bg.lineCap='round';
     if(showSource){
       const glow=action==='NOTICE'?v:picking?1-v:1;
-      oval(c,source.x,source.y,unit*.245,unit*.245,'rgba(255,233,140,.36)','#fff3af',3.2*glow+.1);
-      if(r.undo)folder(c,source,k*(picking?1-v:1));
-      else if(!picking)paper(c,source,r.fileType,iconScale,-.075,r.icon);
+      oval(bg,source.x,source.y,unit*.245,unit*.245,'rgba(255,233,140,.36)','#fff3af',3.2*glow+.1);
+      if(r.undo)folder(bg,source,k*(picking?1-v:1));
+      else if(!picking)paper(bg,source,r.fileType,iconScale,-.075,r.icon);
     }
     if(action!=='RETURNING'&&(f.near||carrying||dropping||delivered)){
       const show=f.near?1:carrying?ease(u*4):1;
-      if(!r.undo)folder(c,target,k*show,pulse);
-      else if(delivered)paper(c,target,r.fileType,iconScale*(1+.12*pulse),0,r.icon);
+      if(!r.undo)folder(bg,target,k*show,pulse);
+      else if(delivered)paper(bg,target,r.fileType,iconScale*(1+.12*pulse),0,r.icon);
       if(delivered){
-        oval(c,target.x,target.y,k*(48+14*v),k*(48+14*v),null,'rgba(255,252,188,'+(1-v)+')',5*k);
-        star(c,target.x-37*k,target.y-24*k,11*pulse);
+        oval(bg,target.x,target.y,k*(48+14*v),k*(48+14*v),null,'rgba(255,252,188,'+(1-v)+')',5*k);
+        star(bg,target.x-37*k,target.y-24*k,11*pulse);
       }
     }
+    bg.restore();
+    c.save();c.lineJoin=c.lineCap='round';
     const result=drawActor(c,{...costume,x,y,size,pose:a.pose,hold,
       drawProp:(c,grip)=>{
         if(!picking&&!carrying&&!dropping)return;
@@ -313,5 +332,5 @@
     c.restore();
     return {...a,grip:result.grip};
   }
-  return {planTrip,sample,reaim,clearRegions,drawJourney,paper,folder,trolley,wheelAngle,propScale};
+  return {planTrip,viewport,sample,reaim,clearRegions,drawJourney,paper,folder,trolley,wheelAngle,propScale};
 });

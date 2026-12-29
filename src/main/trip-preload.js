@@ -7,5 +7,5 @@ contextBridge.exposeInMainWorld('trip',{
   go:fn=>{ipcRenderer.once('trip:go',(_e,id)=>fn(id));},
   adjust:fn=>{ipcRenderer.on('trip:adjust',(_e,data)=>fn(data));},
   ready:(id,primed=false)=>ipcRenderer.send('trip:ready',id,primed),
-  stop:id=>ipcRenderer.send('trip:stop',id)
+  stop:(id,timing)=>ipcRenderer.send('trip:stop',id,timing)
 });

@@ -151,6 +151,7 @@ function startBehavior() {
     },
   });
   if(!demo)carry=new CarrySurface({
+    metrics:process.argv.includes('--draw-metrics')?userData('carry-metrics.jsonl'):null,
     pet:()=>petWin,panel:()=>panelWin,visible:()=>behavior.visible&&!petDrag&&!quitting,
     options:()=>behavior.options,read:dir=>scopes.desktopLayout.shell.read(dir),
     costume:()=>({url:petImageUrl(),...companion.detail(store.data.pet,store.data.companions)}),

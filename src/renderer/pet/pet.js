@@ -85,6 +85,17 @@ function showStage(){
 }
 window.api.on('pet:covered',value=>{covered=value;showStage();});
 const nextPaint=()=>new Promise(requestAnimationFrame);
+// A paint callback precedes presentation. On a busy Windows compositor
+// the pet may still have transparent pixels when the next callback runs.
+// Keep the flight surface at the identical final pose across several
+// presentation opportunities. Both time and refresh count matter here.
+async function holdLanding(id){
+  const first=await nextPaint();
+  for(let n=1;arrival?.id===id;n++){
+    const tick=await nextPaint();
+    if(n>=3&&tick-first>=96)return;
+  }
+}
 window.api.on('birth:step',async({id,step,url,done,initial})=>{
   try{
     if(step==='pose'){
@@ -105,7 +116,8 @@ window.api.on('birth:step',async({id,step,url,done,initial})=>{
     else if(step==='arrived'){
       stage.style.removeProperty('visibility');
       paint();
-      await nextPaint();await nextPaint();
+      await holdLanding(id);
+      if(arrival?.id!==id)return;
     }else if(step==='release'){
       if(done){
         try{await pet.decode();}catch{}

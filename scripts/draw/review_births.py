@@ -48,7 +48,7 @@ def follow(item, samples, sheet):
     sx, sy, w, h, dpi = item["region"]
     # Estimate a clock only for picking inspection frames. For final edit
     # cues use the observed pixel trajectory and button changes directly.
-    origin = item["gone"] - 2070
+    origin = item["gone"] - 2160
     persistent = np.full((h, w), 255, dtype=np.uint8)
     for t, mask, _ in samples:
         if t < origin + 1790:

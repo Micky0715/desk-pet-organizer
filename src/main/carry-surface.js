@@ -2,7 +2,7 @@
 const path=require('node:path');
 const {BrowserWindow,screen,ipcMain,nativeTheme}=require('electron');
 const {CarryOperation,project}=require('./carry-events');
-const {planTrip}=require('../renderer/pet/journey');
+const {planTrip,viewport}=require('../renderer/pet/journey');
 const {isQuiet}=require('./quiet');
 const {startTypeIcons}=require('./type-icons');
 
@@ -73,10 +73,20 @@ function place(routes,pet,world){
 }
 
 class CarrySurface {
-  constructor({pet,panel,costume,options,visible,read,changed=()=>{}},world=environment){
+  constructor({pet,panel,costume,options,visible,read,changed=()=>{},metrics},world=environment){
     Object.assign(this,{pet,panel,costume,options,visible,read,changed,world});
-    this.onStop=(e,id)=>{
-      if(this.session?.op.id===id&&[this.overlay?.webContents,this.pet()?.webContents].includes(e.sender))this.cancel();
+    this.metrics=metrics;
+    this.onStop=(e,id,timing)=>{
+      if(this.session?.op.id!==id||![this.overlay?.webContents,this.pet()?.webContents].includes(e.sender))return;
+      if(metrics&&this.session?.started&&e.sender===this.overlay?.webContents&&timing){
+        const {frames,ms,p50,p95,worst}=timing;
+        if([frames,ms,p50,p95,worst].every(n=>Number.isFinite(n)&&n>=0&&n<60000)){
+          // The lab switch collects timings only. File data stays out of the log.
+          const line=JSON.stringify({frames,ms,p50,p95,worst});
+          require('node:fs').appendFile(metrics,line+'\n',()=>{});
+        }
+      }
+      this.cancel();
     };
     this.onReady=async(e,id,primed=false)=>{
       const s=this.session;
@@ -172,12 +182,14 @@ class CarrySurface {
     const message=s.message={mode,id:s.op.id,routes,config,duration:trip.duration,
       completed:result.completedCount,total:result.totalCount,undo:s.op.undo};
     if(!view){this.start(s);return;}
-    s.monitor={batch,items,bounds:view.bounds};
+    const rect=viewport(trip);
+    const bounds={...view.bounds,...rect};
+    s.monitor={batch,items,bounds:view.bounds,reduced:rect.width<view.bounds.width||rect.height<view.bounds.height};
     const typeIcons=process.platform==='win32'&&mode===REAL?
       startTypeIcons(routes,items,process.resourcesPath,(...args)=>require('electron').app.getFileIcon(...args)):{};
     const iconSize=fileView?.size/view.scale;
     const w=this.overlay=new BrowserWindow({
-      ...view.bounds,frame:false,thickFrame:false,show:false,transparent:true,resizable:false,movable:false,
+      ...bounds,frame:false,thickFrame:false,show:false,transparent:true,resizable:false,movable:false,
       minimizable:false,maximizable:false,fullscreenable:false,focusable:false,
       hasShadow:false,skipTaskbar:true,alwaysOnTop:false,backgroundColor:'#00000000',
       webPreferences:{preload:path.join(__dirname,'trip-preload.js'),sandbox:true,contextIsolation:true,
@@ -209,8 +221,8 @@ class CarrySurface {
     try{await w.loadFile(path.join(__dirname,'../renderer/trip/index.html'));}
     catch{gone();return;}
     if(s!==this.session||this.overlay!==w||!live(w))return;
-    w.setBounds(view.bounds);
-    send(w,'trip:init',{...message,costume:this.costume(),typeIcons,iconSize});
+    w.setBounds(bounds);
+    send(w,'trip:init',{...message,rect,costume:this.costume(),typeIcons,iconSize,metrics:!!this.metrics});
   }
   // A busy Windows desktop can take seconds to allocate a renderer. Keep
   // the completed transaction and reuse its receipts for ONE local trip.
@@ -242,6 +254,12 @@ class CarrySurface {
       const next={x:target.x-bounds.x,y:target.y-bounds.y};
       if(next.x<0||next.y<0||next.x>=bounds.width||next.y>=bounds.height)return this.cancel();
       if(r.targetPosition.x===next.x&&r.targetPosition.y===next.y)continue;
+      // Explorer can move a newly created folder to any cell. Expand
+      // once, without changing the coordinate origin or restarting travel.
+      if(s.monitor.reduced){
+        try{this.overlay.setBounds(bounds);}catch{return this.cancel();}
+        s.monitor.reduced=false;
+      }
       r.targetPosition=next;
       send(this.overlay,'trip:adjust',{id:s.op.id,taskId:r.taskId,target:next});
     }
