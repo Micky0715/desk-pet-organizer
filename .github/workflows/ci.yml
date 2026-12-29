@@ -49,5 +49,7 @@ jobs:
         run: npm run test:buddy -- --packed
       - name: Check fills, erasing and history in the packaged drawing board
         run: npm run test:appearance -- --packed --quiet
+      - name: Verify cross-window handoff, editable drawings and rollback
+        run: npm run test:draw -- --packed --quiet
       - name: Check delivery and cancellation in the simulated desktop
         run: npm run test:carry -- --packed

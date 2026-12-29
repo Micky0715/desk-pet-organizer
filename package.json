@@ -1,7 +1,7 @@
 {
   "name": "desk-pet-organizer",
   "productName": "TidyPet 桌宠整理助手",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Turn your own pet photo or drawing into a Windows companion that helps sort and restore files locally.",
   "main": "src/main/main.js",
   "license": "MIT",
@@ -36,6 +36,7 @@
     "test:sample": "electron scripts/sample-e2e.js",
     "test:scope": "electron scripts/scope-e2e.js",
     "test:pet": "electron scripts/pet-e2e.js",
+    "test:draw": "electron scripts/draw-e2e.js",
     "test:appearance": "electron scripts/appearance-e2e.js",
     "test:topics": "electron scripts/topics-e2e.js",
     "test:layout": "node scripts/layout-e2e.js",
@@ -63,7 +64,7 @@
     "appId": "io.github.tidypet",
     "productName": "TidyPet",
     "directories": {
-      "output": "dist/v0.8.0"
+      "output": "dist/v0.9.0"
     },
     "electronLanguages": ["en-US", "en-GB", "zh-CN", "zh-TW"],
     "extraFiles": [

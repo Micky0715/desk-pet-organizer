@@ -35,7 +35,8 @@ function fileType(name){
   if(/^\.(png|gif|jpe?g|bmp|heic|webp|tiff?)$/.test(ext))return 'image';
   if(/^\.(xls[xm]?|csv|tsv|ods)$/.test(ext))return 'sheet';
   if(/^\.(zip|rar|7z|gz|tar)$/.test(ext))return 'archive';
-  if(/^\.(pptx?|key|pdf)$/.test(ext))return 'report';
+  if(ext==='.pdf')return 'pdf';
+  if(/^\.(pptx?|key)$/.test(ext))return 'report';
   return 'document';
 }
 

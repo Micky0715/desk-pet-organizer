@@ -190,7 +190,7 @@ window.cutout = (() => {
     out.width = S;
     out.height = S;
     const ctx = out.getContext('2d');
-    const box = S * (sizePct / 100);
+    const box = Math.min(S-4,S * (sizePct / 100));
     const k = Math.min(box / b.w, box / b.h);
     const w = b.w * k;
     const h = b.h * k;

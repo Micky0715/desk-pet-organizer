@@ -78,13 +78,26 @@ class CarrySurface {
     this.onStop=(e,id)=>{
       if(this.session?.op.id===id&&[this.overlay?.webContents,this.pet()?.webContents].includes(e.sender))this.cancel();
     };
-    this.onReady=(e,id)=>{
+    this.onReady=async(e,id,primed=false)=>{
       const s=this.session;
       if(!s||s.op.id!==id||s.started||!live(this.overlay)||e.sender!==this.overlay.webContents)return;
       try{
         if(!this.enabled()||!this.allowed()){this.cancel();return;}
+        if(!primed){
+          if(s.warming)return;
+          s.warming=true;
+          this.overlay.showInactive();
+          // Windows can animate a new layered window even without a frame.
+          // Leave the home pet and the real receipt visible until the first
+          // overlay pose is on screen, including on a slow compositor.
+          if(process.platform==='win32'&&!this.world.offscreen)await delay(265);
+          if(this.session!==s||!live(this.overlay)||s.started)return;
+          if(!this.enabled()||!this.allowed())return this.cancel();
+          send(this.overlay,'trip:prime',id);
+          return;
+        }
+        if(!s.warming)return;
         s.started=true;
-        this.overlay.showInactive();
         this.start(s);
       }catch{this.cancel();}
     };
@@ -153,7 +166,7 @@ class CarrySurface {
     const view=!options.simple&&this.allowed()&&place(result.routes,this.pet().getBounds(),this.world);
     const mode=view?(this.world.simulated?SIM:REAL):LOCAL;
     const routes=view?view.routes:result.routes.map(r=>({...r,sourcePosition:null,targetPosition:null}));
-    const config={near:!view,area:view?.bounds,home:view?.home,simple:!!options.simple,fast:!!options.fast};
+    const config={near:!view,area:view?.bounds,home:view?.home,drawn:this.costume().source==='draw',simple:!!options.simple,fast:!!options.fast};
     const trip=planTrip(routes,config);
     if(!trip.duration)return this.cancel();
     const message=s.message={mode,id:s.op.id,routes,config,duration:trip.duration,
@@ -164,7 +177,7 @@ class CarrySurface {
       startTypeIcons(routes,items,process.resourcesPath,(...args)=>require('electron').app.getFileIcon(...args)):{};
     const iconSize=fileView?.size/view.scale;
     const w=this.overlay=new BrowserWindow({
-      ...view.bounds,frame:false,show:false,transparent:true,resizable:false,movable:false,
+      ...view.bounds,frame:false,thickFrame:false,show:false,transparent:true,resizable:false,movable:false,
       minimizable:false,maximizable:false,fullscreenable:false,focusable:false,
       hasShadow:false,skipTaskbar:true,alwaysOnTop:false,backgroundColor:'#00000000',
       webPreferences:{preload:path.join(__dirname,'trip-preload.js'),sandbox:true,contextIsolation:true,
@@ -208,7 +221,7 @@ class CarrySurface {
       if(!this.enabled())return this.cancel();
       this.overlay=null;s.started=true;
       if(!w.isDestroyed())w.destroy();
-      const config={near:true,simple:true,fast:s.message.config.fast};
+      const config={near:true,simple:true,drawn:s.message.config.drawn,fast:s.message.config.fast};
       const routes=s.message.routes.map(r=>({...r,sourcePosition:null,targetPosition:null}));
       const {duration}=planTrip(routes,config);
       if(!duration)return this.cancel();

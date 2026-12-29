@@ -17,7 +17,7 @@ const executable = path.basename(appRoot) === 'app.asar'
 function invoke(action, input = '') {
   return new Promise((resolve, reject) => {
     const child = execFile(executable, [action], {
-      encoding: 'utf8', windowsHide: true, timeout: 10000, maxBuffer: 16 * 1024 * 1024,
+      encoding: 'utf8', windowsHide: true, timeout: action==='spaces'?650:10000, maxBuffer: 16 * 1024 * 1024,
     }, (err, out, stderr) => {
       if (!err) return resolve(out.trimEnd());
       const reason = stderr.trim();
@@ -58,6 +58,12 @@ async function stampIcons(raw,icons) {
 
 class DesktopShell {
   constructor() { this.tokens = new WeakMap(); }
+
+  async occupied(screen) {
+    const rows=JSON.parse(await invoke('spaces'));
+    if(!Array.isArray(rows)||rows.length>1200)return [];
+    return rows.map(([x,y])=>screen.screenToDipPoint({x,y}));
+  }
 
   async read(desktop,{identify=false}={}) {
     let raw;

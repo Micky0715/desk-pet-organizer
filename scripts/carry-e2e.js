@@ -8,7 +8,7 @@ const {isolated,driver,until,delay,coords}=require('./isolated');
 const {fresh}=require('./fresh-frame');
 const h=isolated({settings:{awareness:{enabled:false}},animationTest:true});
 const nativeWindow=process.argv.includes('--native-window');
-const out=path.join(__dirname,'../dist/v0.8.0-checks',(nativeWindow?'native-window':'carry')+(process.argv.includes('--packed')?'-packed':'-source'));
+const out=path.join(__dirname,'../dist/v0.9.0-checks',(nativeWindow?'native-window':'carry')+(process.argv.includes('--packed')?'-packed':'-source'));
 // Inspect only the HWND belonging to this hidden test window. Never query
 // another app, inject system input or access Explorer. A style check does
 // not replace a visible end-to-end mouse test on an isolated Windows host.
@@ -102,7 +102,14 @@ async function move({modify=false,rapid=false}={}){
  assert.equal(req.selectedIds.length,12);
  if(modify)fs.appendFileSync(path.join(h.desktop,p.rows[0].name),' external edit');
  const response=pet.invoke('organize:start',req);
- if(rapid)assert.equal((await pet.invoke('organize:start',req)).ok,false,'reject second commit');
+ if(rapid){
+   const [again,swap]=await Promise.all([
+     pet.invoke('organize:start',req),pet.invoke('pet:save',{kind:'builtin'})
+   ]);
+   assert.equal(again.ok,false,'reject second commit');
+   assert.equal(swap.ok,false,'no pet replacement during real file I/O');
+   assert.match(swap.error,/忙/);
+ }
  const r=await response;
  assert.ok(r.ok,r.error);
  assert.equal(r.moved,modify?11:12);

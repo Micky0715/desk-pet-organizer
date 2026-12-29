@@ -105,7 +105,7 @@ vector<Icon> enumerate(IFolderView2* folder) {
     return icons;
 }
 
-int run(bool writing, bool permuting) {
+int run(bool writing, bool permuting, bool geometryOnly) {
     auto view = desktopView();
     ComPtr<IFolderView2> folder;
     check(view.As(&folder),"folder view");
@@ -130,6 +130,27 @@ int run(bool writing, bool permuting) {
     FOLDERVIEWMODE mode{};
     int iconSize = 0;
     check(folder->GetViewModeAndIconSize(&mode, &iconSize),"view mode");
+    if (geometryOnly) {
+        // Read only occupied coordinates for a drawing's landing. No paths,
+        // icon identities, attributes, thumbnails or position-write token.
+        int count=0;
+        if (!hidden) check(folder->ItemCount(SVGIO_ALLVIEW,&count), "item count");
+        if (count<0 || count>1200) throw std::runtime_error("item limit");
+        std::ostringstream points;
+        points << '[';
+        const int radius=std::clamp(iconSize,16,256)/2;
+        for (int i=0;i<count;++i) {
+            PITEMID_CHILD id=nullptr;
+            check(folder->Item(i,&id), "item");
+            Pidl child(reinterpret_cast<ITEMID_CHILD*>(id));
+            POINT pt{};
+            check(folder->GetItemPosition(id,&pt),"position");
+            if(i)points << ',';
+            points << '[' << pt.x+origin.x+radius << ',' << pt.y+origin.y+radius << ']';
+        }
+        std::cout << points.str() << "]\n";
+        return 0;
+    }
     PWSTR desktop = nullptr;
     check(SHGetKnownFolderPath(FOLDERID_Desktop,KF_FLAG_DONT_VERIFY,nullptr,&desktop),"desktop path");
     std::unique_ptr<wchar_t,FreeTask> freeDesktop(desktop);
@@ -221,13 +242,13 @@ int run(bool writing, bool permuting) {
 int main(int argc,char** argv) {
     if (argc!=2) return 2;
     const string command=argv[1];
-    if (command!="read" && command!="write" && command!="permute") return 2;
+    if (command!="read" && command!="spaces" && command!="write" && command!="permute") return 2;
     auto setDpi = reinterpret_cast<decltype(&SetProcessDpiAwarenessContext)>(
         GetProcAddress(GetModuleHandleW(L"user32.dll"),"SetProcessDpiAwarenessContext"));
     if (!setDpi || !setDpi(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2)) SetProcessDPIAware();
     if (FAILED(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED))) return 3;
     int result = 1;
-    try { result = run(command!="read",command=="permute"); }
+    try { result = run(command=="write"||command=="permute",command=="permute",command=="spaces"); }
     catch (const std::exception& e) { std::cerr << e.what() << '\n'; }
     CoUninitialize();
     return result;

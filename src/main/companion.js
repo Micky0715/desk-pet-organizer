@@ -50,7 +50,8 @@ function catalogue(gallery,data,batches){
  const result=gallery.list(data.pet);
  result.entries=result.entries.map(e=>{
   const meta=detail(e.id==='builtin'?{}:{kind:'custom',file:e.id},data.companions);
-  return {...e,...meta,editable:!!data.companions?.[e.id]?.project,label:meta.name||e.label};
+  return {...e,...meta,editable:meta.source!=='draw'&&!!data.companions?.[e.id]?.project,
+    layered:meta.source==='draw'&&!!data.companions?.[e.id]?.project,label:meta.name||e.label};
  });
  result.profile=profile(batches,data.companionSince);
  return result;

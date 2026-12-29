@@ -48,6 +48,7 @@ function releaseAppearance() {
   if (appearance.open || !editor) return;
   editor.dispose();
   editor = null;
+  api.invoke('creator:cover',{open:false}).catch(()=>{});
 }
 function openAppearance() {
   if (document.querySelector('dialog[open]')) return;
@@ -63,6 +64,7 @@ function openAppearance() {
     },
   });
   appearance.showModal();
+  api.invoke('creator:cover',{open:true}).catch(()=>{});
   mount.querySelector('[data-mode][aria-pressed=true]').focus({preventScroll:true});
 }
 appearance.addEventListener('cancel', e => { if (editor?.saving) e.preventDefault(); });

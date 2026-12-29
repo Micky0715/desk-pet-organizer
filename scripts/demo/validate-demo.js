@@ -56,18 +56,18 @@ function verifyReel(r){
 function verify(){
  require('../buddy-clips').audit();
  const recordFile=path.resolve(__dirname,'../../docs/v0.8.0/demo-validation.json');
- const last=path.resolve(__dirname,'../../dist/demo-v0.8.0/latest.txt');
+ const last=path.resolve(__dirname,'../../dist/demo-v0.9.0/latest.txt');
  if(process.argv.includes('--archived')||!fs.existsSync(last)){
    const saved=JSON.parse(fs.readFileSync(recordFile,'utf8'));
    assert.equal(saved.desktop,'SIMULATED_DESKTOP_ANIMATION');
-   assert.equal(saved.version,require('../../package.json').version);
+   assert.equal(saved.version,'0.8.0'); // Archived simulated tour, independent of the running release.
    const kitten=require('../../docs/v0.8.0/visual-inputs.json').photos[0];
    assert.equal(kitten.input,saved.input.hash);
    assert.deepEqual(kitten.auto,saved.input.headFrame);
    assert.deepEqual(saved.before,saved.restored);
    assert.deepEqual(saved.initialIcons,saved.restoredIcons);
    for(const name of [...Object.keys(cuts).map(k=>k+'.gif'),'demo.mp4']){
-     const file=path.join(media,name);
+     const file=path.resolve(__dirname,'../../docs/media',name);
      assert.equal(digest(file),saved.media[name].sha256);
      const movie=name==='demo.mp4';
      const actual=validate(file,movie?'h264':'gif',movie?47:cuts[name.slice(0,-4)][1],movie?30:undefined);
@@ -110,7 +110,7 @@ function verify(){
  }else{
    record.motionRevision=r.motionRevision;
    fs.writeFileSync(path.join(dir,'validated.json'),JSON.stringify(record,null,2)+'\n');
-   fs.copyFileSync(path.join(dir,'validated.json'),recordFile);
+   fs.copyFileSync(path.join(dir,'validated.json'),path.join(media,'demo-validation.json'));
  }
  console.log('[demo] PASS decoded MP4 and GIFs, silent, new photo, drawing, consent, both trips, exact file digests and simulated layout');
 }

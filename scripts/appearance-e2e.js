@@ -236,6 +236,9 @@ require(path.join(base,'main'));
   await wait(300);
   await click('[data-tool=fill]');
   await shot('small-draw');
+  // Keep the pre-0.9 invariant for a direct switch. The animated path has
+  // a different, explicit landing point, checked by draw-e2e.
+  if(await js(el('#drawMotion')+'.checked'))await click('#drawMotion');
   await click('#go');
   const hand = await synced();
   assert.match(hand,/^pet-draw-/);

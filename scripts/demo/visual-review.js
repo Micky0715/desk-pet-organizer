@@ -10,7 +10,7 @@ const {pose,drawActor}=require('../../src/renderer/pet/actor');
 const {planTrip,drawJourney}=require('../../src/renderer/pet/journey');
 async function run(){
   const dir=readSession(),{reel:r,frame}=await compose(dir);
-  const out=path.join(__dirname,'../../dist/v0.8.0-checks/review');
+  const out=path.join(__dirname,'../../dist/v0.9.0-checks/review');
   fs.mkdirSync(out,{recursive:true});
   const c=createCanvas(1920,1080),g=c.getContext('2d');
   const roles=[r.actor,r.photo,r.hand];

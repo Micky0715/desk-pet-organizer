@@ -5,7 +5,7 @@ const path=require('node:path'),fs=require('node:fs'),assert=require('node:asser
 const {isolated,until}=require('./isolated');
 const {choose,processed,stats,gesture,capture}=require('./photo-driver');
 const h=isolated({first:true});
-const out=path.resolve(__dirname,'../dist/v0.8.0-checks',process.argv.includes('--packed')?'edge-photos-packed':'edge-photos');
+const out=path.resolve(__dirname,'../dist/v0.9.0-checks',process.argv.includes('--packed')?'edge-photos-packed':'edge-photos');
 const photo=n=>fs.readFileSync(path.join(__dirname,'../eval/pet-cutout/cases',n+(n===121?'.png':'.jpg')));
 async function main(){
  await h.start();const c=await h.windowFor('creator');

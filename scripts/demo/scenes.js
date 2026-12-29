@@ -14,7 +14,7 @@ app.commandLine.appendSwitch('force-color-profile','srgb');
 app.commandLine.appendSwitch('force-device-scale-factor','1.25');
 const h=isolated({root:process.env.TIDYPET_DEMO_ROOT,first:true,
   settings:{awareness:{enabled:true,threshold:25},workspaces:{real:{layoutMode:'pack'}}}});
-const output=path.resolve(__dirname,'../../dist/demo-v0.8.0');
+const output=path.resolve(__dirname,'../../dist/demo-v0.9.0');
 fs.mkdirSync(output,{recursive:true});
 const dir=fs.mkdtempSync(path.join(output,'session-'));
 console.log('[demo] recording to '+path.basename(dir));

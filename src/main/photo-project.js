@@ -1,11 +1,7 @@
 'use strict';
 // Private, content-addressed draft. The renderer supplies bytes, never a path.
 // Reading an existing project requires its digest from the main process.
-const path=require('node:path');
-const fs=require('node:fs');
-const {createHash}=require('node:crypto');
-const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-const validKey=s=>typeof s==='string'&&/^[0-9a-f]{64}$/.test(s);
+const {ArtworkStore,validKey,hash}=require('./artwork-store');
 const clamp=(n,lo,hi,fallback)=>Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):fallback;
 const failed=()=>{throw new Error('照片草稿缺失或数据不完整，请重新导入照片');};
 
@@ -40,14 +36,8 @@ function validate(input){
   return normalize(input.settings,width,height);
 }
 
-class PhotoProjects{
-  constructor(dir){this.dir=dir;}
-  file(key){
-    if(!validKey(key))failed();
-    const folder=fs.lstatSync(this.dir,{throwIfNoEntry:false});
-    if(folder&&(!folder.isDirectory()||folder.isSymbolicLink()))failed();
-    return path.join(this.dir,key+'.tpet');
-  }
+class PhotoProjects extends ArtworkStore {
+  constructor(dir){super(dir,'.tpet',28*1024**2,failed);}
   write(input){
     const settings=validate(input);
     const {bytes,width,height}=input;
@@ -57,38 +47,7 @@ class PhotoProjects{
     const header=Buffer.from(JSON.stringify({v:1,settings,width,height,bytes:bytes.byteLength,refs}));
     const length=Buffer.alloc(4);length.writeUInt32LE(header.length);
     const content=Buffer.concat([length,header,bytes,...masks.filter((m,i)=>refs[i]===i)]);
-    const key=hash(content),prefix=hash(bytes).slice(0,16),file=this.file(key);
-    fs.mkdirSync(this.dir,{recursive:true});
-    let fd;
-    try{fd=fs.openSync(file,'wx',0o600);}
-    catch(e){
-      if(e.code!=='EEXIST')throw e;
-      this.verified(key);
-      return {key,prefix,created:false};
-    }
-    // Disk-full and failed flushes must not leave an unusable digest that
-    // prevents a retry. Remove only the file created by this exact attempt.
-    let identity,complete=false;
-    try{
-      identity=fs.fstatSync(fd,{bigint:true});
-      fs.writeFileSync(fd,content);fs.fsyncSync(fd);
-      complete=true;
-    }finally{
-      fs.closeSync(fd);
-      if(!complete&&identity?.ino){
-        const current=fs.lstatSync(file,{throwIfNoEntry:false,bigint:true});
-        if(current?.isFile()&&current.dev===identity.dev&&current.ino===identity.ino)fs.unlinkSync(file);
-      }
-    }
-    return {key,prefix,created:true};
-  }
-  verified(key){
-    const file=this.file(key);
-    const stat=fs.lstatSync(file,{throwIfNoEntry:false});
-    if(!stat?.isFile()||stat.isSymbolicLink()||stat.size>28*1024**2||stat.size<10)failed();
-    const buf=fs.readFileSync(file);
-    if(hash(buf)!==key)failed();
-    return buf;
+    return this.put(content,hash(bytes).slice(0,16));
   }
   read(key){
     const buf=this.verified(key);
@@ -110,14 +69,6 @@ class PhotoProjects{
     if(cursor!==buf.length)failed();
     data.settings=validate({...data,settings});
     return data;
-  }
-  release(key,profiles){
-    if(!validKey(key)||Object.values(profiles||{}).some(r=>r?.project===key))return false;
-    try{
-      this.verified(key);
-      fs.unlinkSync(this.file(key));
-      return true;
-    }catch{return false;}
   }
 }
 module.exports={PhotoProjects,normalize,validKey};

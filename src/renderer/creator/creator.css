@@ -43,7 +43,8 @@
   .tabs button[aria-pressed=true] { font-weight: 600; }
   .tabs button[aria-pressed=true]::after { content: ''; height: 2px; background: var(--accent); border-radius: 2px; position: absolute; inset: auto 0 -1px; }
   .pane { flex: 1; }
-  .pane[data-pane=builtin] { overflow: auto; }
+  .library-shelf { overflow: auto; min-height: 0; overscroll-behavior: contain; }
+  .library-buttons { flex: none; }
   .builtin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(117px, 1fr)); gap: 12px; padding: 18px 3px 4px; }
   .builtin { display: flex; flex-direction: column; position: relative; align-items: center; gap: 10px; padding: 19px 6px 10px; border-radius: 12px; background: #fbfaf9; font-size: 13px; }
   .builtin img { width: 88px; height: 88px; object-fit: contain; }
@@ -241,5 +242,46 @@
     .colors .swatches button { width:17px; height:17px; }
     .colors #brushSize { width:48px; }
     .draw-tools .seg svg { display:none; }
+  }
+}
+
+/* Draw to Life. The board never moves during the handoff, including on
+   the first-run screen. Hide only the ink layer, not its paper or border. */
+@scope (.pet-editor) {
+  #editDrawing { color:#146e59; background:#ebf7f0; border-color:#b4dbca; }
+  .jump-note,#stopJump { display:none; }
+  #jumpOption { display:flex; align-items:center; gap:6px; color:var(--ink-2); font-size:13px; white-space:nowrap; cursor:pointer; }
+  #drawMotion { margin:0; width:16px; height:16px; accent-color:var(--action); }
+  .draw-wrap { background:conic-gradient(#f1f5f1 25%,#fff 0 50%,#f1f5f1 0 75%,#fff 0) 0 0/24px 24px;
+    box-shadow:0 3px 12px #1b503d0d; outline-color:#d7e4d9; }
+  :scope[data-mode=draw] .editor-note { display:none; }
+  :scope[data-mode=draw] #go { order:-1; margin-left:clamp(0px,30cqw - 84px,278px); padding:9px 23px;
+    font-size:15px; font-weight:600; border-radius:11px; box-shadow:0 3px 0 #174931; min-width:166px; }
+  :scope[data-mode=draw] #go:disabled { box-shadow:none; }
+  :scope[data-mode=draw] #go::before { content:""; display:inline-block; margin-right:8px; vertical-align:-3px;
+    width:18px; height:18px; background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M9 3Q10 12 18 12Q10 13 9 21Q8 13 0 12Q8 12 9 3M17 0Q18 4 22 5Q18 6 17 10Q16 6 12 5Q16 4 17 0' fill='%23ffe8aa'/%3E%3C/svg%3E"); }
+  :scope[data-mode=draw] #editorError:not([hidden]) { font-size:12px; line-height:1.35; }
+  :scope[data-jump] #mini,:scope[data-jump] #emptyPreview,
+  :scope[data-jump=air] #draw { visibility:hidden; }
+  :scope[data-jump] .jump-note { display:grid; position:absolute; inset:0; place-items:center; color:#2a674e; }
+  :scope[data-jump] #saveDrawing,:scope[data-jump] #jumpOption,:scope[data-jump] #cancelEditor { display:none; }
+  :scope[data-jump] #stopJump { display:block; }
+  :scope[data-jump] #go:disabled { opacity:1; }
+  @container (width < 830px) or (height < 520px) {
+    :scope[data-mode=draw] #go { margin-left:clamp(0px,22cqw - 90px,120px); padding:6px 13px; font-size:14px; min-width:142px; }
+    :scope[data-mode=draw] .editor-footer { gap:6px; }
+    :scope[data-mode=draw] .editor-footer button { padding-inline:10px; }
+  }
+  @container (width < 680px) {
+    :scope[data-mode=draw] .editor-body { grid-template-columns:1fr; }
+    :scope[data-mode=draw] .live-preview { display:none; }
+    :scope[data-mode=draw] #go { margin-left:0; }
+  }
+  @container (height < 410px) {
+    :scope[data-mode=draw] .toolbar { padding-block:4px; }
+    :scope[data-mode=draw] .editor-header { display:none; }
+  }
+  @container (width < 455px) {
+    :scope[data-jump] .tabs,:scope[data-jump] .toolbar { visibility:hidden; }
   }
 }

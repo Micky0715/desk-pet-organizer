@@ -15,7 +15,7 @@ const {environment,REAL}=require('../../src/main/carry-surface');
 const desktop=guard();
 assert.equal(app.getPath('desktop').toLowerCase(),desktop.toLowerCase());
 const dir=process.env.TIDYPET_LAB_OUTPUT;
-assert.equal(path.dirname(dir),path.resolve(__dirname,'../../dist/demo-v0.8.0'));
+assert.equal(path.dirname(dir),path.resolve(__dirname,'../../dist/demo-v0.9.0'));
 assert.match(path.basename(dir),/^windows-[a-zA-Z0-9]+$/);
 const before=JSON.parse(fs.readFileSync(path.join(dir,'before.json'),'utf8'));
 verifySource(before);

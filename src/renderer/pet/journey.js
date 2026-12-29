@@ -22,7 +22,7 @@
 
   // Represent the confirmed results in a bounded time. Absolute timestamps
   // keep movement independent of refresh rate, dropped frames and wall time.
-  function planTrip(routes,{home,area,near=false,fast=false,simple=false,size=150}={}){
+  function planTrip(routes,{home,area,near=false,fast=false,simple=false,drawn=false,size=150}={}){
     if(near){area={width:220,height:212};home={x:110,y:204};}
     const width=area.width,height=area.height;
     const unit=near?(simple?94:84):Math.min(size,width*.22,height*.30);
@@ -41,28 +41,29 @@
       const heavy=!cart&&r.fileSizeCategory==='heavy';
       const targetFoot=limit({x:target.x-dir*unit*(cart?.88:.56),y:target.y+unit*.2},cart?dir:0);
       const sourceFoot=limit({x:source.x-dir*unit*.45,y:source.y+unit*.14},cart?dir:0);
-      const route={r,source,target,dir,cart,heavy,unit,near};
+      const route={r,source,target,dir,cart,heavy,unit,near,drawn};
       function add(action,ms,to=from,direction=dir) {
         frames.push({...route,action,duration:ms,start:duration,from,to,direction});
         duration+=ms;
         from=to;
       }
       const approach=sourceFoot.x<from.x?-1:1;
-      add('NOTICE',190,from,approach);
-      add('PREPARE',150,from,approach);
-      add('RUNNING',clamp(distance(from,sourceFoot)*.48,425,895),sourceFoot,approach);
+      add('NOTICE',drawn?405:190,from,approach);
+      add('PREPARE',drawn?205:150,from,approach);
+      const run=clamp(distance(from,sourceFoot)*.48,425,895);
+      add('RUNNING',drawn?run+240:run,sourceFoot,approach);
       // Turn before reaching so the cargo stays in the same paw through takeoff.
-      add('PICKING_UP',430,from,dir);
-      add('CARRYING',clamp(distance(from,targetFoot)*.59,610,1020)*(heavy?1.21:1),targetFoot);
-      add('DROPPING',410);
+      add('PICKING_UP',drawn?(heavy?855:625):430,from,dir);
+      add('CARRYING',(clamp(distance(from,targetFoot)*.59,610,1020)+(drawn?440:0))*(heavy?1.21:1),targetFoot);
+      add('DROPPING',drawn?530:410);
       const unload=frames.at(-1),ride=frames.at(-2);
       unload.wheelDistance=distance(ride.from,ride.to);
-      add('DELIVERED',202);
+      add('DELIVERED',drawn?450:202);
       if(r===routes[Math.min(routes.length,simple?1:3)-1]){
         add('RETURNING',clamp(distance(from,home)*.44,335,765),home,home.x<from.x?-1:1);
       }
     }
-    const maxTime=simple?2000:near?4780:8180;
+    const maxTime=simple?2000:near?4780:drawn?9600:8180;
     const speed=Math.max(near?1.32:1,duration/maxTime)*(fast?1.9:1);
     return {frames,duration:duration/speed,speed,home,area};
   }
@@ -92,6 +93,29 @@
       // Carry the anticipation and landing into the adjacent keyframes.
       actorPose.crouch+=.13*launch+.18*Math.sin(land*Math.PI);
       actorPose.angle+=f.direction*(.031*launch-.048*land)*actorPose.stride;
+    }
+    if(f.drawn){
+      // A real receipt starts this little performance. Never invent a
+      // second file or a failed move to make the heavy lift look difficult.
+      if(!f.near){
+        a.x=clamp(a.x,unit*.68,trip.area.width-unit*.68);
+        a.y=Math.max(a.y,unit*1.24);
+      }
+      if(action==='NOTICE'&&!f.r.undo)actorPose.prop='ask';
+      if(action==='PREPARE')actorPose.crouch=.85*Math.sin(Math.PI*u);
+      if(picking){
+        const strain=f.heavy?Math.sin(clamp((u-.18)/.51)*Math.PI):0;
+        actorPose.strain=strain;
+        actorPose.crouch=clamp(actorPose.crouch+strain*.4);
+        actorPose.sweat=u>.4&&u<.95;
+        actorPose.dx+=f.direction*strain*2.6*Math.sin(10*Math.PI*u);
+      }
+      if(action==='CARRYING'&&!cart)actorPose.sweat=f.heavy||u<.39;
+      if(action==='DELIVERED'){
+        actorPose.lift=4*u*(1-u)*19;
+        actorPose.prop=u>.1&&u<.89?'heart':null;
+        actorPose.spark=.8*Math.sin(u*Math.PI);
+      }
     }
     let size=unit;
     if(f.near){
@@ -138,7 +162,7 @@
     const s=Math.max(a.f.unit,a.size);
     return [a,a.f.source,a.f.target].map(({x,y})=>[x-s*1.25,y-s*1.50,s*2.5,s*2.25]);
   }
-  const colors={image:'#237c91',sheet:'#218258',archive:'#8158b6',report:'#d7534b',document:'#4578c7'};
+  const colors={image:'#237c91',sheet:'#218258',archive:'#8158b6',report:'#d7534b',pdf:'#c4433d',document:'#4578c7'};
   function paper(c,at,type,k,angle=0,icon=null){
     if(k<=0)return;
     c.save();c.translate(at.x,at.y);c.scale(k,k);c.rotate(angle);
@@ -157,7 +181,7 @@
     }else {
       c.textAlign='center';c.textBaseline='middle';c.fillStyle='white';
       c.font='bold 17px Segoe UI,Arial,sans-serif';
-      c.fillText(({sheet:'X',archive:'ZIP',report:'P',document:'D'})[type]||'D',-10,1,40);
+      c.fillText(({sheet:'X',archive:'ZIP',report:'P',pdf:'PDF',document:'D'})[type]||'D',-10,1,40);
     }
     c.restore();
   }
@@ -184,6 +208,7 @@
     return distancePx*fraction*240/(size*12);
   }
   function propScale(source='builtin',heavy=false){
+    if(source==='draw')return heavy?1.26:1;
     if(source==='builtin')return heavy?1.02:.88;
     return heavy?.85:.71;
   }
@@ -267,8 +292,10 @@
         const handScale=propScale(costume.source,f.heavy);
         let paperPoint=base,scalePaper=k*handScale*scale;
         if(picking){
-          const grasp=ease((u-.25)/.5);
+          const effort=f.drawn&&f.heavy;
+          const grasp=effort?ease((u-.49)/.45):ease((u-.25)/.5);
           paperPoint=lerp(source,base,grasp);
+          if(effort)paperPoint.y-=Math.sin(Math.PI*clamp((u-.11)/.34))*unit*.075;
           paperPoint.y-=Math.sin(grasp*Math.PI)*unit*.051;
           scalePaper=mix(r.undo?k:iconScale,scalePaper,grasp);
           if(cart)scalePaper*=1-grasp;

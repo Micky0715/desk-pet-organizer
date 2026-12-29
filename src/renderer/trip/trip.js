@@ -22,6 +22,13 @@ window.trip.adjust(change=>{
   if(!trip||!start||change.id!==id)return;
   if(TidyJourney.reaim(trip,change.taskId,change.target,performance.now()-start))canvas.dataset.calibrated='true';
 });
+window.trip.prime(value=>{
+  if(id!==value||!trip)return stop();
+  const first=TidyJourney.drawJourney(c,trip,0,actor);
+  if(!first)return stop();
+  previous=TidyJourney.clearRegions(first);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>window.trip.ready(id,true)));
+});
 window.trip.go(value=>{
   if(id!==value||!trip)return stop();
   start=performance.now();

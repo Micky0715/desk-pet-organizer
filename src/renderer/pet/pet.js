@@ -28,6 +28,7 @@ function message(s) {
 }
 function render() {
   paint();
+  if(arrival)return;
   stage.dataset.state=status.state;
   stage.dataset.behavior=status.behavior || 'IDLE';
   stage.dataset.quiet=String(!!status.quiet);
@@ -75,14 +76,63 @@ window.api.on('pet:trip',data=>{
   paint();
 });
 let costume,active,epoch=0,frameTimer,gesture,stopped=false;
+// Hold the actual desktop renderer at the last pose until the glass has
+// gone. The regular file-backed costume loads behind this already decoded
+// frame. Do not use the old pet's idle clock to land the new drawing.
+let arrival, covered=false;
+function showStage(){
+  stage.style.opacity=covered&&!arrival?'0':'';
+}
+window.api.on('pet:covered',value=>{covered=value;showStage();});
+const nextPaint=()=>new Promise(requestAnimationFrame);
+window.api.on('birth:step',async({id,step,url,done,initial})=>{
+  try{
+    if(step==='pose'){
+      const image=new Image();
+      arrival={id,image};
+      stage.style.visibility='hidden';
+      showStage();
+      image.src=url;
+      await image.decode();
+      if(arrival?.id!==id)return;
+      clearTimeout(hintTimer);
+      stage.dataset.arriving='true';
+      stage.dataset.rig='HAND_DRAWN';
+      bubble.hidden=badge.hidden=true;
+      paint();
+      if(!initial){await nextPaint();await nextPaint();}
+    }else if(arrival?.id!==id)return;
+    else if(step==='arrived'){
+      stage.style.removeProperty('visibility');
+      paint();
+      await nextPaint();await nextPaint();
+    }else if(step==='release'){
+      if(done){
+        try{await pet.decode();}catch{}
+        if(arrival?.id!==id)return;
+        gesture=null;
+        active=null;
+      }
+      arrival=null;
+      if(done)covered=false;
+      showStage();
+      stage.style.removeProperty('visibility');
+      delete stage.dataset.arriving;
+      render();
+      return;
+    }else return;
+    window.api.send('birth:reply',{id,step});
+  }catch{window.api.send('birth:reply',{id,step,failed:true});}
+});
 function gestureFor(action,ms) {
   gesture={action,at:performance.now(),ms};
   paint();
 }
 function paint() {
   clearTimeout(frameTimer);
-  if(stopped||!costume)return;
-  if(costume.source!=='builtin'&&(!pet.complete||!pet.naturalWidth))return;
+  if(stopped||!arrival&&!costume)return;
+  if(arrival&&!arrival.image.naturalWidth)return;
+  if(!arrival&&costume.source!=='builtin'&&(!pet.complete||!pet.naturalWidth))return;
   const clock=performance.now(),options=status.options||{};
   const behavior=status.behavior||'IDLE';
   if(active!==behavior){
@@ -99,6 +149,11 @@ function paint() {
   }
   context.setTransform(ratio,0,0,ratio,0,0);
   context.clearRect(0,0,220,212);
+  if(arrival){
+    TidyActor.drawActor(context,{x:110,y:204,size:150,source:'draw',image:arrival.image,
+      pose:TidyActor.pose('IDLE',0,{still:true})});
+    return;
+  }
   if(tripData&&!still){
     const {trip,start,id}=tripData;
     // The panel and tray can skip a trip. Leave the empty home area click-through.

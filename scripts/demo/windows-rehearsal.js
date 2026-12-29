@@ -41,7 +41,7 @@ async function rehearse(){
   assert.ok(evidence.routes.every(r=>r.mode===SIM&&r.count===33));
   assert.equal(evidence.before.length,41);
   assert.deepEqual(inventory(h.desktop),before);
-  const out=path.resolve(__dirname,'../../dist/v0.8.0-checks');
+  const out=path.resolve(__dirname,'../../dist/v0.9.0-checks');
   fs.mkdirSync(out,{recursive:true});
   fs.writeFileSync(path.join(out,'windows-rehearsal-'+(process.argv.includes('--packed')?'packed':'source')+'.json'),
     JSON.stringify({screenCapture:false,desktop:'simulated',coordinates:evidence.before.length,routes:evidence.routes},null,2));

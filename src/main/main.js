@@ -1,5 +1,5 @@
 'use strict';
-const { app, BrowserWindow, Tray, Menu, ipcMain, screen, shell, dialog, nativeImage } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, screen, shell, dialog, nativeImage, nativeTheme } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const {PetBehaviorController,defaults:petDefaults,priorities}=require('../core/pet-behavior');
@@ -60,7 +60,12 @@ const ASSETS = path.join(APP_ROOT, 'assets');
 
 let store;
 const {PhotoProjects}=require('./photo-project');
-let gallery,photoProjects;
+const {DrawingProjects}=require('./drawing-project');
+const {Birth}=require('./birth');
+let gallery,photoProjects,drawingProjects,birth,quietLandingUntil=0;
+const busyPet=()=>!!(birth||petDrag||running||changingFiles||priorities[behavior.state]===4);
+const busyReply=()=>({ok:false,error:'桌宠正忙，等它停下来再换形象吧'});
+const reduced=()=>behavior.options.reduced||behavior.options.quiet||nativeTheme.prefersReducedMotion;
 const journals = {};
 let ocr;
 let scopes;
@@ -156,7 +161,7 @@ function startBehavior() {
   });
   behavior.visibleChanged(false);
   quietCheck=setInterval(()=>{
-    if(!quitting&&!demo)fullScreenPause.sync(petWin,showPet);
+    if(!quitting&&!demo&&!birth)fullScreenPause.sync(petWin,showPet);
     if(behavior.visible&&behavior.quiet()!==petStatus.quiet) behavior.emit();
   },1000);
   quietCheck.unref();
@@ -198,6 +203,29 @@ function dataChanged() {
 // Use a stable envelope so the clamped position never jitters at an edge.
 const petEnvelope = { width: SIZE.width + 2, height: SIZE.height + 2 };
 
+// Keep an old, topmost pet from intercepting a stroke or a gallery button.
+// Only clear its pixels where the active editor intersects its window. Leave
+// the HWND and its input styles alone, including during the birth handoff.
+let editorOpen=false, coveredPet=null;
+function syncEditorCover() {
+  if(quitting||birth)return;
+  const pet=petWin, panel=panelWin;
+  let next=null;
+  if(editorOpen&&pet&&!pet.isDestroyed()&&pet.isVisible()&&panel&&!panel.isDestroyed()&&panel.isFocused()&&!panel.isMinimized()){
+    const a=panel.getContentBounds(),b=pet.getBounds();
+    if(a.x<b.x+b.width&&a.y<b.y+b.height&&b.x<a.x+a.width&&b.y<a.y+a.height)next=pet;
+  }
+  if(next===coveredPet)return;
+  const last=coveredPet;
+  coveredPet=next;
+  if(last&&!last.isDestroyed())last.webContents.send('pet:covered',false);
+  if(next)next.webContents.send('pet:covered',true);
+}
+function closeEditorCover() {
+  editorOpen=false;
+  syncEditorCover();
+}
+
 function keepPetVisible() {
   // On Windows a "floating" window can still fall behind ordinary apps.
   // Keep the pet topmost but strictly within the taskbar-free work area.
@@ -222,6 +250,7 @@ function positionPet(pos, bounds) {
 }
 
 function saveVisiblePet(home = false) {
+  if(birth)return;
   if (petDrag) behavior.drag(false);
   petDrag = null;
   if (!petWin || petWin.isDestroyed()) return;
@@ -240,13 +269,15 @@ function updatePetDrag() {
   positionPet(dragPosition(petDrag, cursor, screen, petEnvelope), bounds);
 }
 
-function createPetWindow(home = false) {
+function createPetWindow(home = false, landing = null) {
+  if(birth&&!landing)return;
   if (petWin && !petWin.isDestroyed()) {
+    if(landing)return {win:petWin,loaded:Promise.resolve()};
     saveVisiblePet(home);
     showPet();
     return;
   }
-  const pos = visiblePosition(screen, home ? null : store.data.petPos, petEnvelope);
+  const pos = landing||visiblePosition(screen, home ? null : store.data.petPos, petEnvelope);
   petWin = createPetSurface({ ...pos, ...SIZE });
   const instance=petWin;
   let previousCrash=0;
@@ -258,8 +289,9 @@ function createPetWindow(home = false) {
     previousCrash=Date.now();
     instance.loadFile(path.join(RENDERER,'pet','index.html')).catch(()=>{});
   });
-  petWin.loadFile(path.join(RENDERER, 'pet', 'index.html'));
-  petWin.once('ready-to-show', () => {
+  const loaded=petWin.loadFile(path.join(RENDERER, 'pet', 'index.html'));
+  if(!landing)petWin.once('ready-to-show', () => {
+    if(birth||petWin!==instance)return;
     petWin.setBounds({ ...pos, ...SIZE });
     saveVisiblePet();
     showPet();
@@ -268,7 +300,8 @@ function createPetWindow(home = false) {
   for (const event of ['blur', 'hide']) {
     petWin.on(event, () => { if (petDrag) saveVisiblePet(); });
   }
-  petWin.on('show',()=>{behavior.visibleChanged(true);syncObserver();});
+  petWin.on('show',()=>{behavior.visibleChanged(true);syncObserver();syncEditorCover();});
+  petWin.on('move',syncEditorCover);
   petWin.on('hide',()=>{showCarry('cancel');behavior.visibleChanged(false);syncObserver();});
   petWin.on('closed', () => { fullScreenPause.cancel(instance);showCarry('cancel');behavior.visibleChanged(false);syncObserver();petDrag = null; petWin = null; });
   petWin.on('close', (e) => {
@@ -278,9 +311,11 @@ function createPetWindow(home = false) {
       petWin.hide();
     }
   });
+  return {win:instance,loaded};
 }
 
 function openPanel(tab = 'home') {
+  if(birth)return;
   if (panelWin && !panelWin.isDestroyed()) {
     if (tab && store.data.onboarded) panelWin.webContents.send('panel:goto', tab);
     if (panelWin.isMinimized()) panelWin.restore();
@@ -311,7 +346,11 @@ function openPanel(tab = 'home') {
     panelWin.loadFile(path.join(RENDERER, 'creator', 'index.html'));
   }
   panelWin.once('ready-to-show', () => panelWin.show());
+  for(const e of ['focus','blur','move','resize','minimize','restore'])panelWin.on(e,syncEditorCover);
+  panelWin.webContents.on('render-process-gone',closeEditorCover);
+  panelWin.webContents.on('did-start-loading',closeEditorCover);
   panelWin.on('closed', () => {
+    closeEditorCover();
     vision.release();
     panelWin = null;
     if (!quitting && !store.data.onboarded) {
@@ -333,6 +372,7 @@ function openPanel(tab = 'home') {
 // ---------------------------------------------------------------- tray
 
 function findPet() {
+  if(birth)return busyReply();
   createPetWindow(true);
   refreshTray();
   return { ok: true };
@@ -348,7 +388,7 @@ function requestQuit() {
 
 function menuItems() {
   const n = pendingCount();
-  const canSwitch = !running && !changingFiles;
+  const canSwitch = !running && !changingFiles && !birth;
   return [
     { label: '预览我的桌面', enabled: canSwitch, click: () => openPanel('desktop') },
     { label: '选择文件夹整理…', enabled: canSwitch, click: () => openPanel('pick') },
@@ -363,8 +403,10 @@ function menuItems() {
     ...(carry?.busy?[{label:'跳过搬运动画',click:()=>showCarry('cancel')}]:[]),
     { type: 'separator' },
     {
+      enabled:!birth,
       label: petWin && (petWin.isVisible()||fullScreenPause.pending(petWin)) ? '隐藏桌宠' : '显示桌宠',
       click: () => {
+        if(birth)return;
         if (petWin && (petWin.isVisible()||fullScreenPause.pending(petWin))) {
           fullScreenPause.cancel(petWin);
           petWin.hide();
@@ -372,7 +414,7 @@ function menuItems() {
         refreshTray();
       },
     },
-    { label: '退出', enabled: canSwitch, click: requestQuit },
+    { label: '退出', enabled: !running && !changingFiles, click: requestQuit },
   ];
 }
 
@@ -493,6 +535,7 @@ function handle(channel, fn) {
     try {
       const exclusive = ['pending:confirm', 'pending:leave', 'history:undo', 'history:recheck', 'sample:reset', 'workspace:activate','scan:retarget',
         'workspace:pick', 'settings:update', 'settings:layout','settings:awareness','settings:learning','rules:save'].includes(channel);
+      if(birth&&(exclusive||['organize:start','scan:preview','scan:topics','pet:home','settings:pet'].includes(channel)))return busyReply();
       if (!exclusive) return await fn(arg || {});
       if (running || changingFiles) return { ok:false, error:'正在处理文件，请稍后再试' };
       changingFiles = true;
@@ -516,6 +559,11 @@ function registerIpc() {
   editor('creator:segment',r=>vision.run(r,msg=>panelWin?.webContents.send('creator:decoded',msg)));
   editor('creator:cancel',({id})=>{vision.cancel(id);return {ok:true};});
   editor('creator:release',()=>{vision.release();return {ok:true};});
+  editor('creator:cover',({open})=>{
+    editorOpen=open===true;
+    syncEditorCover();
+    return {ok:true};
+  });
   editor('creator:example',()=>({ok:true,bytes:fs.readFileSync(path.join(ASSETS,'examples','kitten.jpg'))}));
   editor('creator:openProject',({id})=>{
     const project=gallery.files().some(entry=>entry.id===id)&&store.data.companions?.[id]?.project;
@@ -523,7 +571,72 @@ function registerIpc() {
     try{return {ok:true,draft:photoProjects.read(project)};}
     catch{return {ok:false,error:'原照片草稿不可用，已保留上桌的形象'};}
   });
+  editor('creator:openDrawing',({id})=>{
+    const entry=gallery.files().find(e=>e.id===id&&e.id.startsWith('pet-draw-'));
+    if(!entry)return {ok:false,error:'没有找到这张画'};
+    const project=store.data.companions?.[id]?.project;
+    if(project){
+      try{return {ok:true,drawing:drawingProjects.read(project)};}
+      catch{return {ok:false,error:'原始图层不可用，已保留桌宠图像'};}
+    }
+    // Older versions saved just the trimmed sprite. Edit a copy of it.
+    return {ok:true,legacy:gallery.url(entry.pet)};
+  });
+  editor('creator:cancelJump',()=>{
+    birth?.cancel();
+    return {ok:true};
+  });
+  editor('creator:saveDrawing',async request=>{
+    if(busyPet())return busyReply();
+    const {drawing,place,dataUrl,draft,motion}=request;
+    const profile=companion.attributes(request.profile);
+    const selection={kind:'custom',source:'draw',profile,dataUrl,place};
+    const project=drawingProjects.write(drawing);
+    // Save before taking the ink off the board. A cancelled flight and even
+    // a shutdown leave a re-openable drawing without switching the active pet.
+    const prior=store.data.companions;
+    const enabled=store.data.drawMotion;
+    let id;
+    try{
+      const next=selectPet(selection,project);
+      id=companion.identity(next);
+      const old=prior?.[id];
+      const meta={...profile,project:project.key,createdAt:old?.createdAt||Date.now()};
+      if(!old||id!==companion.identity(store.data.pet))store.data.companions={...prior,[id]:meta};
+      if(typeof motion==='boolean')store.data.drawMotion=motion;
+      store.save();
+    }catch(e){
+      Object.assign(store.data,{companions:prior,drawMotion:enabled});
+      if(project.created)drawingProjects.release(project.key,prior);
+      throw e;
+    }
+    if(draft)return {ok:true,id};
+    const saved={kind:'saved',id,profile,place};
+    if(reduced()||store.data.drawMotion===false)return applyPet(saved);
+    // A completed transaction may still be playing its optional replay.
+    // It is safe to replace that animation, never an active file operation.
+    showCarry('cancel');
+    const session=birth=new Birth({
+      panel:panelWin,pet:petWin,prepare:pos=>createPetWindow(false,pos),
+      occupied:()=>scopes.desktopLayout?.shell?.occupied?.(screen),
+      show:()=>{if(!quitting){if(petWin?.isVisible())keepPetVisible();else showPet();}},
+      commit:pos=>applyPet(saved,null,pos),
+      metrics:process.argv.includes('--draw-metrics')?userData('draw-metrics.jsonl'):null
+    });
+    try{return await session.run({place,profile,drawing,dataUrl});}
+    finally{
+      birth=null;
+      if(session.done)closeEditorCover();
+      else syncEditorCover();
+      // Closing the first-run window can finish before a cancelled
+      // handoff unwinds. Honour the usual fallback once the lock is free.
+      if(!quitting&&!panelWin&&store.data.onboarded&&!petWin)createPetWindow();
+      if(session.displayChanged&&!quitting)saveVisiblePet();
+      refreshTray();
+    }
+  });
   editor('creator:remove',({id,confirmed})=>{
+    if(birth)return busyReply();
     const entry=gallery.files().find(e=>e.id===id);
     if(!confirmed||!entry||companion.identity(store.data.pet)===id||id==='pet.png')
       return {ok:false,error:'请先换一个形象，旧版原图会保留'};
@@ -536,7 +649,8 @@ function registerIpc() {
     catch(e){if(entryMeta)all[id]=entryMeta;store.save();throw e;}
     const key=entryMeta?.project;
     const shared=key&&Object.values(all).some(data=>data?.project===key);
-    const kept=key&&!shared&&!photoProjects.release(key,all);
+    const projects=id.startsWith('pet-draw-')?drawingProjects:photoProjects;
+    const kept=key&&!shared&&!projects.release(key,all);
     return {ok:true,kept:!!kept};
   });
   handle('app:snapshot', () => snapshot());
@@ -569,7 +683,10 @@ function registerIpc() {
   handle('scan:preview', async ({ workspace,archiveMode,ocr }) => {
     if (running || changingFiles) return { ok: false, error: '正在处理文件，请稍后再预览' };
     const request=++previewRequest;
-    const announce=priorities[behavior.base.behavior]<=2 || ['SCANNING','THINKING'].includes(behavior.base.behavior);
+    // The dashboard refreshes the preview on return from the studio.
+    // Keep its progress in the panel during the drawing's first few breaths.
+    const announce=Date.now()>=quietLandingUntil&&
+      (priorities[behavior.base.behavior]<=2 || ['SCANNING','THINKING'].includes(behavior.base.behavior));
     if (announce) behavior.begin('SCANNING','正在检查桌面文件…');
     let last=0;
     try {
@@ -741,12 +858,15 @@ function registerIpc() {
   handle('pet:home', findPet);
   editor('app:quit', requestQuit);
   handle('pet:choices', () => ({...companion.catalogue(gallery,store.data,journals.real.batches()),
-    example:require('../../assets/examples/kitten-style.json'),still:behavior.options.reduced||behavior.quiet()}));
+    example:require('../../assets/examples/kitten-style.json'),still:behavior.options.reduced||behavior.quiet(),
+    motion:store.data.drawMotion!==false,reduced:!!reduced()}));
   handle('pet:save', selection => {
+    if(busyPet())return busyReply();
     if(selection.project)return {ok:false,error:'请从形象编辑器保存照片'};
     return applyPet(selection);
   });
   editor('creator:apply',selection=>{
+    if(busyPet())return busyReply();
     if(selection.kind!=='custom'||!['photo','buddy'].includes(selection.source)||!selection.project)
       return {ok:false,error:'请选择要保存的照片'};
     const project=photoProjects.write(selection.project);
@@ -756,14 +876,21 @@ function registerIpc() {
       throw e;
     }
   });
-  function applyPet(selection,project) {
-    showCarry('cancel');
-    const before = store.data.pet;
-    const next = gallery.select(selection, bytes => {
-      const image = nativeImage.createFromBuffer(bytes);
-      const { width, height } = image.getSize();
-      return !image.isEmpty() && width === 400 && height === 400;
+  function selectPet(selection,project) {
+    return gallery.select(selection,bytes=>{
+      const image=nativeImage.createFromBuffer(bytes);
+      const {width,height}=image.getSize();
+      if(image.isEmpty()||width!==400||height!==400)return false;
+      if(selection.source!=='draw')return true;
+      const rgba=image.toBitmap();
+      for(let i=3;i<rgba.length;i+=4)if(rgba[i])return true;
+      return false;
     },project?.prefix);
+  }
+  function applyPet(selection,project,landing) {
+    showCarry('cancel');
+    const before=store.data.pet;
+    const next=selectPet(selection,project);
     const first = !store.data.onboarded;
     const oldMeta=store.data.companions,oldSince=store.data.companionSince,oldPos=store.data.petPos;
     const id=companion.identity(next),prior=oldMeta?.[id]||{};
@@ -771,7 +898,7 @@ function registerIpc() {
     if(project||prior.project)meta.project=project?.key||prior.project;
     store.data.companions={...oldMeta,[id]:meta};
     store.data.companionSince ||= Date.now();
-    const place=companion.home(selection.place,screen.getPrimaryDisplay().workArea);
+    const place=landing||companion.home(selection.place,screen.getPrimaryDisplay().workArea);
     if(place)store.data.petPos=visiblePosition(screen,place,petEnvelope);
     store.data.pet = next;
     store.data.onboarded = true;
@@ -783,11 +910,17 @@ function registerIpc() {
       throw err;
     }
     if(prior.project&&prior.project!==meta.project)photoProjects.release(prior.project,store.data.companions);
-    if(place&&petWin&&!petWin.isDestroyed())positionPet(store.data.petPos,petWin.getBounds());
-    createPetWindow();
+    if(!landing){
+      if(place&&petWin&&!petWin.isDestroyed())positionPet(store.data.petPos,petWin.getBounds());
+      createPetWindow();
+    }
     const url = petImageUrl();
     broadcast('pet:image', { url,kind:next.kind,...companion.detail(next,store.data.companions) });
-    if (first) behavior.enter('HAPPY',{text:'你好呀，以后这里就是我的家啦！',welcome:true});
+    if(landing){
+      quietLandingUntil=Date.now()+4000;
+      // The jump already includes its own greeting. Keep pending and error states.
+      if(priorities[behavior.state]<=3)behavior.enter('IDLE');
+    }else if (first) behavior.enter('HAPPY',{text:'你好呀，以后这里就是我的家啦！',welcome:true});
     else if (priorities[behavior.state]<3) behavior.enter('HAPPY',{text:'换好啦！'});
     return { ok: true, url };
   }
@@ -806,7 +939,7 @@ function registerIpc() {
   }
   const fromPet = e => petWin && !petWin.isDestroyed() && e.sender === petWin.webContents;
   ipcMain.on('pet:dragStart', (e,grip) => {
-    if (!fromPet(e)) return;
+    if (!fromPet(e)||birth) return;
     showCarry('cancel');
     const bounds=petWin.getBounds();
     const content=petWin.getContentBounds();
@@ -828,7 +961,7 @@ function registerIpc() {
     if (['IDLE','HAPPY'].includes(behavior.state)) petWin.webContents.send('pet:gesture',{clicked});
     if (clicked) clickPet();
   });
-  ipcMain.on('pet:click',e=>{if (fromPet(e)) clickPet();});
+  ipcMain.on('pet:click',e=>{if (!birth&&fromPet(e)) clickPet();});
   handle('pet:dismiss',()=>{
     if (behavior.state==='CURIOUS') {observer.dismiss();resetStatus();}
     return {ok:true};
@@ -839,6 +972,7 @@ function registerIpc() {
 // ---------------------------------------------------------------- lifecycle
 
 app.whenReady().then(async () => {
+  drawingProjects = new DrawingProjects(userData('drawings'));
   photoProjects = new PhotoProjects(userData('photo-projects'));
   gallery = new PetGallery(userData('pets'), path.join(ASSETS, 'pets', 'default-cat.svg'));
   store = new Store(app.getPath('userData'), {
@@ -876,7 +1010,7 @@ app.whenReady().then(async () => {
   startObserver();
   createTray();
   for (const event of ['display-metrics-changed', 'display-removed', 'display-added']) {
-    screen.on(event, () => {showCarry('cancel');saveVisiblePet();});
+    screen.on(event, () => {birth?.cancel();showCarry('cancel');saveVisiblePet();});
   }
 
   if (store.data.onboarded) createPetWindow();
@@ -896,6 +1030,7 @@ app.on('window-all-closed', (e) => {
 
 app.on('before-quit', () => {
   quitting = true;
+  birth?.cancel();
   showCarry('dispose');
   vision.close();
   clearInterval(quietCheck);

@@ -21,7 +21,7 @@ const {isolated,delay,until}=require('./isolated');
 const {samples,bytes,digest,choose,processed,stats,gesture,capture}=require('./photo-driver');
 const [phase,root]=process.argv.slice(2);
 const packed=process.argv.includes('--packed');
-const out=path.resolve(__dirname,'../dist/v0.8.0-checks',packed?'buddy-packed':'buddy-source');
+const out=path.resolve(__dirname,'../dist/v0.9.0-checks',packed?'buddy-packed':'buddy-source');
 app.commandLine.appendSwitch('force-color-profile','srgb');
 app.commandLine.appendSwitch('force-device-scale-factor','1.25');
 const h=isolated({root,first:true,animationTest:true});

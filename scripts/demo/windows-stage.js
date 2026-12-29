@@ -37,7 +37,7 @@ async function run(){
   const dir=guard();
   check();
   assert.deepEqual(fs.readdirSync(dir).filter(n=>n.toLowerCase()!=='desktop.ini'),[]);
-  const parent=path.join(root,'dist/demo-v0.8.0');
+  const parent=path.join(root,'dist/demo-v0.9.0');
   fs.mkdirSync(parent,{recursive:true});
   const out=fs.mkdtempSync(path.join(parent,'windows-'));
   await prepareFiles(dir,{shortcut});

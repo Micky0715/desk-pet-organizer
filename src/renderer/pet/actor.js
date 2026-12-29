@@ -320,17 +320,41 @@
     c.restore();
   }
 
+  // An arbitrary doodle has no inferred bones or face. Its original
+  // silhouette, including asymmetric lettering, always faces the same way.
+  // The grip experiences exactly the same squash and lean as the pixels.
+  function inkMotion(p,hold){
+    const running=p.action==='RUNNING', carrying=p.action==='CARRYING';
+    const travel=running||carrying||p.action==='WALKING';
+    const idle=p.action==='IDLE';
+    const heft=carrying&&hold!=='cart';
+    const hop=travel?Math.abs(p.step):0;
+    const press=clamp(p.crouch+.28*p.sleep+(heft?.12:0),0,1);
+    const extend=p.stretch+.48*p.yawn;
+    const tilt=idle?.026*p.breath:p.action==='LOOKING'?.115*p.gaze:
+      p.action==='DRAGGING'?.108*p.swing:p.action==='NOTICE'?.115*p.gaze:
+      p.action==='PICKING_UP'?p.dir*(.14*p.reach-.09*(p.strain||0)):
+      travel?p.dir*(running?.092:.068)*p.stride+.049*p.step:p.angle+p.head*.5;
+    const lift=p.lift+(running?11:heft?3:5)*hop+11*p.joy;
+    const sx=1+.115*press-.033*extend-.028*hop-.011*p.breath;
+    const sy=1-.206*press+.049*extend+.026*hop+.022*p.breath;
+    return {...p,angle:clamp(tilt,-.17,.17),lift,sx,sy,
+      dx:p.dx+(idle?1.8*p.breath:0),
+      prop:p.prop||(p.action==='LOOKING'&&p.gaze>.72?'ask':null)};
+  }
   const puppet=(typeof module!=='undefined'?require('./buddy'):window.makeTidyBuddy)({line,oval,star,clamp});
   function drawActor(c,{x,y,size=150,source='builtin',image,pose:p=pose(),anchor,hold,drawProp,style}) {
     if(source==='buddy')p=puppet.gait(p,style,hold);
+    const drawn=source==='draw';
+    if(drawn)p=inkMotion(p,hold);
     const scale=size/240;
     const joint=source==='buddy'?puppet.frame(p,style,hold):null;
     const rig=!!joint||rigType(source)==='RIGGED_CHARACTER';
     const flip=rig?p.dir:1;
-    const angle=joint?(hold==='cart'?0:p.dir*p.angle):rig?p.angle:clamp(p.angle+p.head*.28,-.09,.09)*.75;
-    const dx=x+p.dx*scale,dy=y-scale*((joint&&hold==='cart'?0:p.lift)+(rig?0:1.4+1.4*p.breath));
-    const gripX=joint?joint.grip.x:rig?(hold==='cart'?54:11+23*p.reach):((anchor?.x??.68)-.5)*240;
-    const gripY=joint?joint.grip.y:rig?(hold==='cart'?-57:-48+7*p.reach):((anchor?.y??.70)-1)*240;
+    const angle=joint?(hold==='cart'?0:p.dir*p.angle):rig||drawn?p.angle:clamp(p.angle+p.head*.28,-.09,.09)*.75;
+    const dx=x+p.dx*scale,dy=y-scale*((joint&&hold==='cart'?0:p.lift)+(rig||source==='draw'?0:1.4+1.4*p.breath));
+    const gripX=joint?joint.grip.x:rig?(hold==='cart'?54:11+23*p.reach):((anchor?.x??.68)-.5)*240*(drawn?p.sx:1);
+    const gripY=joint?joint.grip.y:rig?(hold==='cart'?-57:-48+7*p.reach):((anchor?.y??.70)-1)*240*(drawn?p.sy:1);
     const grip={x:dx+scale*flip*(gripX*cos(angle)-gripY*sin(angle)),
       y:dy+scale*(gripY*cos(angle)+gripX*sin(angle))};
     c.save();c.lineJoin='round';c.lineCap='round';
@@ -341,15 +365,34 @@
     enter();
     if(joint)puppet.body(c,p,joint,image);
     else if(rig)torso(c,p);
-    else if(image) c.drawImage(image,-120,-240,240,240);
+    else if(image){
+      if(drawn)c.scale(p.sx,p.sy);
+      c.drawImage(image,-120,-240,240,240);
+    }
     c.restore();
     drawProp?.(c,grip,p);
     enter();
     if(joint)puppet.arms(c,p,joint);
     else if(rig)paws(c,p,hold);
+    if(drawn){
+      if(p.prop==='ask'||p.prop==='heart')c.translate(-8,-48);
+      if(p.sweat){
+        // Outside the ink. The small glint keeps the droplet legible
+        // against both light and dark desktop backgrounds.
+        c.save();
+        c.translate(-115,-192+7*sin(p.clock*.012));
+        c.rotate(-.22);
+        const drop=[[0,-25],[-5,-11,-18,0,-16,10],[-13,29,16,29,16,9],[16,1,4,-12,0,-25]];
+        line(c,drop,'#76d6ff','#fffdf5',9);
+        line(c,drop,null,'#274f67',4);
+        oval(c,-6,9,3.6,5.6,'white',null);
+        c.restore();
+        p={...p,sweat:false};
+      }
+    }
     mood(c,p,flip);
     c.restore();c.restore();
     return {grip,x:dx,y:dy};
   }
-  return {pose,drawActor,blink,rigType,clamp,ease,oval,line,star};
+  return {pose,drawActor,inkMotion,blink,rigType,clamp,ease,oval,line,star};
 });

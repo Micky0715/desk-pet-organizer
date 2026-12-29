@@ -22,14 +22,17 @@ root.innerHTML = `
         <button data-mode="builtin"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>形象库</button>
       </div>
       <div class="pane" data-pane="builtin" hidden>
-        <div id="petChoices" class="builtin-grid" role="group" aria-label="已保存的形象"></div>
+        <div class="library-shelf">
+          <div id="petChoices" class="builtin-grid" role="group" aria-label="已保存的形象"></div>
+          <div class="companion-log" id="companionLog" hidden></div>
+        </div>
         <div class="library-buttons">
           <button id="restoreDefault" class="ghost">选回团子猫</button>
           <button id="editPhoto" hidden>继续编辑照片</button>
+          <button id="editDrawing" hidden>继续画</button>
           <button id="removePet" class="ghost" hidden>删除这个形象</button>
           <div id="removeAsk" hidden>删除形象及专用草稿？源文件保留。 <button id="confirmRemove">删除</button> <button id="cancelRemove">取消</button></div>
         </div>
-        <div class="companion-log" id="companionLog" hidden></div>
       </div>
       <div class="pane" data-pane="draw" hidden>
         <div class="toolbar">
@@ -135,6 +138,7 @@ root.innerHTML = `
     <aside class="live-preview">
       <b id="previewTitle">桌面预览</b>
       <div class="desk" id="desk">
+        <div class="jump-note" role="status">它要跳出来啦</div>
         <div class="mini" data-state="idle" id="mini" hidden>
           <div class="mini-bubble" id="miniBubble" hidden></div>
           <div class="mini-pet"><img id="previewImg" alt="预览形象"><canvas id="rolePreview" width="400" height="400" aria-hidden="true"></canvas><span class="mini-badge" hidden>3</span></div>
@@ -184,6 +188,9 @@ root.innerHTML = `
   </div>
   <div class="editor-footer">
     <span class="editor-note">用过的形象会保存在本机，随时可换回</span>
+    <button id="saveDrawing" class="ghost" title="保存到形象库，可继续画" hidden>保存画稿</button>
+    <label id="jumpOption" hidden><input type="checkbox" id="drawMotion" checked>起跳动画</label>
+    <button id="stopJump" class="ghost" title="取消起跳 (Esc)">取消起跳</button>
     <span id="editorError" role="alert" hidden></span>
     <div class="spacer"></div>
     ${embedded ? '<button id="cancelEditor">取消</button>' : ''}
@@ -217,6 +224,7 @@ function showProfile(snapshot){
 function chooseEntry(){
  $('removeAsk').hidden=true;
  $('editPhoto').hidden=!chosen?.editable;
+ $('editDrawing').hidden=chosen?.source!=='draw'||chosen.id==='pet.png';
  $('removePet').hidden=!chosen||chosen.id==='builtin'||chosen.id==='pet.png'||chosen.id===current;
  if(mode!=='builtin')return;
  $('petName').value=chosen?.name||'';
@@ -283,8 +291,14 @@ async function openProject(target){
 for(const field of ['petName','startPlace','carryX','carryY','subjectX','subjectY']){
  $(field).oninput=()=>{updateAnchor();updatePreview();};
 }
+function defaultGrip(type){
+  // Keep a large document below the middle of a fresh drawing. Saved
+  // placement remains authoritative when re-opening an existing drawing.
+  $('carryX').value=type==='draw'?75:68;
+  $('carryY').value=type==='draw'?78:70;
+}
 $('resetAnchor').onclick=()=>{
- $('carryX').value=68;$('carryY').value=70;$('subjectX').value=50;$('subjectY').value=100;
+ defaultGrip(mode==='builtin'?chosen?.source:mode);$('subjectX').value=50;$('subjectY').value=100;
  updateAnchor();updatePreview();
 };
 
@@ -293,11 +307,14 @@ function switchMode(next) {
   if(mode!=='builtin')draftNames[draftKey(mode)]=$('petName').value;
   if(next!=='builtin'){
     $('petName').placeholder='给它起个名字';$('petName').value=draftNames[draftKey(next)];
-    if(!isPhoto(next)||!isPhoto(mode)){$('carryX').value=68;$('carryY').value=70;}
+    if(next!==mode&&(!isPhoto(next)||!isPhoto(mode)))defaultGrip(next);
   }
   $('bodyOffset').hidden=next!=='photo';
   $('petAdjust').open=false;
   mode = root.dataset.mode = next;
+  $('go').textContent=goText();
+  $('saveDrawing').hidden=$('jumpOption').hidden=mode!=='draw';
+  $('startPlace').options[0].textContent=mode==='draw'&&$('drawMotion').checked?'自动选择落点':'保持当前位置';
   root.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
   root.querySelectorAll('.pane').forEach(p => { p.hidden = p.dataset.pane !== (isPhoto(mode)?'photo':mode); });
   if(mode==='builtin')chooseEntry();
@@ -583,7 +600,7 @@ function replay(){
 $('actionPreview').onchange=$('replay').onclick=replay;
 function playPreview(){
   clearTimeout(previewMotion);
-  if(disposed||mini.hidden||!previewImg.complete||!previewImg.naturalWidth)return;
+  if(disposed||root.dataset.jump||mini.hidden||!previewImg.complete||!previewImg.naturalWidth)return;
   const clock=performance.now(),time=clock-previewStart;
   const source=mode==='builtin'?(chosen?.source||'builtin'):mode;
   const action=({working:'CARRYING',confirm:'WAITING_CONFIRMATION',done:'SUCCESS'})[mini.dataset.state]||'IDLE';
@@ -632,6 +649,10 @@ function updatePreview() {
   mini.hidden = !preview;
   if (preview && previewImg.src !== preview) previewImg.src = preview;
   updateAnchor();playPreview();
+  if(mode==='draw'){
+    $('saveDrawing').textContent='保存画稿';
+    $('saveDrawing').disabled=saving||!url;
+  }
   $('go').disabled = saving || !url || (embedded && mode === 'builtin' && chosen.id === current && !changed());
 }
 function schedulePreview() {
@@ -654,41 +675,153 @@ $('states').addEventListener('click', (e) => {
   mini.querySelector('.mini-badge').hidden = b.dataset.s !== 'confirm';
 });
 
+const pauseFrame=()=>new Promise(requestAnimationFrame);
+const goText=()=>mode==='draw'?'让它活过来':embedded?'应用形象':'让它上桌';
+function drawingProfile(){
+  return {name:$('petName').value.trim(),size:mode==='builtin'?chosen.size:+$('petSize').value,
+    anchor:{x:+$('carryX').value/100,y:+$('carryY').value/100}};
+}
+function recordDrawing(url,draft){
+  return api.invoke('creator:saveDrawing',{dataUrl:url,profile:drawingProfile(),draft,
+    motion:$('drawMotion').disabled?undefined:$('drawMotion').checked,place:$('startPlace').value,
+    drawing:{ink:ink.canvas.toDataURL(),paint:paint.canvas.toDataURL()}});
+}
+async function refreshGallery(id){
+  const r=await api.invoke('pet:choices');
+  if(disposed||!r.entries)return;
+  choices=r.entries;
+  chosen=choices.find(e=>e.id===(id||chosen?.id))||choices[0];
+  renderChoices();showProfile(r);
+}
+$('saveDrawing').onclick=async()=>{
+  if(saving||stroke||mode!=='draw')return;
+  const data=currentDataUrl();
+  if(!data)return;
+  saving=root.inert=true;
+  $('saveDrawing').textContent='保存中…';
+  try{
+    const r=await recordDrawing(data,true);
+    if(!r.ok)return toast(r.error);
+    await refreshGallery(r.id);
+    if(!disposed){
+      $('saveDrawing').textContent='已保存 ✓';
+      $('saveDrawing').disabled=true;
+    }
+  }catch{if(!disposed)toast('保存画稿失败，请重试');}
+  finally{
+    saving=root.inert=false;
+    if(!disposed&&$('saveDrawing').textContent==='保存中…')$('saveDrawing').textContent='保存画稿';
+  }
+};
+
+$('editDrawing').onclick=async()=>{
+  if(saving||chosen?.source!=='draw')return;
+  const entry=chosen;
+  const load=async url=>{const im=new Image();im.src=url;await im.decode();return im;};
+  saving=root.inert=true;
+  try{
+    const r=await api.invoke('creator:openDrawing',{id:entry.id});
+    if(!r.ok)return toast(r.error);
+    const [lines,tint]=r.legacy?[await load(r.legacy)]:await Promise.all([load(r.drawing.ink),load(r.drawing.paint)]);
+    if(disposed)return;
+    // Loading a different saved drawing is reversible, even with an
+    // unfinished picture still in the editor.
+    if(window.cutout.opaqueBounds(draw))pushUndo({ink:snapshot(ink),paint:snapshot(paint)});
+    else {undoStack.length=0;redoStack.length=0;}
+    ink.clearRect(0,0,480,480);paint.clearRect(0,0,480,480);
+    const inset=r.legacy?40:0;
+    ink.drawImage(lines,inset,inset);
+    if(tint)paint.drawImage(tint,0,0);
+    switchMode('draw');
+    $('petName').value=entry.name||'';
+    $('petSize').value=entry.size||92;
+    $('petSizeVal').textContent=$('petSize').value+'%';
+    $('carryX').value=Math.round(100*entry.anchor.x);
+    $('carryY').value=Math.round(100*entry.anchor.y);
+    setTool('brush');redraw();
+    if(r.legacy)toast('旧版画稿将作为单层副本编辑');
+  }catch{if(!disposed)toast('读取画稿失败，原画仍在形象库');}
+  finally{saving=root.inert=false;if(!disposed)updatePreview();}
+};
+
+const offJump=api.on('birth:step',async({id,step})=>{
+  if(disposed||!saving||mode!=='draw')return;
+  try{
+    let value;
+    if(step==='measure'){
+      await pauseFrame();await pauseFrame();
+      const {x,y,width,height}=draw.getBoundingClientRect();
+      value={rect:{x,y,width,height},box:window.cutout.opaqueBounds(draw),
+        viewport:{width:innerWidth,height:innerHeight}};
+    }else if(step==='yield'){
+      root.dataset.jump='air';
+      $('go').textContent='正在上桌…';
+      await pauseFrame();await pauseFrame();
+    }else return;
+    api.send('birth:reply',{id,step,value});
+  }catch{api.send('birth:reply',{id,step,failed:true});}
+});
+$('drawMotion').onchange=()=>{
+  $('startPlace').options[0].textContent=$('drawMotion').checked?'自动选择落点':'保持当前位置';
+};
+$('stopJump').onclick=()=>api.invoke('creator:cancelJump');
+
 $('go').addEventListener('click', async () => {
+  if(stroke||saving)return;
   const url = currentDataUrl();
   if (!url || saving || (embedded && mode === 'builtin' && chosen.id === current && !changed())) return;
   const selection = mode === 'builtin'
     ? chosen.id === 'builtin' ? {kind:'builtin'} : {kind:'saved', id:chosen.id}
     : {kind:'custom', source:mode, dataUrl:url};
-  selection.profile={name:$('petName').value.trim(),size:mode==='builtin'?chosen.size:+$('petSize').value,
-    anchor:{x:+$('carryX').value/100,y:+$('carryY').value/100}};
+  selection.profile=drawingProfile();
   if(isPhoto(mode))selection.project=photoEditor.project();
   if(mode==='buddy')selection.profile.style=buddy.style;
   selection.place=$('startPlace').value;
   saving = true;
   $('go').disabled = true;
-  root.inert = true;
+  if(mode==='draw'){
+    root.dataset.jump='preparing';
+    root.querySelector('.editor-body').inert=true;
+    $('go').textContent='准备上桌…';
+    $('editorError').hidden=true;
+  }else root.inert = true;
   try {
-    const result = await api.invoke(isPhoto(mode)?'creator:apply':'pet:save', selection);
+    const result = mode==='draw'?await recordDrawing(url,false):
+      await api.invoke(isPhoto(mode)?'creator:apply':'pet:save', selection);
     if (!result.ok) throw new Error(result.error || '保存失败');
     photoEditor.leave();
     if (embedded) applied(result.url);
     else window.location.replace('../panel/index.html');
   } catch (err) {
+    if(disposed)return;
     saving = false;
     root.inert = false;
+    root.querySelector('.editor-body').inert=false;
+    delete root.dataset.jump;
+    $('go').textContent=goText();
+    if(mode==='draw')refreshGallery().catch(()=>{});
     updatePreview();
     toast(err.message);
   }
 });
 
-if (embedded) $('closeEditor').onclick = $('cancelEditor').onclick = () => { if (!saving) close(); };
+if (embedded) $('closeEditor').onclick = $('cancelEditor').onclick = () => {
+  if(root.dataset.jump)api.invoke('creator:cancelJump');
+  else if(!saving)close();
+};
 switchMode(mode);
 api.invoke('pet:choices').then(result => {
   if (disposed) return;
   if (!result.entries) return toast(result.error || '读取形象失败');
   choices = result.entries;
   still=!!result.still;
+  $('drawMotion').checked=result.motion!==false;
+  if(result.reduced){
+    $('drawMotion').disabled=true;
+    $('drawMotion').checked=false;
+    $('jumpOption').title='系统或桌宠已减少动态效果';
+  }
+  if(mode==='draw')$('drawMotion').onchange();
   exampleStyle=result.example;
   current = result.current;
   chosen = choices.find(entry => entry.id === current) || choices[0];
@@ -699,7 +832,7 @@ api.invoke('pet:choices').then(result => {
 return {
   get saving() { return saving; },
   dispose() {
-    disposed = true;
+    disposed = true;offJump();
     clearTimeout(previewMotion);previewImg.onload=null;
     clearTimeout(previewTimer);
     clearTimeout(noticeTimer);

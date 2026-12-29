@@ -19,7 +19,7 @@ function run(name,bin,args){
   times.push({name,seconds:Math.round(performance.now()-start)/1000});
 }
 run('unit',process.execPath,['--test','--test-concurrency=3','test/*.test.js']);
-const scenarios=['sample','scan','scope','pet','appearance','photo','buddy','carry','topics','layout','legacy-layout','story','recovery','viewport'];
+const scenarios=['sample','scan','scope','pet','appearance','draw','photo','buddy','carry','topics','layout','legacy-layout','story','recovery','viewport'];
 for(const name of scenarios){
   const bin=['photo','buddy','layout','story','recovery','viewport'].includes(name)?process.execPath:electron;
   run(name,bin,[path.join(__dirname,name+'-e2e.js'),'--quiet',...(packed?['--packed']:[])]);

@@ -60,7 +60,7 @@ async function prepare(){
 }
 async function main(){
   const frame=await prepare();
-  const base=path.join(root,'dist','v0.8.0-checks','role-comparison');
+  const base=path.join(root,'dist','v0.9.0-checks','role-comparison');
   fs.mkdirSync(base,{recursive:true});
   const sheet=createCanvas(W,6*H/2),s=sheet.getContext('2d');
   for(const [i,ms] of [0,1420,2370,4140,5470,6510].entries()){
@@ -82,6 +82,7 @@ async function main(){
   const info=validate(dest,'gif',seconds,fps);
   assert.deepEqual([info.width,info.height,info.frames],[W,H,108]);
   assert.ok(info.bytes<5e6&&fs.readFileSync(dest).includes('NETSCAPE2.0'));
-  fs.renameSync(dest,path.join(root,'docs','v0.8.0','three-modes.gif'));
+  fs.mkdirSync(require('./export').media,{recursive:true});
+  fs.renameSync(dest,path.join(require('./export').media,'three-modes.gif'));
 }
 if(require.main===module)main().catch(error=>{console.error(error);process.exitCode=1;});

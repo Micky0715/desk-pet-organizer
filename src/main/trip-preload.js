@@ -3,8 +3,9 @@
 const {ipcRenderer,contextBridge}=require('electron');
 contextBridge.exposeInMainWorld('trip',{
   init:fn=>{ipcRenderer.once('trip:init',(_e,data)=>fn(data));},
+  prime:fn=>{ipcRenderer.once('trip:prime',(_e,id)=>fn(id));},
   go:fn=>{ipcRenderer.once('trip:go',(_e,id)=>fn(id));},
   adjust:fn=>{ipcRenderer.on('trip:adjust',(_e,data)=>fn(data));},
-  ready:id=>ipcRenderer.send('trip:ready',id),
+  ready:(id,primed=false)=>ipcRenderer.send('trip:ready',id,primed),
   stop:id=>ipcRenderer.send('trip:stop',id)
 });
