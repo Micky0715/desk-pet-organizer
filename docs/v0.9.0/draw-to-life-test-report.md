@@ -68,4 +68,18 @@ This report distinguishes code tests, isolated Electron scenarios, interactive W
 
 [English](../../README.md) · [简体中文](../../README.zh-CN.md) · [发布文案](social-media-copy.md)
 
-首屏以画笔、窗口和搬运为主，保留已公开的 v0.8.0 下载。新版手绘起跳标为预览。两份 README 使用同一批本地图片和相同的外部链接。[文档检查](../../scripts/check-docs.js)验证相对路径、下载入口、媒体尺寸和 SHA-256。[预览脚本](../../scripts/readme-preview.js)独立检查亮暗主题、窄屏布局和图片解码。公开页面的检查以实际线上版本为准。
+在[公开源码预览](https://github.com/Micky0715/desk-pet-organizer/commit/117a4f6f1302564071cb7009f54aa7a5a575173e)和 GitHub 线上页面进行复核。[Windows CI](https://github.com/Micky0715/desk-pet-organizer/actions/runs/52959873660) 的 22 个步骤全部成功，包括构建、ZIP 完整性、两个包的样例启动、图标恢复、跨窗交接和回放中断。下列数值针对该次预览，导航文案在复查后缩短。
+
+| 检查 | 状态 | 证据 |
+| --- | --- | --- |
+| 首屏 | VISUALLY_REVIEWED | 在 GitHub README 正文顶部检查标题、Windows 下载按钮、40 秒演示和手绘动图。仓库根页面在 README 上方还有 GitHub 自带的文件列表 |
+| 自由创作 | VISUALLY_REVIEWED | 三张动图并排展示画板、起跳、着地，另有五个透明形象。链接指向已启用的 Issues |
+| 真实照片 | VISUALLY_REVIEWED | 橘猫原图和本地抠图并排，后续为真实头部、围巾、挥爪和上桌，保留[照片署名](media.md) |
+| 整理与撤回 | VISUALLY_REVIEWED | 预览、确认、成功移动回放、恢复与结果，附冲突说明和恢复指南 |
+| 下载入口 | TESTED | 首屏 EXE 链接指向公开 v0.8.0。用 `npm run docs:check -- --online` 比对 7 项公开附件的长度和摘要。再加 `--probe-artifacts` 检查二进制文件头、三份校验文件。下载演示 MP4 并对比完整哈希 |
+| 动图 | TESTED · VISUALLY_REVIEWED | 6 张 GIF 全部解码，检查延时、色差、画面和循环。线上 4 种语言与宽度组合各加载 12 张图。每组还连续观察主图约 12 秒，均有多帧不同的成像 |
+| 中英文 | TESTED · VISUALLY_REVIEWED | 两份首页各有 50 个链接或图片目标，逐段核查功能、操作、预览与稳定版区别，链接集合按语言对应 |
+| 实际排版 | TESTED · VISUALLY_REVIEWED | 线上 Chrome 162 无登录窗口，宽度 1366 和 390 px。正文宽度与滚动宽度相同。发现英文页的中文切换链接断行后缩短文案并加入换行检测。本地 Marked 和 cmark-gfm 共 16 种语言、宽度与明暗组合 |
+| 功能口径 | VISUALLY_REVIEWED | 仅一只活动桌宠。明确说明起跳是 v0.9.0 功能。按规则预览，确认后移动，成功后回放。没有宣传自主决策或无条件恢复 |
+
+**RELEASE_READY · 候选包**。记录的是上述构建、实测与展示结果。便携版与 ZIP 未签名。物理多屏、真实手机和外部用户的观看意愿仍需后续验证。正式发布与下载入口切换单独进行。

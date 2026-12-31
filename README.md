@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe"><img src="docs/media/badges/get-windows.svg" width="264" alt="Download for Windows · v0.8.0"></a><br>
-  <strong><a href="https://github.com/Micky0715/desk-pet-organizer/raw/refs/heads/main/docs/v0.9.0/media/demo.mp4">Watch demo · 40s</a></strong> · <a href="#quick-start">Quick start</a> · English · <a href="README.zh-CN.md">简体中文</a><br>
+  <strong><a href="https://github.com/Micky0715/desk-pet-organizer/raw/refs/heads/main/docs/v0.9.0/media/demo.mp4">40s demo</a></strong> · <a href="#quick-start">Quick start</a> · English · <a href="README.zh-CN.md">中文</a><br>
   Windows 10 / 11 x64 · Stable v0.8.0 · The jump below is in the v0.9.0 source preview.
 </p>
 

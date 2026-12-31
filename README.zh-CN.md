@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe"><img src="docs/media/badges/get-windows.svg" width="264" alt="下载 Windows 版 · v0.8.0"></a><br>
-  <strong><a href="https://github.com/Micky0715/desk-pet-organizer/raw/refs/heads/main/docs/v0.9.0/media/demo.mp4">看演示 · 40 秒</a></strong> · <a href="#快速开始">快速开始</a> · <a href="README.md">English</a> · 简体中文<br>
+  <strong><a href="https://github.com/Micky0715/desk-pet-organizer/raw/refs/heads/main/docs/v0.9.0/media/demo.mp4">40 秒演示</a></strong> · <a href="#快速开始">快速开始</a> · <a href="README.md">English</a> · 中文<br>
   Windows 10 / 11 x64 · 下载为稳定版 v0.8.0。下图的跨窗跳跃来自 v0.9.0 源码预览版。
 </p>
 
