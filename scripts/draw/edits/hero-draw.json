@@ -1,0 +1,17 @@
+{
+  "name": "hero-draw",
+  "mode": "raw",
+  "fps": 20,
+  "width": 960,
+  "height": 620,
+  "frames": 192,
+  "shots": [
+    {"start": 0, "end": 37, "source": "ccat-take.tpv", "bottom": 54, "ms": 22712, "view": [[0, 603, 550, 1176]]},
+    {"start": 37, "end": 114, "source": "ccat-take.tpv", "bottom": 54, "ms": 25250, "view": [[37, 603, 550, 1176], [48, 603, 550, 1176], [67, 603, 550, 1176], [98, 603, 550, 1176], [110, 386, 649, 696], [114, 386, 649, 696]]},
+    {"start": 114, "end": 187, "source": "ccat-take.tpv", "bottom": 54, "ms": 39386, "view": [[114, 602, 526, 839]]},
+    {"start": 187, "end": 192, "source": "ccat-take.tpv", "bottom": 54, "ms": 22462, "view": [[187, 603, 550, 1176]]}
+  ],
+  "captions": [],
+  "cues": [],
+  "continuous": [37, 114]
+}

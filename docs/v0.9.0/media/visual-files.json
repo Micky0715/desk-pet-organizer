@@ -1,0 +1,82 @@
+{
+  "demo.mp4": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 12848568,
+    "sha256": "21ddd648c76afda5356749a14eee0f2896587c2f5b6487b42b202f6ede012f86",
+    "seconds": 40.0,
+    "fps": 30
+  },
+  "hero-draw.gif": {
+    "width": 960,
+    "height": 620,
+    "bytes": 2711919,
+    "sha256": "3604c9706faa75702cad4c981773d3fba0b463f215053c42c89f900da5ccaf69",
+    "seconds": 9.6
+  },
+  "draw-cat.gif": {
+    "width": 452,
+    "height": 396,
+    "bytes": 1736312,
+    "sha256": "99e319fac29e8cdf828edb66234affcaea252f557bd9998a45775cbe5288e337",
+    "seconds": 5.6
+  },
+  "draw-riceball.gif": {
+    "width": 452,
+    "height": 396,
+    "bytes": 1679007,
+    "sha256": "0ee8f72ea9b0bb33057a4e440996edab822360aa4c904aa4fe598095f72c1d0a",
+    "seconds": 5.6
+  },
+  "draw-monster.gif": {
+    "width": 452,
+    "height": 396,
+    "bytes": 1807041,
+    "sha256": "b8168fcdfe5a9be83cd3b446baeeda4eb80618a772e2144d2a11fb85f6746122",
+    "seconds": 5.6
+  },
+  "file-carry.gif": {
+    "width": 840,
+    "height": 528,
+    "bytes": 1644130,
+    "sha256": "7d1a605504db696d876cbcdd95e0705cc4e60358dd9e9d2252a066639f355776",
+    "seconds": 13.45
+  },
+  "photo-pet.gif": {
+    "width": 770,
+    "height": 496,
+    "bytes": 3211797,
+    "sha256": "a388673855077578519d0a67a65ab5014cd45c447e05c91cb7418f43cf0bb1e0",
+    "seconds": 8.7
+  },
+  "cat.png": {
+    "width": 400,
+    "height": 400,
+    "bytes": 59329,
+    "sha256": "556223142dd7a6ed4ec042b867c22e21c741bee35df922a88e374e3de852a6fb"
+  },
+  "riceball.png": {
+    "width": 400,
+    "height": 400,
+    "bytes": 54008,
+    "sha256": "5dc65f55f6437c824ca90e93e6b779b6def9d6b383a310d9b6ddcc92b42b045b"
+  },
+  "monster.png": {
+    "width": 400,
+    "height": 400,
+    "bytes": 79902,
+    "sha256": "1e2c8c8fa596dcc530221e720e8eeec54dafd6630a32426ca2997ea459a39313"
+  },
+  "stick.png": {
+    "width": 400,
+    "height": 400,
+    "bytes": 47991,
+    "sha256": "54f69f1818efb07140f3ec448d25fd9c36faa555a1f7c2d7d9e82f19b3bc2e82"
+  },
+  "potato.png": {
+    "width": 400,
+    "height": 400,
+    "bytes": 57474,
+    "sha256": "cabc3d785f2d53533d6dddc2093c3590f2db3c5ff3519273647891c247652860"
+  }
+}

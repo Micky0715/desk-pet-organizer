@@ -15,6 +15,10 @@ const exeFile='TidyPet-'+live+'-portable-x64.exe',zipFile='TidyPet-'+live+'-wind
 const releaseMedia=['TidyPet-'+live+'-demo.mp4','TidyPet-'+live+'-windows-live.mp4'];
 const targets=[exeFile,zipFile,exeFile+'.sha256',zipFile+'.sha256','SHA256SUMS.txt',...releaseMedia];
 const publicReport='docs/v'+live+'/release/';
+const drawMedia='docs/v0.9.0/media/';
+const demoURL='https://github.com/Micky0715/desk-pet-organizer/raw/refs/heads/main/'+drawMedia+'demo.mp4';
+const previewFiles=['hero-draw.gif','draw-cat.gif','draw-riceball.gif','draw-monster.gif','photo-pet.gif','file-carry.gif',
+  'cat.png','riceball.png','monster.png','stick.png','potato.png'];
 const previewDir=path.join(root,'dist','docs-check');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const key=url=>createHash('sha256').update(url).digest('hex')+'.svg';
@@ -40,16 +44,20 @@ function parse(file) {
     assert.ok(!/<(?:script|style|iframe|video|object)|\s(?:style|on\w+)\s*=/i.test(html));
     for (const badge of ['windows','license','release','downloads','get-windows']) {
       const src='docs/media/badges/'+badge+'.svg';
-      assert.ok(links.includes(src),'Missing local badge '+badge);
+      if(badge==='get-windows')assert.ok(links.includes(src),'Missing Windows download');
       const svg=read(src);
       assert.match(svg,/<title>[^<]+<\/title>/);
       assert.ok(!/<!ENTITY|<script|on\w+\s*=|href=|foreignObject/i.test(svg),'Unsafe badge '+badge);
     }
-    assert.ok(links.includes(publicReport+'hero.gif')&&text.includes('v'+live));
+    assert.ok(text.includes('v'+live) && text.includes('v'+pkg.version));
+    for (const name of previewFiles) assert.ok(links.includes(drawMedia+name),'Missing '+name);
+    assert.ok(links.includes(demoURL) && links.includes('https://github.com/Micky0715/desk-pet-organizer/issues'));
+    assert.ok(links.includes('docs/v0.9.0/windows-live-validation.md'));
+    assert.ok(text.indexOf(demoURL)<text.indexOf(drawMedia+'hero-draw.gif'),'Keep demo link visible');
     assert.ok(links.includes(publicReport+'final-report.md'));
     for(const asset of targets) assert.ok(links.includes(prefix+asset),'Missing '+asset);
     for(const link of links.filter(x=>x.includes('releases/download/'))) assert.ok(link.startsWith(prefix)&&targets.includes(link.slice(prefix.length)),'Wrong download '+link);
-    assert.ok(text.indexOf(prefix+exeFile)<text.indexOf(publicReport+'hero.gif'),'Download must appear before the demo');
+    assert.ok(text.indexOf(prefix+exeFile)<text.indexOf(drawMedia+'hero-draw.gif'),'Download must appear before the demo');
   }
   return {links,html};
 }
@@ -101,7 +109,12 @@ async function online(url) {
       if(response.ok) content=Buffer.from(await response.arrayBuffer());
     } catch { /* Retry using the Windows client. */ }
   }
-  if (!content) content=execFileSync('curl.exe',args,{windowsHide:true,maxBuffer:4*1024*1024,timeout:172000});
+  if (!content) content=execFileSync('curl.exe',args,{windowsHide:true,maxBuffer:(url===demoURL?24:4)*1024*1024,timeout:172000});
+  if (url===demoURL){
+    const demo=JSON.parse(read(drawMedia+'visual-files.json'))['demo.mp4'];
+    assert.equal(content.subarray(4,8).toString(),'ftyp');
+    assert.equal(createHash('sha256').update(content).digest('hex'),demo.sha256);
+  }
   if (exe) assert.equal(content.subarray(0,2).toString(),'MZ');
   if (binary&&file.endsWith('.zip')) assert.equal(content.subarray(0,2).toString(),'PK');
   if (binary&&file.endsWith('.mp4')) assert.equal(content.subarray(4,8).toString(),'ftyp');
@@ -120,6 +133,34 @@ async function online(url) {
   }
   console.log('OK',url);
 }
+function verifyDrawMedia(){
+  const checks=JSON.parse(read(drawMedia+'visual-files.json'));
+  assert.deepEqual(Object.keys(checks).sort(),[...previewFiles,'demo.mp4'].sort());
+  for (const [name,entry] of Object.entries(checks)){
+    const data=fs.readFileSync(path.join(root,drawMedia,name));
+    const limit=name==='demo.mp4'?24:name==='hero-draw.gif'?8:5;
+    assert.ok(data.length>1000 && data.length<limit*1e6,'Recheck media size '+name);
+    assert.equal(entry.bytes,data.length);
+    assert.equal(entry.sha256,createHash('sha256').update(data).digest('hex'),'Recheck media '+name);
+    if(name==='demo.mp4'){
+      assert.equal(data.toString('ascii',4,8),'ftyp');
+      assert.equal(entry.width,1920);
+      assert.equal(entry.height,1080);
+      assert.ok(entry.seconds>=30 && entry.seconds<=45 && entry.fps>=30);
+      continue;
+    }
+    const gif=name.endsWith('.gif');
+    if(gif){
+      assert.equal(data.toString('ascii',0,6),'GIF89a');
+      assert.ok(data.includes(Buffer.from('NETSCAPE2.0')),'Missing GIF loop '+name);
+      if(name==='hero-draw.gif')assert.ok(entry.seconds>=6 && entry.seconds<=10);
+    } else assert.equal(data.toString('ascii',1,4),'PNG');
+    const w=gif?data.readUInt16LE(6):data.readUInt32BE(16),h=gif?data.readUInt16LE(8):data.readUInt32BE(20);
+    assert.ok(w>=320 && w<=4096 && h>=140 && h<=2600);
+    assert.equal(w,entry.width);
+    assert.equal(h,entry.height);
+  }
+}
 async function main(){
   const results=pages.map(parse);
   const assets=JSON.parse(read(publicReport+'assets.json'));
@@ -130,7 +171,8 @@ async function main(){
   }
   const checks=JSON.parse(read(publicReport+'visual-files.json'));
   const all=results[0].links.filter(x=>x.startsWith(publicReport)&&/\.(gif|png)$/.test(x));
-  for(const fixed of ['hero.gif','draw.gif','cart.gif','before-after.png','photos.png'])assert.ok(all.includes(publicReport+fixed));
+  for(const fixed of ['hero.gif','draw.gif','cart.gif','before-after.png','photos.png'])assert.ok(checks[fixed]);
+  verifyDrawMedia();
   for(const name of [...new Set([...Object.keys(checks),...all.map(link=>link.slice(publicReport.length))])]){
     assert.match(name,/^[a-z0-9-]+\.(gif|png)$/);
     const data=fs.readFileSync(path.join(root,publicReport,name));
@@ -150,7 +192,7 @@ async function main(){
   for(const [i,{links}] of results.entries()) assert.ok(links.includes(pages[1-i]));
   const versions=fs.readdirSync(path.join(root,'docs'),{withFileTypes:true})
     .filter(entry=>entry.isDirectory() && /^v\d+\.\d+\.\d+$/.test(entry.name)).map(entry=>'docs/'+entry.name);
-  for(const dir of ['docs/guide',...versions,'docs/v0.8.0/release','scripts/windows-lab','models/experiments','eval','eval/pet-cutout','eval/pet-head','scripts/demo','.']){
+  for(const dir of ['docs/guide',...versions,'docs/v0.8.0/release','scripts/windows-lab','scripts/draw','models/experiments','eval','eval/pet-cutout','eval/pet-head','scripts/demo','.']){
     for(const file of fs.readdirSync(path.join(root,dir)).filter(s=>s.endsWith('.md'))) parse(path.join(dir,file));
   }
   for(const [name,w,h] of [['logo',512,512],['hero',1920,1080],['real-pet-comparison',1424,1060],['desktop-preview',1920,1080],['social-preview',1280,640],['paint-bucket',1560,562]]){

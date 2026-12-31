@@ -1,6 +1,6 @@
 # Make it yours · 创建和切换桌宠
 
-In v0.8.0, click **更换形象** on the panel. Choose **大头萌宠** for an articulated companion, **全身贴纸** for the full silhouette or **画一只** for a sketch. **形象库** holds saved characters and the built-in tabby. All editing runs on your PC.
+Click **更换形象** on the panel. Choose **大头萌宠** for an articulated companion, **全身贴纸** for the full silhouette or **画一只** for a sketch. **形象库** holds saved characters and the built-in tabby. All editing runs on your PC.
 
 在面板点「更换形象」。前三个标签分别创建大头萌宠、全身贴纸和手绘桌宠。第四个「形象库」收纳用过的形象和内置团子猫。从 v0.5.0 升级的旧形象可以继续使用。旧版只保存最终图片，重新裁头或切换模式需要导入原片。
 
@@ -41,6 +41,16 @@ Use **B** for brush, **G** for a contiguous fill and **E** for eraser. Close any
 
 按 **B** 画封闭轮廓，选颜色后按 **G**，点击要上色的区域。填色只沿相邻的同色像素扩展。点在线条上会替换相连的同色线条。漏色时先按 **Ctrl+Z**，补齐缺口后再填。**E** 同时擦除线条和底色。**Ctrl+Y** 或 **Ctrl+Shift+Z** 重做。手绘应用后保存为透明 PNG。
 
+### Draw to Life · v0.9.0 源码预览
+
+**保存画稿** saves both layers, including empty space around the picture. **让它活过来** saves first, then moves the drawing across the editor boundary. The panel may shift to leave room. To edit later, open **形象库**, select the drawing and choose **继续画**. A v0.8 drawing opens as a flat copy. The old file stays in the library.
+
+「保存画稿」会连同原来的空白位置一起保存笔迹和填色。「让它活过来」会先保存，再起跳。窗口太大时会先给桌宠让出一块落脚的地方。回到「形象库」，选中画稿，点「继续画」就能修改。v0.8 的旧手绘会生成单层副本，原图仍在库中。
+
+Press **Esc** while jumping to keep the old companion. Uncheck **起跳动画** to apply immediately. Quiet mode, reduced motion or system preferences can also skip the jump. [How the handoff works](../v0.9.0/draw-to-life-design.md)
+
+起跳时按 **Esc** 会保留之前的桌宠，新画稿仍在形象库中。取消勾选「起跳动画」可直接上桌。安静模式、减少动态效果或系统设置也可能跳过起跳。
+
 ## Saved photos · 照片草稿
 
 Open **形象库**, select the saved photo character and click **继续编辑照片**. When you first open the gallery, you can also click either photo tab to use the selected pet immediately. You can switch modes after a restart even when the source file is elsewhere. Applying a photo stores the original file bytes, including any EXIF metadata, the initial mask, both edited masks and settings under `%APPDATA%\TidyPet\photo-projects`. Mask resolution is limited to 1024 pixels along the longer side. Display PNGs use a 400-pixel square. The original path is unnecessary. A repeated identical export for the same photo and mode updates that entry’s settings. Earlier versions saved only the final PNG and require a new import to edit the original.
@@ -59,6 +69,6 @@ Drag the center, even in a hollow drawing. Release to save. Use **找回桌宠**
 
 ## Backup · 备份
 
-Quit from the tray, then back up the entire `%APPDATA%\TidyPet` folder, including photo projects and the undo journal. 完全退出后备份整个应用数据目录，以保留照片、形象和撤回记录。请自行保管原始照片。
+Quit from the tray, then back up the entire `%APPDATA%\TidyPet` folder, including `drawings`, photo projects and the undo journal. 完全退出后备份整个应用数据目录，以保留原始画稿、照片、形象和撤回记录。请自行保管原始照片。
 
 [Photo credits · 样例授权](../v0.7.0/photo-credits.md) · [Known failures · 失败案例](../v0.7.0/cutout-bad-cases.md) · [English home](../../README.md) · [中文首页](../../README.zh-CN.md)

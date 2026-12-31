@@ -1,0 +1,18 @@
+{
+  "name": "photo-pet",
+  "mode": "raw",
+  "fps": 20,
+  "width": 770,
+  "height": 496,
+  "frames": 174,
+  "shots": [
+    {"start": 0, "end": 57, "source": "photoa-take.tpv", "bottom": 54, "time": [[0, 23180], [45, 25414], [57, 26014]], "view": [[0, 819, 512, 686], [35, 819, 512, 686], [44, 957, 523, 1052]]},
+    {"start": 57, "end": 81, "source": "photoa-take.tpv", "bottom": 54, "ms": 32408, "view": [[57, 957, 523, 1052]]},
+    {"start": 81, "end": 107, "source": "photoa-take.tpv", "bottom": 54, "ms": 36460, "view": [[81, 1282, 494, 282]]},
+    {"start": 107, "end": 128, "source": "photoa-take.tpv", "bottom": 54, "ms": 44600, "view": [[107, 958, 530, 1080]]},
+    {"start": 128, "end": 161, "source": "photoa-take.tpv", "bottom": 54, "ms": 45798, "view": [[128, 1666, 690, 336]]},
+    {"start": 161, "end": 174, "source": "photoa-take.tpv", "bottom": 54, "ms": 22530, "view": [[161, 819, 512, 686]]}
+  ],
+  "captions": [],
+  "cues": []
+}

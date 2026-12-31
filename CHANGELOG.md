@@ -1,5 +1,16 @@
 # Changelog · 更新日志
 
+## 0.9.0 · Draw to Life · Unreleased / 待发布
+
+[Release notes and upgrade guide · 发布与升级说明](docs/v0.9.0/release-notes.md) · [Design · 设计](docs/v0.9.0/draw-to-life-design.md)
+
+* Draw on a transparent board and let the same strokes leap out of the window. Save an editable two-layer project or reopen an older drawing as a flat copy. The gallery keeps the edit button visible as the collection grows.
+* Watch a doodle lean, bounce, lift a heavy file and push a cart. Delivery follows confirmed, successful operations. Existing history and restore checks still apply.
+* Re-try a cancelled jump without redrawing. Turn off the jump in the editor, or use quiet or reduced motion settings. The landing planner uses the work area and can look for free space between desktop icons.
+* 透明画板新增「让它活过来」「保存画稿」「继续画」和起跳开关。保留笔迹与填色两层，旧版手绘可作为单层副本继续编辑。形象库中的操作按钮保持可见。
+* 手绘桌宠会蓄力、跳出窗口、回弹、好奇张望，搬大文件时会使劲和冒汗。搬运回放只展示确认后成功的操作，保留原来的历史记录和撤回检查。
+* 自动落点会尝试避开桌面图标。取消起跳可以直接重试，安静模式或减少动态效果时可以直接上桌。
+
 ## [0.8.0](https://github.com/Micky0715/desk-pet-organizer/releases/tag/v0.8.0) · 2026-12-29 · Windows x64
 
 [Change and upgrade guide · 完整发布与升级说明](docs/v0.8.0/release/release-notes.md) · [Verification report · 发布验证](docs/v0.8.0/release/final-report.md)

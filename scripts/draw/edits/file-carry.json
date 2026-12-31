@@ -1,0 +1,21 @@
+{
+  "name": "file-carry",
+  "mode": "raw",
+  "fps": 20,
+  "width": 840,
+  "height": 528,
+  "frames": 269,
+  "shots": [
+    {"start": 0, "end": 24, "source": "ccat-take.tpv", "bottom": 54, "ms": 33043, "view": [[0, 862, 515, 1456]]},
+    {"start": 24, "end": 48, "source": "ccat-take.tpv", "bottom": 54, "ms": 36362, "view": [[24, 960, 538, 1031]]},
+    {"start": 48, "end": 111, "source": "ccat-take.tpv", "bottom": 54, "time": [[48, 39074], [111, 43143]], "view": [[48, 611, 521, 901]]},
+    {"start": 111, "end": 153, "source": "ccat-take.tpv", "bottom": 54, "time": [[111, 44670], [153, 47023]], "view": [[111, 616, 473, 1030]]},
+    {"start": 153, "end": 177, "source": "ccat-take.tpv", "bottom": 54, "ms": 50175, "view": [[153, 862, 515, 1456]]},
+    {"start": 177, "end": 203, "source": "ccat-take.tpv", "bottom": 54, "ms": 52960, "view": [[177, 960, 536, 882]]},
+    {"start": 203, "end": 237, "source": "ccat-take.tpv", "bottom": 54, "time": [[203, 58572], [237, 61587]], "view": [[203, 648, 460, 1412]]},
+    {"start": 237, "end": 253, "source": "ccat-take.tpv", "bottom": 54, "ms": 68050, "view": [[237, 596, 481, 1174]]},
+    {"start": 253, "end": 269, "source": "ccat-take.tpv", "bottom": 54, "ms": 32233, "view": [[253, 862, 515, 1456]]}
+  ],
+  "captions": [],
+  "cues": []
+}

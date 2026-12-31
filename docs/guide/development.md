@@ -4,7 +4,7 @@ Use Windows x64, Node.js 24, npm, Visual Studio 2022 Build Tools with **Desktop 
 
 Windows x64 开发环境需 Node.js 24、npm、Visual Studio 2022 生成工具中的「使用 C++ 的桌面开发」和 Windows 10 / 11 SDK。便携版已包含编译后的图标组件。启动普通应用会使用本机设置，试验请用下方隔离测试。
 
-## Run from source · 运行 v0.8.0 源码
+## Run from source · 运行 v0.9.0 源码
 
 在仓库根目录运行以下命令。请先退出已启动的旧版本。进入面板的「更换形象」→「大头萌宠」，选择内置橘猫即可预览。想看文件搬运效果，请用独立样例目录。
 
@@ -17,6 +17,10 @@ npm.cmd ci
 npm.cmd run build:layout
 npm.cmd start
 ```
+
+To try Draw to Life, choose **画一只**, draw a visible stroke and click **让它活过来**. [Drawing and editing](custom-pets.md) · [Birth handoff](../v0.9.0/draw-to-life-design.md) · [Real Windows recording and frame checks](../../scripts/draw/README.md)
+
+从源码启动后可以点「画一只」，画一笔再点「让它活过来」。正常启动会使用本机资料。请仅在专用 Windows 测试会话录制，先在虚拟机中准备测试文件。
 
 ## Verify a fresh checkout · 从全新检出开始验证
 
@@ -41,7 +45,7 @@ Use `npm run benchmark -- --quick --buddy` for a short isolated run with the bun
 
 Electron fetches its binary on first use if it is missing. `npm run dist` also triggers that local dependency check after a fresh install. Run `npm start` for the normal app. The regular app and portable build share a profile. Quit the earlier version first. Use `npm run build:layout -- --force` for a clean MSVC compile.
 
-`dist:zip` uses the already built `dist/v0.8.0/win-unpacked` tree. It checks for unexpected files, verifies the size and SHA-256 of every ZIP entry and produces both sidecars plus `SHA256SUMS.txt`. Keep `TidyPet.exe` with its resources. See [the release checks](../v0.8.0/release/automated.md) and the [disposable Windows lab](../../scripts/windows-lab/README.md).
+`dist:zip` uses the already built `dist/v0.9.0/win-unpacked` tree. It checks for unexpected files, verifies the size and SHA-256 of every ZIP entry and produces both sidecars plus `SHA256SUMS.txt`. Keep `TidyPet.exe` with its resources. See [the v0.8.0 baseline checks](../v0.8.0/release/automated.md) and the [disposable Windows lab](../../scripts/windows-lab/README.md).
 
 `dist:zip` 会使用 `dist` 刚生成的同一份程序。它逐项校验 ZIP，生成两份校验文件和汇总清单。`dist:size` 按类别统计实际分发文件。构建需要 Visual Studio 的 x64 发布版运行库及其分发许可。安装包会包含必需的原生库。
 
@@ -58,6 +62,7 @@ The full suite and executable checks each allocate a new temporary root. A succe
 | `test:sample`, `test:scope` | First run, real OCR, one corrected destination, two same-name temporary folders and scoped state. 样例与独立来源。 |
 | `test:scan` | An image-only PDF and PNG, OCR off and on, a corrupt image and a valid follow-up. 纯图 PDF、PNG、OCR 开关和损坏图片后的继续识别。 |
 | `test:recovery:ui` | Interrupt a verified copy, reopen the journal, review both files, protect a newly occupied name and retry. Add `-- --packed` for ASAR. 进程中断、重启复核双副本、同名保护和恢复重试。 |
+| `test:draw` | Save, re-edit, interrupt, retry, quit and check one final actor. 隔离窗口测试双层画稿、起跳交接及取消。 |
 | `test:pet`, `test:appearance` | Window drag, bounds and refocus, imported images, drawing, prior PNGs and draft retention. 拖动和形象切换。 |
 | `test:buddy` | Two processes, six licensed photos, eye opt-in, all poses, switching, original recovery and undo. 实拍大头角色、草稿、重启与撤回。 |
 | `test:buddy-frames -- --photos` | Check the 220 × 212 character surface at 100% size with two synthetic heads and four real pets. 两种模拟头型 2,880 帧和四只实拍宠物 5,760 帧，双向、三档比例。 |
@@ -77,7 +82,7 @@ The full suite and executable checks each allocate a new temporary root. A succe
 | `demo:validate` | Decode and verify the supplied reel and loops against their manifest. A local recording also checks the individual receipts. 检查成片，已有录制时复查业务记录。 |
 | `dist`, `test:portable` | Build and hash the x64 executable locally, then launch it with `--demo --quit` and verify the isolated result. 打包并核对真实启动。 |
 
-The Windows build runs electron-builder against the installed Electron with publication disabled. It writes `dist/TidyPet-0.8.0-portable-x64.exe` and its `.sha256`. The unpacked app lives in `dist/v0.8.0/win-unpacked`. `--packed` exercises that ASAR through the development Electron executable. The separate executable smoke test verifies the portable launcher itself. Its private temporary root contains `TidyPet-demo-*/profile/demo-passed.json` after success. Production packaging excludes test code, raw recordings and encoder binaries.
+The Windows build runs electron-builder against the installed Electron with publication disabled. It writes `dist/TidyPet-0.9.0-portable-x64.exe` and its `.sha256`. The unpacked app lives in `dist/v0.9.0/win-unpacked`. `--packed` exercises that ASAR through the development Electron executable. The separate executable smoke test verifies the portable launcher itself. Its private temporary root contains `TidyPet-demo-*/profile/demo-passed.json` after success. Production packaging excludes test code, raw recordings and encoder binaries.
 
 新增便携包默认只在本机生成。`--packed` 用开发环境的 Electron 加载打包后归档。`test:portable` 单独启动真正的便携程序，核对样例、OCR、模拟桌面、照片推理、搬运和恢复结果。使用 `-- --quiet` 隐藏原有界面测试窗口。缺少签名证书时生成未签名文件。
 

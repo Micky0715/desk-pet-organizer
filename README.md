@@ -1,110 +1,108 @@
-<p align="center">
-  <img src="docs/media/logo.png" width="72" alt="TidyPet">
-</p>
 <h1 align="center">TidyPet</h1>
+
 <p align="center">
-  <strong>Your pet’s face, tiny paws and a&nbsp;desktop&nbsp;to&nbsp;tidy.</strong><br>
-  Make a companion from a photo or drawing. Preview its plan, watch it carry files and undo the whole batch.
+  <strong>Draw it. Snap it. Bring it to life.</strong><br>
+  Turn your doodle or a pet photo into a little companion that helps tidy your files.
 </p>
+
 <p align="center">
-  <img alt="Windows 10 / 11 x64" width="147" src="docs/media/badges/windows.svg">
-  <a href="LICENSE"><img alt="MIT License" width="114" src="docs/media/badges/license.svg"></a>
-  <a href="https://github.com/Micky0715/desk-pet-organizer/releases/latest"><img alt="Latest release" width="113" src="docs/media/badges/release.svg"></a>
-  <a href="https://github.com/Micky0715/desk-pet-organizer/releases"><img alt="Downloads" width="102" src="docs/media/badges/downloads.svg"></a>
+  <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe"><img src="docs/media/badges/get-windows.svg" width="264" alt="Download for Windows · v0.8.0"></a><br>
+  <strong><a href="https://github.com/Micky0715/desk-pet-organizer/raw/refs/heads/main/docs/v0.9.0/media/demo.mp4">Watch demo · 40s</a></strong> · <a href="#quick-start">Quick start</a> · English · <a href="README.zh-CN.md">简体中文</a><br>
+  Windows 10 / 11 x64 · Stable v0.8.0 · The jump below is in the v0.9.0 source preview.
 </p>
+
 <p align="center">
-  <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe"><img src="docs/media/badges/get-windows.svg" width="284" alt="Download v0.8.0 for Windows"></a><br>
-  <strong><a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe">Portable v0.8.0</a></strong> · <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-x64.zip">ZIP</a> · <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/SHA256SUMS.txt">SHA-256</a><br>
-  English · <a href="README.zh-CN.md">简体中文</a> · <a href="#quick-start">Quick Start</a> · <a href="https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-demo.mp4">Product video</a>
+  <a href="https://github.com/Micky0715/desk-pet-organizer/raw/refs/heads/main/docs/v0.9.0/media/demo.mp4"><img src="docs/v0.9.0/media/hero-draw.gif" width="960" alt="A mouse draws the last two legs. A lopsided cat jumps out of the editor onto Windows and carries a PDF."></a>
 </p>
+
+## Draw your own pet
+
+Choose **画一只**, close an outline and fill it with color. In v0.9.0, press **让它活过来**. The ink squashes, jumps over the window edge and bounces on the desktop. Click or drag it. Save a draft with **保存画稿** and come back through **形象库 → 继续画**.
+
 <p align="center">
-  <img src="docs/v0.8.0/release/hero.gif" width="960" alt="A kitten picks up a file on Windows, an imported photo becomes a companion, a sketch gets a coat of paint and the kitten pushes a cart into a folder.">
+  <img src="docs/v0.9.0/media/draw-cat.gif" width="32%" alt="Uneven ears">
+  <img src="docs/v0.9.0/media/draw-riceball.gif" width="32%" alt="A blushing rice ball">
+  <img src="docs/v0.9.0/media/draw-monster.gif" width="32%" alt="A three-eyed monster">
 </p>
+
+[Drawing and photo tools](docs/guide/custom-pets.md) · [How the jump works](docs/v0.9.0/draw-to-life-design.md)
+
+## Turn your real pet into a desktop companion
+
+Drop a JPG or PNG into **大头萌宠**. Keep the real face, adjust the suggested crop and add a scarf. Switch to **全身贴纸** for a moving cutout. Both use local processing. Only one pet is active at a time.
+
+<p align="center">
+  <img src="docs/v0.9.0/media/photo-pet.gif" width="840" alt="One kitten from the original photo through local cutout, scarf and desktop">
+</p>
+
+[Photo credits](docs/v0.7.0/photo-credits.md) · [Four pet examples](docs/v0.8.0/release/photos.png) · [Model tests and limitations](docs/v0.8.0/release/model-review.md)
+
+## Let your pet help tidy your desktop
+
+Choose **我的桌面** or **选择文件夹…**. Check the proposed files, change a destination or uncheck an item. Confirm to move files. By default they go into **桌宠整理**. Topic mode lets you approve groups before creating folders.
+
+<p align="center">
+  <img src="docs/v0.9.0/media/file-carry.gif" width="840" alt="Preview and confirmation, a heavy PDF, a cart of pictures, then undo on a real Windows test desktop">
+</p>
+
+The animation replays successful moves. A large batch may show just a few trips. **跳过动画** skips playback. Use **恢复原样** to undo, or **整理记录 → 恢复这批** after a restart. [Filing guide](docs/guide/file-organization.md) · [Recovery](docs/guide/recovery.md)
+
+## What would you draw?
+
+<p align="center">
+  <img src="docs/v0.9.0/media/cat.png" width="17%" alt="Cat">
+  <img src="docs/v0.9.0/media/riceball.png" width="17%" alt="Rice ball">
+  <img src="docs/v0.9.0/media/monster.png" width="17%" alt="Monster">
+  <img src="docs/v0.9.0/media/stick.png" width="17%" alt="Stick figure">
+  <img src="docs/v0.9.0/media/potato.png" width="17%" alt="Potato">
+</p>
+
+Five drawings made with the in-app brush. Share your original pet in [Issues](https://github.com/Micky0715/desk-pet-organizer/issues). Crop out private details first.
 
 ## Download
 
-Windows 10 and 11 x64 · Simplified Chinese interface · Free and open source. No account, developer tools or model downloads required.
+**v0.8.0** · Windows 10 / 11 x64 · Simplified Chinese interface. Free and open source. No account, API key or separate model download.
 
-**[Portable EXE](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe)** · 131.4 MB · [SHA-256](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe.sha256)<br>
-Recommended for a first try. Double-click the file and allow a minute or more on a slow drive.
+* **[Portable EXE](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe)** · 131.4 MB · [SHA-256](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-portable-x64.exe.sha256)<br>
+  Double-click to try it. Extraction on a slow drive can take over a minute.
+* **[Windows ZIP](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-x64.zip)** · 194.6 MB · [SHA-256](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-x64.zip.sha256)<br>
+  For daily use, extract the entire archive and run `TidyPet.exe`. Keep the other files alongside it.
 
-**[Windows ZIP](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-x64.zip)** · 194.6 MB · [SHA-256](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-x64.zip.sha256)<br>
-For daily use, extract everything once and open `TidyPet.exe`. Keep the folder intact.
+**Unsigned.** Windows may show a warning. Check the source and hash before opening. Exit the previous app from the tray before upgrading. [Checksums](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/SHA256SUMS.txt) · [Verify a download](docs/guide/quick-start.md) · [Latest release](https://github.com/Micky0715/desk-pet-organizer/releases/latest)
 
-**Unsigned build.** Windows may show a warning. [Check the download](docs/guide/quick-start.md) before opening it. Upgrading from v0.5.0? Exit the old app from the tray first and [read the upgrade notes](docs/v0.8.0/release/release-notes.md).
+## Quick start
 
-## Bring Your Own Pet
+1. Start with **画一只** for a sketch or **大头萌宠 → 先用小橘猫试试** for a photo. You can switch from **更换形象** on the dashboard.
+2. Open **样例体验**. Try the nine disposable files. Six have clear destinations and three need a decision.
+3. Choose a project for the quote. Restore the batch. Try a folder of copies next.
 
-Drop a JPG or PNG into **大头萌宠**. TidyPet removes the background locally, suggests a head crop and samples the coat. Adjust the frame, add a scarf or switch to **全身贴纸** for a full-body sticker. Switch back any time in **形象库**.
+## Privacy and safety
 
-![Four real pets, their automatic cutouts, the tiny bodies and the live Windows desktop](docs/v0.8.0/release/photos.png)
+* Photo cutout, document checks and optional OCR run locally. Applied photo projects keep originals, possible location metadata and masks. History may contain paths and excerpts. Keep `%APPDATA%\TidyPet` private.
+* File recovery and icon placement are checked separately. Edits, locks, conflicts, auto-arrange or a new monitor layout can prevent exact recovery. Windows may rearrange icons at sign-in. Keep independent backups.
 
-[Create and edit a pet](docs/guide/custom-pets.md) · [Motion study](docs/v0.8.0/motion.png) · [Compare proportions](docs/v0.8.0/ratios.png) · [Photo credits](docs/v0.7.0/photo-credits.md)
+## Demo and Windows tests
 
-## Draw Your Own Pet
+**v0.9.0 preview** · Recorded on an isolated Windows desktop using Explorer and synthetic files. [Watch the demo](https://github.com/Micky0715/desk-pet-organizer/raw/refs/heads/main/docs/v0.9.0/media/demo.mp4) · [Footage and credits](docs/v0.9.0/media.md) · [Windows measurements](docs/v0.9.0/windows-live-validation.md) · [Test report](docs/v0.9.0/draw-to-life-test-report.md) · [Preview notes](docs/v0.9.0/release-notes.md)
 
-Choose **画一只**, close the outline and use **填充** to add color. Undo a stroke or erase an edge. A single transparent drawing is enough to start.
-
-![Drawing and filling the cat in the Windows app](docs/v0.8.0/release/draw.gif)
-
-## Watch Your Pet Get to Work
-
-Choose **我的桌面** or **选择文件夹…**. Review the proposed files and destinations, change a folder or leave items unchecked. Confirm to move files. The default groups files under **桌宠整理**. In topic mode, review each group before creating folders.
-
-![A real Windows trip with a cart of files](docs/v0.8.0/release/cart.gif)
-
-Successful moves trigger the animation. Large batches show representative trips. **跳过动画** skips the visuals and lets file operations continue. Disable motion in **设置**. [How filing works](docs/guide/file-organization.md)
-
-## Real Windows Demo
-
-[Watch the Windows recording](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-live.mp4) · [Product tour](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-demo.mp4) · [Footage and credits](docs/v0.8.0/release/media.md)
-
-Recorded in an isolated Windows virtual machine with Explorer, a standard user and synthetic documents. Follow the portable app from photo import to opening the destination, quitting, restarting and undoing the batch.
-
-## Before & After
-
-![Explorer before filing and after the same batch](docs/v0.8.0/release/before-after.png)
-
-On this Windows 11 test desktop, 34 of 35 loose files moved. We changed one destination and left one file in place. After undo, all 42 icons matched the original coordinates. [See the restored desktop](docs/v0.8.0/release/win11-restored.png) · [Check the measurements](docs/v0.8.0/release/windows-validation.md)
-
-## Undo
-
-Open **整理记录 → 恢复这批** after restarting TidyPet, or **恢复原样** on the result. Files and icon positions are checked separately. Changed files or name conflicts need review. Auto-arrange, new icons and display changes can prevent an exact layout match. Windows can move icons again at sign-in. [Recovery guide](docs/guide/recovery.md)
-
-## Privacy
-
-Photo processing, document checks and optional OCR run on your PC. Applying a photo saves its original bytes, possible location metadata, masks and edits under `%APPDATA%\TidyPet\photo-projects`. History can contain paths and short text excerpts. Keep separate backups.
-
-## Quick Start
-
-1. Choose **大头萌宠 → 先用小橘猫试试** and send it to your desktop.
-2. Open **样例体验** and organize nine sample files. Six move and three need your input.
-3. Pick a project for the quote, then undo the group. Once comfortable, try a folder of copies.
+**v0.8.0** · [Product tour](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-demo.mp4) · [Windows recording](https://github.com/Micky0715/desk-pet-organizer/releases/download/v0.8.0/TidyPet-0.8.0-windows-live.mp4) · [Release report](docs/v0.8.0/release/final-report.md)
 
 ## FAQ
 
-**Will it move existing folders?** It considers loose top-level files and skips shortcuts and system items. It can reposition desktop icons according to your layout choice.
+**Will it move existing folders?** It works on loose top-level files, skipping folders, shortcuts and system items. Layout choices can move icons.
 
-**Can I hide the pet or stop the animation?** Adjust behavior in **设置**. Closing the panel keeps the pet in the tray. Use **退出** to quit.
+**My files are back. Why did an icon stay put?** Normal recovery respects icons you moved later. In **整理记录**, open **重试图标恢复** if available and review the conflicts. Confirming **恢复整理前的完整图标布局** can replace manual positions. See the [recovery guide](docs/guide/recovery.md) if the display setup or auto-arrange setting has changed.
 
-**What if my pet is hard to recognize?** Check the crop, correct the mask and pick a body manually. The expression layer is opt-in. [Troubleshooting](docs/guide/troubleshooting.md)
+**Why didn’t my pet jump?** The jump is in v0.9.0. Check **起跳动画**, quiet mode and reduced motion in the app and Windows. Close the panel to keep the pet in the tray. Choose **退出** to quit.
 
-## Technical Details
-
-Electron, a native x64 Explorer helper and local ONNX Runtime on CPU. The file journal records destinations and supports restart recovery. [Windows tests](docs/v0.8.0/release/windows-validation.md) · [Release report](docs/v0.8.0/release/final-report.md)
-
-## Model Benchmarks
-
-U²-NetP handles segmentation. The 1.36 MB model suggests the pet head and body type. Revised inference improved correct body suggestions from 116 to 118 out of 148 single-pet images in one independent set. A non-pet image may still get a crop. [Evaluation and failure cases](docs/v0.8.0/release/model-review.md) · [Head detector](docs/v0.8.0/model.md) · [Cutout benchmark](docs/v0.7.0/cutout-benchmark.md)
+**Does the photo crop look off?** Adjust the frame, erase the background or choose the body manually. The eye layer is optional. [Troubleshooting](docs/guide/troubleshooting.md)
 
 ## Development
 
-On Windows x64 with Node 24 and Visual Studio C++ Build Tools, run `npm ci` then `npm start`. [Build and test](docs/guide/development.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+Electron, a native x64 Explorer helper and local ONNX Runtime on CPU. On Windows x64 with Node 24 and Visual Studio C++ Build Tools, run `npm ci` then `npm start`.
 
-## Contributing
-
-[Contribute](CONTRIBUTING.md) · [Report a security issue privately](SECURITY.md)
+[Build and test](docs/guide/development.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Report a security issue privately](SECURITY.md)
 
 ## License
 
-Application code [MIT](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Head detector weights, CC BY-SA 4.0](models/pet-head/NOTICE.txt)
+[MIT code](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Head detector weights, CC BY-SA 4.0](models/pet-head/NOTICE.txt)
